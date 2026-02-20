@@ -1,0 +1,22 @@
+{
+  "name": "@company/ght-framework",
+  "version": "5.0.0",
+  "private": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/ght-framework.es.js"
+    },
+    "./style.css": "./dist/ght-framework.css"
+  },
+  "main": "./dist/ght-framework.umd.js",
+  "module": "./dist/ght-framework.es.js",
+  "style": "./dist/ght-framework.css",
+  "files": ["dist"],
+  "scripts": {
+    "build": "vite build"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ]
+}
