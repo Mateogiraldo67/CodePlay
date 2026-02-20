@@ -7,7 +7,7 @@
     ".": {
       "import": "./dist/ght-framework.es.js"
     },
-    "./style.css": "./dist/ght-framework.css"
+    "./ght-framework.css": "./dist/ght-framework.css"
   },
   "main": "./dist/ght-framework.umd.js",
   "module": "./dist/ght-framework.es.js",

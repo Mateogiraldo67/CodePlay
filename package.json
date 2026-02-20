@@ -4,5 +4,9 @@
   "workspaces": [
     "packages/*",
     "apps/*"
-  ]
+  ],
+  "scripts": {
+    "build": "npm run build -w @company/ght-framework",
+    "dev": "npm run dev -w template-vanilla"
+  }
 }

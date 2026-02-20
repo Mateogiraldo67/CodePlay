@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-     "@company/ght-framework": "workspace:*"
+     "@company/ght-framework": "*"
   },
   "devDependencies": {
     "vite": "^7.3.1"
