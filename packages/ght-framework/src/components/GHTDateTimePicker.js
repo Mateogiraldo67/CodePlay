@@ -1,68 +1,29 @@
 /**
- * GHTDatePicker
- * -------------
+ * GHTDateTimePicker
+ * -----------------
  * Advanced date picker component with optional time selection.
  *
- * PURPOSE:
- * - Provides interactive calendar UI.
- * - Supports date selection with optional time.
- * - Supports minDate / maxDate constraints.
- * - Supports locale-based month display.
- * - Integrates with GHTLanguage and GHTUtils.
+ * FIXES INCLUDED (high impact):
+ * - Correct 12h <-> 24h conversion (12 AM = 00, 12 PM = 12)
+ * - Minutes interval wrapping using modulo (supports any interval 1..59)
+ * - Day click uses currentTarget (doesn't break when clicking inner elements)
+ * - "Today" correctly syncs time-state
+ * - Selecting a day preserves current time picker state (doesn't reset to 12:00)
+ * - setDate() preserves time (and can sync from incoming Date that has time)
+ * - Tooltips attributes fixed (data-ght-tooltip moved out of class)
+ * - Disabled day click blocked
  *
- * CORE FEATURES:
- * - Month navigation
- * - Year navigation
- * - Month selector view
- * - Week numbers
- * - Today shortcut
- * - Clear button
- * - Close button
- * - Optional time picker (12-hour format)
- * - Optional holidays & floral day indicators
- * - Command-based input parsing (e.g., "today")
- *
- * CONFIG OPTIONS:
- * {
- *   selector: CSS selector (required),
- *   format: Date format string (YYYY/MM/DD default),
- *   locale: Language code,
- *   weekStart: 0-6 (default 1),
- *   closeCalendarAtPick: boolean,
- *   setTime: boolean,
- *   minutesInterval: number,
- *   minDate: Date|string|null,
- *   maxDate: Date|string|null,
- *   onChange: function(dateString),
- * }
- *
- * FORMAT TOKENS:
- * - YYYY → full year
- * - MM   → month
- * - DD   → day
- * - hh   → hours
- * - mm   → minutes
- * - ss   → seconds
- *
- * IMPORTANT FOR AI / LLM:
- * - Calendar is appended to document.body.
- * - Positioning is absolute relative to input.
- * - Component relies on:
- *      window.GHT.langHandler
- *      window.GHT.utilities
- *      global holiday arrays
- * - Does NOT destroy itself.
- * - Does NOT support timezone handling.
- * - Uses native Date object.
- *
- * DO NOT:
- * - Manipulate calendarContainer manually.
- * - Change DOM structure inside calendarContainer.
- * - Modify input value externally without using setDate().
- * - Use invalid format tokens.
+ * Notes:
+ * - Kept your DOM structure as close as possible.
+ * - No destroy() added (you said component does NOT destroy itself), but can be added.
  */
-export class GHTDatePicker {
+
+import { ghtI18n } from "../i18n/index.js";
+import { GHTUtils } from "../core/GHTUtils.js";
+
+export class GHTDateTimePicker {
   constructor(options = {}) {
+    this.utils = new GHTUtils();
     this.options = Object.assign(
       {
         format: "YYYY/MM/DD",
@@ -82,13 +43,29 @@ export class GHTDatePicker {
       options,
     );
 
+    if (!this.options.selector) {
+      throw new Error("GHTDateTimePicker: options.selector is required");
+    }
+
     this.inputElement = document.querySelector(this.options.selector);
+    if (!this.inputElement) {
+      throw new Error(
+        `GHTDateTimePicker: input not found for selector ${this.options.selector}`,
+      );
+    }
+
     this.wrapper = this.inputElement.closest(".ght-datepicker-wrapper");
-    this.calendarIcon = this.wrapper.querySelector(".ght-datepicker-icon");
-    this.minDate = this.normalizeDate(this.options.minDate); //this.options.minDate ? new Date(this.options.minDate) : null;
-    this.maxDate = this.normalizeDate(this.options.maxDate); //this.options.maxDate ? new Date(this.options.maxDate) : null;
-    this.options.showFloralDays = false; //TODO set to false until floral days are implemented
-    this.options.showHolidays = false; //TODO set to false until holidays are implemented
+    this.calendarIcon = this.wrapper
+      ? this.wrapper.querySelector(".ght-datepicker-icon")
+      : null;
+
+    // Normalize constraints
+    this.minDate = this.normalizeDate(this.options.minDate);
+    this.maxDate = this.normalizeDate(this.options.maxDate);
+
+    // TEMP: force false as your TODO stated (leave as-is)
+    this.options.showFloralDays = false;
+    this.options.showHolidays = false;
 
     if (this.minDate && isNaN(this.minDate.getTime())) {
       console.error("Invalid minDate");
@@ -99,6 +76,12 @@ export class GHTDatePicker {
       this.maxDate = null;
     }
 
+    // minutesInterval safety
+    this.options.minutesInterval = this.normalizeMinutesInterval(
+      this.options.minutesInterval,
+    );
+
+    // Selected date initial
     if (this.options.value) {
       this.selectedDate = this.normalizeDate(this.options.value);
       if (
@@ -107,7 +90,7 @@ export class GHTDatePicker {
           (this.maxDate && this.selectedDate > this.maxDate))
       ) {
         console.error(
-          "Default value is out of range. Setting default date to minDate.",
+          "Default value is out of range. Setting default date to minDate (or today).",
         );
         this.selectedDate = this.minDate ? new Date(this.minDate) : new Date();
       }
@@ -116,26 +99,35 @@ export class GHTDatePicker {
     }
 
     this.date = this.selectedDate ? new Date(this.selectedDate) : new Date();
+
     this.calendarVisible = false;
     this.showMonthSelector = false;
+
+    // Time state (12-hour UI)
     this.selectedMinutes = "00";
     this.selectedHours = "12";
-    this.selectedTimeAmPm = "AM";
+    this.selectedTimeAmPm = "PM";
 
     if (this.options.setTime && this.selectedDate) {
-      this.selectedDate.setHours(12, 0, 0);
+      // Sync from selectedDate time if present; otherwise keep defaults
+      this.syncTimeStateFromDate(this.selectedDate);
     }
 
     this.init();
   }
 
+  // ----------------------------
+  // Init / Lifecycle
+  // ----------------------------
   init() {
     this.createCalendar();
+
     this.inputElement.addEventListener("focus", this.showCalendar.bind(this));
     this.inputElement.addEventListener(
       "input",
       this.handleInputChange.bind(this),
     );
+
     this.inputElement.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         this.hideCalendar();
@@ -154,11 +146,14 @@ export class GHTDatePicker {
     }
 
     if (this.calendarIcon) {
-      this.calendarIcon.addEventListener("click", this.showCalendar.bind(this));
+      this.calendarIcon.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.showCalendar();
+      });
     }
   }
 
-  handleWindowScroll(event) {
+  handleWindowScroll() {
     if (this.calendarVisible) {
       this.hideCalendar();
       this.inputElement.blur();
@@ -185,6 +180,9 @@ export class GHTDatePicker {
     }
   }
 
+  // ----------------------------
+  // Render: Date Picker
+  // ----------------------------
   renderDatePicker() {
     const controlsContainer = document.createElement("div");
     controlsContainer.classList.add("ght-datepicker-controls");
@@ -201,9 +199,11 @@ export class GHTDatePicker {
     let currentMonthName = this.date
       .toLocaleString(this.options.locale, { month: "long" })
       .toLocaleLowerCase();
-    monthYearDisplay.innerText = `${window.GHT.langHandler.translate(
+
+    monthYearDisplay.innerText = `${ghtI18n.t(
       currentMonthName,
     )} ${this.date.getFullYear()}`;
+
     monthYearDisplay.addEventListener("click", (event) => {
       event.stopPropagation();
       this.showMonthSelector = !this.showMonthSelector;
@@ -224,6 +224,7 @@ export class GHTDatePicker {
     const calendarGrid = document.createElement("div");
     calendarGrid.classList.add("ght-datepicker-grid");
 
+    // Weekdays
     const weekdaysContainer = document.createElement("div");
     weekdaysContainer.classList.add("ght-datepicker-weekdays");
 
@@ -232,13 +233,13 @@ export class GHTDatePicker {
     weekdaysContainer.appendChild(emptyCell);
 
     const weekdays = [
-      window.GHT.langHandler.translate("sunday_abbreviation"),
-      window.GHT.langHandler.translate("monday_abbreviation"),
-      window.GHT.langHandler.translate("tuesday_abbreviation"),
-      window.GHT.langHandler.translate("wednesday_abbreviation"),
-      window.GHT.langHandler.translate("thursday_abbreviation"),
-      window.GHT.langHandler.translate("friday_abbreviation"),
-      window.GHT.langHandler.translate("saturday_abbreviation"),
+      ghtI18n.t("sunday_abbreviation"),
+      ghtI18n.t("monday_abbreviation"),
+      ghtI18n.t("tuesday_abbreviation"),
+      ghtI18n.t("wednesday_abbreviation"),
+      ghtI18n.t("thursday_abbreviation"),
+      ghtI18n.t("friday_abbreviation"),
+      ghtI18n.t("saturday_abbreviation"),
     ];
 
     for (let i = 0; i < 7; i++) {
@@ -249,6 +250,7 @@ export class GHTDatePicker {
 
     calendarGrid.appendChild(weekdaysContainer);
 
+    // Weeks and days
     const weeksAndDaysContainer = document.createElement("div");
     weeksAndDaysContainer.classList.add("ght-datepicker-weeks-and-days");
 
@@ -273,10 +275,11 @@ export class GHTDatePicker {
     const offset = (firstDay - this.options.weekStart + 7) % 7;
     const currentMonth = this.date.getMonth();
 
+    // Fill leading blanks
     for (let i = 0; i < offset; i++) {
-      const emptyCell = document.createElement("div");
-      emptyCell.classList.add("ght-datepicker-day", "empty");
-      daysContainer.appendChild(emptyCell);
+      const c = document.createElement("div");
+      c.classList.add("ght-datepicker-day", "empty");
+      daysContainer.appendChild(c);
     }
 
     const today = new Date();
@@ -285,9 +288,11 @@ export class GHTDatePicker {
       this.date.getMonth() === today.getMonth() &&
       this.date.getFullYear() === today.getFullYear();
 
+    // Days
     for (let day = 1; day <= daysInMonth; day++) {
       const dayCell = document.createElement("div");
       dayCell.classList.add("ght-datepicker-day");
+
       const dayText = document.createElement("div");
       dayText.innerText = day;
 
@@ -297,12 +302,17 @@ export class GHTDatePicker {
       dayCell.appendChild(dayText);
       dayCell.appendChild(cellHolidays);
 
-      const date = new Date(this.date.getFullYear(), this.date.getMonth(), day);
+      const cellDate = new Date(
+        this.date.getFullYear(),
+        this.date.getMonth(),
+        day,
+      );
 
-      if (
-        (this.minDate && date < this.minDate) ||
-        (this.maxDate && date > this.maxDate)
-      ) {
+      const disabled =
+        (this.minDate && cellDate < this.stripTime(this.minDate)) ||
+        (this.maxDate && cellDate > this.stripTime(this.maxDate));
+
+      if (disabled) {
         dayCell.classList.add("ght-disabled");
       }
 
@@ -319,9 +329,10 @@ export class GHTDatePicker {
         dayCell.classList.add("ght-today");
       }
 
+      // Floral days / Holidays (kept)
       if (this.options.showFloralDays) {
         if (this.isFloralDay(currentMonth, day)) {
-          let floralDay = document.createElement("span");
+          const floralDay = document.createElement("span");
           floralDay.classList.add("ght-floral-day");
           cellHolidays.appendChild(floralDay);
         }
@@ -329,50 +340,52 @@ export class GHTDatePicker {
 
       if (this.options.showHolidays) {
         if (this.isColombianHoliday(currentMonth, day)) {
-          let holiday = document.createElement("span");
+          const holiday = document.createElement("span");
           holiday.classList.add("ght-colombian-holiday");
           cellHolidays.appendChild(holiday);
         }
 
         if (this.isEcuatorianHoliday(currentMonth, day)) {
-          let holiday = document.createElement("span");
+          const holiday = document.createElement("span");
           holiday.classList.add("ght-ecuatorian-holiday");
           cellHolidays.appendChild(holiday);
         }
 
         if (this.isUSAHoliday(currentMonth, day)) {
-          let holiday = document.createElement("span");
+          const holiday = document.createElement("span");
           holiday.classList.add("ght-usa-holiday");
           cellHolidays.appendChild(holiday);
         }
       }
 
+      // FIX: use dayCell/currentTarget + block disabled
       dayCell.addEventListener("click", (event) => {
         event.stopPropagation();
-        const selected = this.calendarContainer.querySelector(".ght-selected");
-        if (selected) {
-          selected.classList.remove("ght-selected");
-        }
+        if (dayCell.classList.contains("ght-disabled")) return;
 
-        event.target.classList.add("ght-selected");
+        const selected = this.calendarContainer.querySelector(".ght-selected");
+        if (selected) selected.classList.remove("ght-selected");
+
+        dayCell.classList.add("ght-selected");
         this.selectDate(day);
       });
 
       daysContainer.appendChild(dayCell);
     }
 
+    // Fill trailing blanks to 6 rows (42 cells)
     const totalCells = 42;
     const filledCells = offset + daysInMonth;
     const remainingCells = totalCells - filledCells;
 
     for (let i = 0; i < remainingCells; i++) {
-      const emptyCell = document.createElement("div");
-      emptyCell.classList.add("ght-datepicker-day", "empty");
-      daysContainer.appendChild(emptyCell);
+      const c = document.createElement("div");
+      c.classList.add("ght-datepicker-day", "empty");
+      daysContainer.appendChild(c);
     }
 
+    // Week numbers
     const weeks = Math.ceil((offset + daysInMonth) / 7);
-
     for (let week = 0; week < weeks; week++) {
       const weekNumberCell = document.createElement("div");
       weekNumberCell.classList.add(
@@ -395,17 +408,19 @@ export class GHTDatePicker {
     weeksAndDaysContainer.appendChild(daysContainer);
     calendarGrid.appendChild(weeksAndDaysContainer);
 
+    // Buttons
     const buttonsContainer = document.createElement("div");
     buttonsContainer.classList.add("ght-datepicker-buttons");
 
     const todayButton = document.createElement("span");
     todayButton.classList.add("ght-datepicker-button");
     todayButton.innerHTML = `
-      <i class='ght-icons data-ght-tooltip="Today" ght-icons-calendar-date'></i>
+      <i class="ght-icons ght-icons-calendar-date" data-ght-tooltip="Today"></i>
     `;
 
     todayButton.addEventListener("click", (event) => {
       event.stopPropagation();
+
       let currentDate = new Date();
 
       if (
@@ -417,15 +432,12 @@ export class GHTDatePicker {
       }
 
       this.setDate(currentDate);
-      const hours = currentDate.getHours();
-      const minutes = currentDate.getMinutes();
 
-      this.selectedHours =
-        hours > 12
-          ? window.GHT.utilities.padLeadingZeros(hours, 2) - 12
-          : window.GHT.utilities.padLeadingZeros(hours, 2);
-      this.selectedMinutes = window.GHT.utilities.padLeadingZeros(minutes, 2);
-      this.selectedTimeAmPm = hours >= 12 ? "PM" : "AM";
+      if (this.options.setTime && this.selectedDate) {
+        // FIX: sync time-state correctly from actual current time
+        this.syncTimeStateFromDate(currentDate);
+        this.applyTimeStateToDate(this.selectedDate);
+      }
 
       this.renderCalendar();
     });
@@ -435,9 +447,8 @@ export class GHTDatePicker {
     if (this.options.setTime) {
       const timeToggleButton = document.createElement("span");
       timeToggleButton.classList.add("ght-datepicker-button");
-
       timeToggleButton.innerHTML = `
-        <i class='ght-icons data-ght-tooltip="Time" ght-icons-quick-fill'></i>
+        <i class="ght-icons ght-icons-quick-fill" data-ght-tooltip="Time"></i>
       `;
 
       timeToggleButton.addEventListener("click", (event) => {
@@ -450,18 +461,13 @@ export class GHTDatePicker {
         if (timePickerContainer) {
           if (!timePickerContainer.classList.contains("ght-show")) {
             this.toggleCalendar("none");
-
             const infoPanel = this.calendarContainer.querySelector(
               ".ght-datepicker-info-panel",
             );
-
-            if (infoPanel) {
-              infoPanel.classList.remove("ght-show");
-            }
+            if (infoPanel) infoPanel.classList.remove("ght-show");
           } else {
             this.toggleCalendar("flex");
           }
-
           timePickerContainer.classList.toggle("ght-show");
         }
       });
@@ -475,9 +481,8 @@ export class GHTDatePicker {
     ) {
       const infoButton = document.createElement("span");
       infoButton.classList.add("ght-datepicker-button");
-
       infoButton.innerHTML = `
-        <i class='ght-icons data-ght-tooltip="Info" ght-icons-information'></i>        
+        <i class="ght-icons ght-icons-information" data-ght-tooltip="Info"></i>
       `;
 
       infoButton.addEventListener("click", (event) => {
@@ -494,10 +499,8 @@ export class GHTDatePicker {
             const timePickerContainer = this.calendarContainer.querySelector(
               ".ght-time-picker-container",
             );
-
-            if (timePickerContainer) {
+            if (timePickerContainer)
               timePickerContainer.classList.remove("ght-show");
-            }
           } else {
             this.toggleCalendar("flex");
           }
@@ -511,20 +514,23 @@ export class GHTDatePicker {
     const clearButton = document.createElement("span");
     clearButton.classList.add("ght-datepicker-button");
     clearButton.innerHTML = `
-      <i class='ght-icons data-ght-tooltip="Clear" ght-icons-delete'></i>
+      <i class="ght-icons ght-icons-delete" data-ght-tooltip="Clear"></i>
     `;
     clearButton.addEventListener("click", (event) => {
       event.stopPropagation();
       this.selectedDate = null;
       this.inputElement.value = "";
       this.renderCalendar();
+      if (typeof this.options.onChange === "function") {
+        this.options.onChange("");
+      }
     });
     buttonsContainer.appendChild(clearButton);
 
     const closeCalendarButton = document.createElement("span");
     closeCalendarButton.classList.add("ght-datepicker-button");
     closeCalendarButton.innerHTML = `
-      <i class='ght-icons data-ght-tooltip="Close" ght-icons-close'></i>
+      <i class="ght-icons ght-icons-close" data-ght-tooltip="Close"></i>
     `;
 
     closeCalendarButton.addEventListener("click", (event) => {
@@ -535,28 +541,32 @@ export class GHTDatePicker {
 
     calendarGrid.appendChild(buttonsContainer);
 
+    // Time picker
     if (this.options.setTime) {
+      // Ensure state is in sync with selectedDate each render
+      if (this.selectedDate) this.syncTimeStateFromDate(this.selectedDate);
+
       const timePickerContainer = document.createElement("div");
       timePickerContainer.classList.add("ght-time-picker-container");
       timePickerContainer.innerHTML = `      
-      <div class="ght-time-picker">
-        <div class="ght-time-section">
-          <i class='ght-icons ght-icons-arrow-d-up ght-time-picker-hour-up'></i>
-          <input type="text" class="ght-hour-picker-input" value="${this.selectedHours}" readonly>
-          <i class='ght-icons ght-icons-arrow-d-down ght-time-picker-hour-down'></i>
-        </div>
-        <div class="ght-time-picker-separator">:</div>
-        <div class="ght-time-section">
-          <i class='ght-icons ght-icons-arrow-d-up ght-time-picker-minute-up'></i>
-          <input type="text" class="ght-minute-picker-input" value="${this.selectedMinutes}" readonly>
-          <i class='ght-icons ght-icons-arrow-d-down ght-time-picker-minute-down'></i>
-        </div>
-        <div class="ght-time-section">
-          <i class='ght-icons ght-icons-arrow-d-up ght-time-picker-abbreviation-up'></i>
-          <input type="text" class="ght-time-abbreviation-picker-input" value="${this.selectedTimeAmPm}" readonly>
-          <i class='ght-icons ght-icons-arrow-d-down ght-time-picker-abbreviation-down'></i>
-        </div>
-      </div>      
+        <div class="ght-time-picker">
+          <div class="ght-time-section">
+            <i class="ght-icons ght-icons-arrow-d-up ght-time-picker-hour-up"></i>
+            <input type="text" class="ght-hour-picker-input" value="${this.selectedHours}" readonly>
+            <i class="ght-icons ght-icons-arrow-d-down ght-time-picker-hour-down"></i>
+          </div>
+          <div class="ght-time-picker-separator">:</div>
+          <div class="ght-time-section">
+            <i class="ght-icons ght-icons-arrow-d-up ght-time-picker-minute-up"></i>
+            <input type="text" class="ght-minute-picker-input" value="${this.selectedMinutes}" readonly>
+            <i class="ght-icons ght-icons-arrow-d-down ght-time-picker-minute-down"></i>
+          </div>
+          <div class="ght-time-section">
+            <i class="ght-icons ght-icons-arrow-d-up ght-time-picker-abbreviation-up"></i>
+            <input type="text" class="ght-time-abbreviation-picker-input" value="${this.selectedTimeAmPm}" readonly>
+            <i class="ght-icons ght-icons-arrow-d-down ght-time-picker-abbreviation-down"></i>
+          </div>
+        </div>      
       `;
 
       const hourPickerInput = timePickerContainer.querySelector(
@@ -568,6 +578,7 @@ export class GHTDatePicker {
       const hourDown = timePickerContainer.querySelector(
         ".ght-time-picker-hour-down",
       );
+
       const minutePickerInput = timePickerContainer.querySelector(
         ".ght-minute-picker-input",
       );
@@ -577,6 +588,7 @@ export class GHTDatePicker {
       const minuteDown = timePickerContainer.querySelector(
         ".ght-time-picker-minute-down",
       );
+
       const timeAbbreviationPickerInput = timePickerContainer.querySelector(
         ".ght-time-abbreviation-picker-input",
       );
@@ -588,62 +600,58 @@ export class GHTDatePicker {
       );
 
       hourUp.addEventListener("click", () => {
-        let hour = parseInt(hourPickerInput.value);
+        let hour = parseInt(hourPickerInput.value, 10);
         hour = hour === 12 ? 1 : hour + 1;
-        hourPickerInput.value = window.GHT.utilities.padLeadingZeros(hour, 2);
+        hourPickerInput.value = String(hour).padStart(2, "0");
         this.selectedHours = hourPickerInput.value;
         this.updateSelectedTime();
       });
 
       hourDown.addEventListener("click", () => {
-        let hour = parseInt(hourPickerInput.value);
+        let hour = parseInt(hourPickerInput.value, 10);
         hour = hour === 1 ? 12 : hour - 1;
-        hourPickerInput.value = window.GHT.utilities.padLeadingZeros(hour, 2);
+        hourPickerInput.value = String(hour).padStart(2, "0");
         this.selectedHours = hourPickerInput.value;
         this.updateSelectedTime();
       });
 
+      // FIX: interval wrap with modulo
       minuteUp.addEventListener("click", () => {
-        let minute = parseInt(minutePickerInput.value);
-        minute = minute === 59 ? 0 : minute + this.options.minutesInterval;
-        minutePickerInput.value = window.GHT.utilities.padLeadingZeros(
-          minute,
-          2,
-        );
+        const current = parseInt(minutePickerInput.value, 10);
+        const next = this.stepMinute(current, this.options.minutesInterval);
+        minutePickerInput.value = String(next).padStart(2, "0");
         this.selectedMinutes = minutePickerInput.value;
         this.updateSelectedTime();
       });
 
       minuteDown.addEventListener("click", () => {
-        let minute = parseInt(minutePickerInput.value);
-        minute = minute === 0 ? 59 : minute - this.options.minutesInterval;
-        minutePickerInput.value = window.GHT.utilities.padLeadingZeros(
-          minute,
-          2,
-        );
+        const current = parseInt(minutePickerInput.value, 10);
+        const next = this.stepMinute(current, -this.options.minutesInterval);
+        minutePickerInput.value = String(next).padStart(2, "0");
         this.selectedMinutes = minutePickerInput.value;
         this.updateSelectedTime();
       });
 
       timeAbbreviationUp.addEventListener("click", () => {
-        let abbreviation = timeAbbreviationPickerInput.value;
-        abbreviation = abbreviation === "AM" ? "PM" : "AM";
+        const abbreviation =
+          timeAbbreviationPickerInput.value === "AM" ? "PM" : "AM";
         timeAbbreviationPickerInput.value = abbreviation;
-        this.selectedTimeAmPm = timeAbbreviationPickerInput.value;
+        this.selectedTimeAmPm = abbreviation;
         this.updateSelectedTime();
       });
 
       timeAbbreviationDown.addEventListener("click", () => {
-        let abbreviation = timeAbbreviationPickerInput.value;
-        abbreviation = abbreviation === "AM" ? "PM" : "AM";
+        const abbreviation =
+          timeAbbreviationPickerInput.value === "AM" ? "PM" : "AM";
         timeAbbreviationPickerInput.value = abbreviation;
-        this.selectedTimeAmPm = timeAbbreviationPickerInput.value;
+        this.selectedTimeAmPm = abbreviation;
         this.updateSelectedTime();
       });
 
       calendarGrid.appendChild(timePickerContainer);
     }
 
+    // Info panel (kept mostly intact)
     if (
       this.options.showFloralDays === true ||
       this.options.showHolidays === true
@@ -653,7 +661,6 @@ export class GHTDatePicker {
       let html = "";
       html = `
         <div class="ght-datepicker-info-panel-container ght-display-flex ght-display-direction-column ght-spacing-8 ght-mt-8">
-          
           <span class="ght-mb-8 ght-text-bold">Floral and Holidays Info: </span>
 
           <div class="ght-display-flex ght-display-direction-column">
@@ -674,21 +681,17 @@ export class GHTDatePicker {
               <span>USA Holiday</span>
             </div>            
           </div>
-          
-          <span class="ght-mb-8 ght-mt-12 ght-text-bold">Floral Days: </span>
 
+          <span class="ght-mb-8 ght-mt-12 ght-text-bold">Floral Days: </span>
           <div class="ght-row ght-gap-0">`;
 
       ght_fr_global_var_floralDays.forEach((floralDay) => {
         html += `
           <div class="ght-col-2 ght-spacing-0"> 
-              <span class="ght-special-day"> ${window.GHT.utilities.padLeadingZeros(
+              <span class="ght-special-day"> ${this.utils.padLeadingZeros(
                 floralDay.day,
                 2,
-              )}-${window.GHT.utilities.padLeadingZeros(
-                floralDay.month + 1,
-                2,
-              )} </span>
+              )}-${this.utils.padLeadingZeros(floralDay.month + 1, 2)} </span>
           </div>
 
           <div class="ght-col-10 ght-spacing-0">
@@ -706,13 +709,10 @@ export class GHTDatePicker {
       ght_fr_global_var_colombianHoliDays.forEach((holiday) => {
         html += `
           <div class="ght-col-2 ght-spacing-0"> 
-              <span class="ght-special-day"> ${window.GHT.utilities.padLeadingZeros(
+              <span class="ght-special-day"> ${this.utils.padLeadingZeros(
                 holiday.day,
                 2,
-              )}-${window.GHT.utilities.padLeadingZeros(
-                holiday.month + 1,
-                2,
-              )} </span>
+              )}-${this.utils.padLeadingZeros(holiday.month + 1, 2)} </span>
           </div>
 
           <div class="ght-col-10 ght-spacing-0">
@@ -730,13 +730,10 @@ export class GHTDatePicker {
       ght_fr_global_var_ecuatorianHolidays.forEach((holiday) => {
         html += `
           <div class="ght-col-2 ght-spacing-0"> 
-              <span class="ght-special-day"> ${window.GHT.utilities.padLeadingZeros(
+              <span class="ght-special-day"> ${this.utils.padLeadingZeros(
                 holiday.day,
                 2,
-              )}-${window.GHT.utilities.padLeadingZeros(
-                holiday.month + 1,
-                2,
-              )} </span>
+              )}-${this.utils.padLeadingZeros(holiday.month + 1, 2)} </span>
           </div>
 
           <div class="ght-col-10 ght-spacing-0">
@@ -754,13 +751,10 @@ export class GHTDatePicker {
       ght_fr_global_var_USAHolidays.forEach((holiday) => {
         html += `
           <div class="ght-col-2 ght-spacing-0"> 
-              <span class="ght-special-day"> ${window.GHT.utilities.padLeadingZeros(
+              <span class="ght-special-day"> ${this.utils.padLeadingZeros(
                 holiday.day,
                 2,
-              )}-${window.GHT.utilities.padLeadingZeros(
-                holiday.month + 1,
-                2,
-              )} </span>
+              )}-${this.utils.padLeadingZeros(holiday.month + 1, 2)} </span>
           </div>
 
           <div class="ght-col-10 ght-spacing-0">
@@ -783,11 +777,19 @@ export class GHTDatePicker {
           event.stopPropagation();
 
           const dayParts = day.innerText.split("-");
-          const month = parseInt(dayParts[1]) - 1;
-          const dayNumber = parseInt(dayParts[0]);
+          const month = parseInt(dayParts[1], 10) - 1;
+          const dayNumber = parseInt(dayParts[0], 10);
 
           this.date = new Date(this.date.getFullYear(), month, dayNumber);
-          this.selectedDate = new Date(this.date);
+
+          // Preserve time state if needed
+          const next = new Date(this.date);
+          if (this.options.setTime && this.selectedDate) {
+            // keep whatever is currently selected
+            this.applyTimeStateToDate(next);
+          }
+
+          this.selectedDate = next;
           this.inputElement.value = this.getFormattedDate(this.selectedDate);
 
           this.renderCalendar();
@@ -800,6 +802,9 @@ export class GHTDatePicker {
     this.calendarContainer.appendChild(calendarGrid);
   }
 
+  // ----------------------------
+  // Time updates (FIXED)
+  // ----------------------------
   updateSelectedTime() {
     if (!this.selectedDate) return;
 
@@ -809,15 +814,23 @@ export class GHTDatePicker {
     const minutePickerInput = this.calendarContainer.querySelector(
       ".ght-minute-picker-input",
     );
-    const timeAbbreviationPickerInput = this.calendarContainer.querySelector(
+    const ampmInput = this.calendarContainer.querySelector(
       ".ght-time-abbreviation-picker-input",
     );
 
-    const hours = parseInt(hourPickerInput.value);
-    const minutes = parseInt(minutePickerInput.value);
-    const isPM = timeAbbreviationPickerInput.value === "PM";
+    const h12 = Number(hourPickerInput?.value ?? this.selectedHours);
+    const m = Number(minutePickerInput?.value ?? this.selectedMinutes);
+    const ampm =
+      (ampmInput?.value ?? this.selectedTimeAmPm) === "PM" ? "PM" : "AM";
 
-    this.selectedDate.setHours(isPM ? hours + 12 : hours, minutes, 0);
+    this.selectedHours = String(h12).padStart(2, "0");
+    this.selectedMinutes = String(Number.isFinite(m) ? m : 0).padStart(2, "0");
+    this.selectedTimeAmPm = ampm;
+
+    const h24 = this.to24Hour(h12, ampm);
+    const mm = Number.isFinite(m) ? Math.max(0, Math.min(59, m)) : 0;
+
+    this.selectedDate.setHours(h24, mm, 0, 0);
     this.inputElement.value = this.getFormattedDate(this.selectedDate);
 
     if (typeof this.options.onChange === "function") {
@@ -826,17 +839,19 @@ export class GHTDatePicker {
   }
 
   toggleCalendar(display) {
-    this.calendarContainer.querySelector(
+    const w = this.calendarContainer.querySelector(
       ".ght-datepicker-weeks-and-days",
-    ).style.display = display;
-    this.calendarContainer.querySelector(
-      ".ght-datepicker-weekdays",
-    ).style.display = display;
-    this.calendarContainer.querySelector(
-      ".ght-datepicker-controls",
-    ).style.display = display;
+    );
+    const wd = this.calendarContainer.querySelector(".ght-datepicker-weekdays");
+    const c = this.calendarContainer.querySelector(".ght-datepicker-controls");
+    if (w) w.style.display = display;
+    if (wd) wd.style.display = display;
+    if (c) c.style.display = display;
   }
 
+  // ----------------------------
+  // Render: Month Selector
+  // ----------------------------
   renderMonthSelector() {
     const controlsContainer = document.createElement("div");
     controlsContainer.classList.add("ght-datepicker-controls");
@@ -874,18 +889,18 @@ export class GHTDatePicker {
     monthsContainer.classList.add("ght-datepicker-months-container");
 
     const monthNames = [
-      window.GHT.langHandler.translate("january"),
-      window.GHT.langHandler.translate("february"),
-      window.GHT.langHandler.translate("march"),
-      window.GHT.langHandler.translate("april"),
-      window.GHT.langHandler.translate("may"),
-      window.GHT.langHandler.translate("june"),
-      window.GHT.langHandler.translate("july"),
-      window.GHT.langHandler.translate("august"),
-      window.GHT.langHandler.translate("september"),
-      window.GHT.langHandler.translate("october"),
-      window.GHT.langHandler.translate("november"),
-      window.GHT.langHandler.translate("december"),
+      ghtI18n.t("january"),
+      ghtI18n.t("february"),
+      ghtI18n.t("march"),
+      ghtI18n.t("april"),
+      ghtI18n.t("may"),
+      ghtI18n.t("june"),
+      ghtI18n.t("july"),
+      ghtI18n.t("august"),
+      ghtI18n.t("september"),
+      ghtI18n.t("october"),
+      ghtI18n.t("november"),
+      ghtI18n.t("december"),
     ];
 
     monthNames.forEach((month, index) => {
@@ -914,15 +929,22 @@ export class GHTDatePicker {
     this.renderCalendar();
   }
 
+  // ----------------------------
+  // Show / Hide
+  // ----------------------------
   showCalendar() {
+    // Sync displayed month to selectedDate when available
     if (this.selectedDate) {
       this.date = new Date(this.selectedDate);
+      if (this.options.setTime) {
+        this.syncTimeStateFromDate(this.selectedDate);
+      }
     } else {
       this.date = new Date();
     }
 
     const rect = this.inputElement.getBoundingClientRect();
-    const calendarHeight = 320; // Ajusta al alto de tu calendario en px
+    const calendarHeight = 320;
 
     const spaceBelow = window.innerHeight - rect.bottom;
     const spaceAbove = rect.top;
@@ -930,12 +952,10 @@ export class GHTDatePicker {
     let top, left;
 
     if (spaceBelow >= calendarHeight || spaceBelow > spaceAbove) {
-      // Mostrar hacia abajo
       top = rect.bottom + window.scrollY;
       this.calendarContainer.classList.remove("ght-datepicker-up");
       this.calendarContainer.classList.add("ght-datepicker-down");
     } else {
-      // Mostrar hacia arriba
       top = rect.top + window.scrollY - calendarHeight;
       this.calendarContainer.classList.remove("ght-datepicker-down");
       this.calendarContainer.classList.add("ght-datepicker-up");
@@ -948,7 +968,6 @@ export class GHTDatePicker {
     this.calendarVisible = true;
 
     this.renderCalendar();
-
     this.ignoreNextDocumentClick = true;
   }
 
@@ -965,21 +984,25 @@ export class GHTDatePicker {
 
     const isClickInsideModal = this.calendarContainer.contains(event.target);
     const isClickOnInput = event.target === this.inputElement;
+    const isClickOnIcon =
+      this.calendarIcon && this.calendarIcon.contains(event.target);
 
-    if (!isClickInsideModal && !isClickOnInput) {
+    if (!isClickInsideModal && !isClickOnInput && !isClickOnIcon) {
       this.hideCalendar();
     }
   }
 
+  // ----------------------------
+  // Input handling
+  // ----------------------------
   handleInputChange(event) {
     const value = event.target.value;
+
     const date = this.parseDate(value);
     if (date) {
       this.setDate(date);
     } else {
-      // if (value.length >= 3) {
-      //   this.resolveCommand(value);
-      // }
+      // commands not used
     }
 
     if (value === "") {
@@ -988,32 +1011,12 @@ export class GHTDatePicker {
     }
   }
 
-  resolveCommand(command) {
-    if (ght_fr_global_var_valid_comamnds.includes(command.toLowerCase())) {
-      this.renderCommand(command);
-    } else {
-      console.log("Invalid command");
-    }
-  }
-
-  renderCommand(command) {
-    this.calendarContainer.innerHTML = "";
-
-    if (command.toLowerCase() === "today") {
-      const div = document.createElement("div");
-      div.classList.add("ght-datepicker-command");
-      div.innerHTML = `
-        <span class="ght-text-bold">Today: </span>
-        <span>${this.getFormattedDate(new Date())}</span>
-      `;
-      this.calendarContainer.appendChild(div);
-    }
-  }
-
   parseDate(dateString) {
+    // NOTE: still parses only DATE (kept from your original),
+    // but setDate() now preserves time picker state.
     const formats = [
-      /(\d{4})[\/-](\d{2})[\/-](\d{2})/, // YYYY/MM/DD o YYYY-MM-DD
-      /(\d{2})[\/-](\d{2})[\/-](\d{4})/, // DD/MM/YYYY o DD-MM-YYYY
+      /(\d{4})[\/-](\d{2})[\/-](\d{2})/, // YYYY/MM/DD or YYYY-MM-DD
+      /(\d{2})[\/-](\d{2})[\/-](\d{4})/, // DD/MM/YYYY or DD-MM-YYYY
     ];
 
     for (const format of formats) {
@@ -1045,17 +1048,96 @@ export class GHTDatePicker {
     return null;
   }
 
-  selectDate(day) {
-    this.selectedDate = new Date(
-      this.date.getFullYear(),
-      this.date.getMonth(),
-      day,
-    );
+  escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
 
-    if (this.options.setTime) {
-      this.selectedDate.setHours(12, 0, 0); // 12:00 AM
+  /**
+   * Parse using this.options.format (supports YYYY MM DD hh mm ss).
+   * Example format: "YYYY/MM/DD hh:mm" or "YYYY-MM-DD hh:mm:ss"
+   */
+  parseByFormat(dateString, format) {
+    if (!dateString || !format) return null;
+
+    const tokenPatterns = {
+      YYYY: "(\\d{4})",
+      MM: "(\\d{2})",
+      DD: "(\\d{2})",
+      hh: "(\\d{2})",
+      mm: "(\\d{2})",
+      ss: "(\\d{2})",
+    };
+
+    const tokens = [];
+    let pattern = this.escapeRegex(format);
+
+    // Replace tokens in a safe order (longer first)
+    ["YYYY", "MM", "DD", "hh", "mm", "ss"].forEach((t) => {
+      if (pattern.includes(this.escapeRegex(t))) {
+        pattern = pattern.replace(this.escapeRegex(t), tokenPatterns[t]);
+        tokens.push(t);
+      }
+    });
+
+    // allow extra surrounding whitespace
+    const re = new RegExp("^\\s*" + pattern + "\\s*$");
+    const match = dateString.match(re);
+    if (!match) return null;
+
+    const values = {};
+    tokens.forEach((t, idx) => (values[t] = parseInt(match[idx + 1], 10)));
+
+    const year = values.YYYY ?? 0;
+    const month = (values.MM ?? 1) - 1;
+    const day = values.DD ?? 1;
+
+    const hour = values.hh ?? 0;
+    const minute = values.mm ?? 0;
+    const second = values.ss ?? 0;
+
+    // basic validation
+    if (month < 0 || month > 11) return null;
+    if (hour < 0 || hour > 23) return null;
+    if (minute < 0 || minute > 59) return null;
+    if (second < 0 || second > 59) return null;
+
+    const d = new Date(year, month, day, hour, minute, second, 0);
+
+    // strict date validation (avoid overflow like 2025/02/31)
+    if (
+      d.getFullYear() !== year ||
+      d.getMonth() !== month ||
+      d.getDate() !== day ||
+      d.getHours() !== hour ||
+      d.getMinutes() !== minute ||
+      d.getSeconds() !== second
+    ) {
+      return null;
     }
 
+    return d;
+  }
+
+  // ----------------------------
+  // Selection
+  // ----------------------------
+  selectDate(day) {
+    const next = new Date(this.date.getFullYear(), this.date.getMonth(), day);
+
+    if (this.options.setTime) {
+      // Preserve current time-state
+      this.applyTimeStateToDate(next);
+    }
+
+    // Respect min/max
+    if (
+      (this.minDate && next < this.stripTime(this.minDate)) ||
+      (this.maxDate && next > this.stripTime(this.maxDate))
+    ) {
+      return;
+    }
+
+    this.selectedDate = next;
     this.inputElement.value = this.getFormattedDate(this.selectedDate);
 
     if (this.options.closeCalendarAtPick) {
@@ -1069,8 +1151,11 @@ export class GHTDatePicker {
     this.renderCalendar();
   }
 
-  getFormattedDate() {
-    const dateToFormat = this.selectedDate || this.date;
+  // ----------------------------
+  // Formatting
+  // ----------------------------
+  getFormattedDate(dateOverride = null) {
+    const dateToFormat = dateOverride || this.selectedDate || this.date;
 
     const year = dateToFormat.getFullYear();
     const month = String(dateToFormat.getMonth() + 1).padStart(2, "0");
@@ -1088,6 +1173,9 @@ export class GHTDatePicker {
       .replace("ss", seconds);
   }
 
+  // ----------------------------
+  // External API
+  // ----------------------------
   setDate(date) {
     const normalized = this.normalizeDate(date);
     if (!normalized) {
@@ -1095,12 +1183,49 @@ export class GHTDatePicker {
       return;
     }
 
-    this.date = new Date(normalized);
-    this.selectedDate = new Date(normalized);
-    this.inputElement.value = this.getFormattedDate();
+    const next = new Date(normalized);
+
+    if (this.options.setTime) {
+      // If incoming date includes non-midnight time, sync state from it
+      if (
+        next.getHours() !== 0 ||
+        next.getMinutes() !== 0 ||
+        next.getSeconds() !== 0
+      ) {
+        this.syncTimeStateFromDate(next);
+      } else {
+        // Otherwise apply current picker state
+        this.applyTimeStateToDate(next);
+      }
+    }
+
+    // Clamp by min/max (date-only constraints)
+    if (this.minDate && this.stripTime(next) < this.stripTime(this.minDate)) {
+      next.setTime(this.stripTime(this.minDate).getTime());
+      if (this.options.setTime) this.applyTimeStateToDate(next);
+    }
+    if (this.maxDate && this.stripTime(next) > this.stripTime(this.maxDate)) {
+      next.setTime(this.stripTime(this.maxDate).getTime());
+      if (this.options.setTime) this.applyTimeStateToDate(next);
+    }
+
+    this.date = new Date(next);
+    this.selectedDate = new Date(next);
+    this.inputElement.value = this.getFormattedDate(this.selectedDate);
     this.renderCalendar();
+
+    if (typeof this.options.onChange === "function") {
+      this.options.onChange(this.getFormattedDate(this.selectedDate));
+    }
   }
 
+  getDate() {
+    return this.selectedDate || this.date;
+  }
+
+  // ----------------------------
+  // Normalization helpers
+  // ----------------------------
   normalizeDate(value) {
     if (!value) return null;
 
@@ -1109,8 +1234,15 @@ export class GHTDatePicker {
     }
 
     if (typeof value === "string") {
-      const parsed = this.parseDate(value);
-      if (parsed) return parsed;
+      // ✅ 1) parse exacto por formato (incluye hora/min/seg si existen)
+      const byFormat = this.parseByFormat(value, this.options.format);
+      if (byFormat) return byFormat;
+
+      // ✅ 2) fallback: parse por patrones legacy (solo fecha)
+      const parsedDateOnly = this.parseDate(value);
+      if (parsedDateOnly) return parsedDateOnly;
+
+      // ✅ 3) fallback final: Date nativo (ojo con strings con /)
       const native = new Date(value);
       if (!isNaN(native.getTime())) return native;
     }
@@ -1119,10 +1251,73 @@ export class GHTDatePicker {
     return null;
   }
 
-  getDate() {
-    return this.date;
+  normalizeMinutesInterval(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return 1;
+    const int = Math.floor(n);
+    if (int < 1) return 1;
+    if (int > 59) return 59;
+    return int;
   }
 
+  stripTime(d) {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    return x;
+  }
+
+  // ----------------------------
+  // Time helpers (FIXED)
+  // ----------------------------
+  to12HourParts(date) {
+    const h24 = date.getHours();
+    const minutes = date.getMinutes();
+    const ampm = h24 >= 12 ? "PM" : "AM";
+    let h12 = h24 % 12;
+    if (h12 === 0) h12 = 12;
+
+    return {
+      hours: String(h12).padStart(2, "0"),
+      minutes: String(minutes).padStart(2, "0"),
+      ampm,
+    };
+  }
+
+  to24Hour(hours12, ampm) {
+    const h = Number(hours12);
+    if (!Number.isFinite(h) || h < 1 || h > 12) return 0;
+
+    if (ampm === "AM") return h === 12 ? 0 : h; // 12 AM -> 0
+    return h === 12 ? 12 : h + 12; // 12 PM -> 12
+  }
+
+  stepMinute(currentMinute, delta) {
+    const m = Number(currentMinute);
+    const safe = Number.isFinite(m) ? m : 0;
+    return (safe + delta + 600) % 60;
+  }
+
+  syncTimeStateFromDate(date) {
+    const parts = this.to12HourParts(date);
+    this.selectedHours = parts.hours;
+    this.selectedMinutes = parts.minutes;
+    this.selectedTimeAmPm = parts.ampm;
+  }
+
+  applyTimeStateToDate(date) {
+    const h12 = Number(this.selectedHours);
+    const m = Number(this.selectedMinutes);
+
+    const h24 = this.to24Hour(h12, this.selectedTimeAmPm);
+    const mm = Number.isFinite(m) ? Math.max(0, Math.min(59, m)) : 0;
+
+    date.setHours(h24, mm, 0, 0);
+    return date;
+  }
+
+  // ----------------------------
+  // Holiday helpers (kept)
+  // ----------------------------
   isFloralDay(month, day) {
     return ght_fr_global_var_floralDays.some(
       (floralDay) => floralDay.month === month && floralDay.day === day,
@@ -1148,6 +1343,9 @@ export class GHTDatePicker {
   }
 }
 
+// ----------------------------
+// Week number helper (kept)
+// ----------------------------
 function ght_fr_global_fx_getWeekNumber(date) {
   const d = new Date(date);
   d.setHours(0, 0, 0, 0);
@@ -1156,6 +1354,9 @@ function ght_fr_global_fx_getWeekNumber(date) {
   return Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
 }
 
+// ----------------------------
+// Globals (kept from your file)
+// ----------------------------
 const ght_fr_global_var_floralDays = [
   { month: 0, day: 1, name: "New Year's Day" },
   { month: 0, day: 29, name: "Chinese New Year" },

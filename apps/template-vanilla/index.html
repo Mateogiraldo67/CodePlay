@@ -6,11 +6,87 @@
   <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>template-vanilla</title>
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css" />
+
+  <script type="module" src="/src/main.js"></script>
 </head>
 
 <body>
-  <button id="my-button">Click me</button>
-  <script type="module" src="/src/main.js"></script>
+
+  <header class="ght-header ght-header-classic">
+    <div class="ght-header-title">
+      <span class="ght-header-classic-title-text">Page Name</span>
+    </div>
+    <div class="ght-header-tools">
+      <i class="ght-icons ght-icons-bell"></i>
+      <i class="ght-icons ght-icons-help-center"></i>
+      <i class="ght-icons ght-icons-about"></i>
+      <i class="ght-icons ght-icons-settings"></i>
+      <i class='ght-icons ght-icons-night-light ght-theme-toggle'></i>
+    </div>
+  </header>
+
+  <main class="ght-container-fluid">
+
+    <section class="ght-mt-20">
+      <div class="ght-row">
+        <div class="ght-col-3">
+          <button type="button" id="btnAlert" class="ght-btn ght-btn-primary ght-btn-small"
+            data-ght-tooltip="Tooltip example">
+            <span class="ght-btn-text">Save</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="ght-mt-20">
+      <div class="ght-row">
+        <div class="ght-col-3">
+          <div class="ght-datepicker-container">
+            <label class="ght-datepicker-label">Date</label>
+            <div class="ght-datepicker-wrapper">
+              <input autocomplete="off" id="ghtDatePicker1" type="text" class="ght-datepicker-textfield"
+                placeholder="Placeholder">
+              <i class="ght-icons ght-icons-calendar-date ght-datepicker-icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ght-mt-20">
+
+      <div class="ght-row">
+        <div class="ght-col-12">
+          <div class="ght-tab-wrapper">
+            <div class="ght-tab">
+              <button type="button" class="ght-tab-link ght-tab-default-open" data-target="tab1">Tab 1</button>
+              <button type="button" class="ght-tab-link" data-target="tab2">Tab 2</button>
+              <button type="button" class="ght-tab-link" data-target="tab3">Tab 3</button>
+            </div>
+          </div>
+
+          <div id="tab1" class="ght-tab-content" auto-resize="230">
+
+          </div>
+
+          <div id="tab2" class="ght-tab-content" auto-resize="230">
+
+          </div>
+
+          <div id="tab3" class="ght-tab-content" auto-resize="230">
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+
 </body>
 
 </html>

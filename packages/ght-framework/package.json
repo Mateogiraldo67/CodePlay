@@ -1,5 +1,5 @@
 {
-  "name": "@company/ght-framework",
+  "name": "@ghtcorp/ght-framework",
   "version": "5.0.0",
   "private": false,
   "type": "module",
@@ -14,9 +14,13 @@
   "style": "./dist/ght-framework.css",
   "files": ["dist"],
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "prepublishOnly": "npm run build"
   },
   "sideEffects": [
     "**/*.css"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

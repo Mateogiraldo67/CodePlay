@@ -48,6 +48,9 @@
  * - No state persistence across page reload.
  *
  */
+
+import { ghtI18n } from "../i18n/index.js";
+
 export class GHTBot {
   constructor({
     selector = ".ght-bot-toggle",
@@ -146,13 +149,13 @@ export class GHTBot {
         this.agents = [
           {
             id: "default",
-            name: window.GHT.langHandler.translate("default", this.language),
+            name: ghtI18n.t("default", this.language),
           },
         ];
       } else {
         this.agents.unshift({
           id: "default",
-          name: window.GHT.langHandler.translate("default", this.language),
+          name: ghtI18n.t("default", this.language),
         });
       }
     }
@@ -489,10 +492,10 @@ export class GHTBot {
           contenteditable="true"
           role="textbox"
           aria-multiline="true"         
-        ><p data-placeholder="${window.GHT.langHandler.translate(
+        ><p data-placeholder="${ghtI18n.t(
           "write_a_message",
           this.language,
-        )} (${window.GHT.langHandler.translate(
+        )} (${ghtI18n.t(
           "shift_enter_to_break_line",
           this.language,
         )})"></p></div>
@@ -521,7 +524,7 @@ export class GHTBot {
       html += `
        
           <button type="button" class="ght-btn ght-btn-secondary ght-btn-small ght-width-auto" data-ght-dropwdown-target="ght-bot-agents-opts" data-ght-toggle="ght-dropdown-menu">       
-            <span class="ght-btn-text"> ${window.GHT.langHandler.translate("new_chat", this.language)}</span>
+            <span class="ght-btn-text"> ${ghtI18n.t("new_chat", this.language)}</span>
             <i class='ght-icons ght-icons-arrow-s-down'></i>
           </button>
 
@@ -546,35 +549,26 @@ export class GHTBot {
           <div id="ght-bot-config-opts" class="ght-dropdown-menu">
 
             <div class="ght-bot-config-opt-label">
-              ${window.GHT.langHandler.translate("size", this.language)}
+              ${ghtI18n.t("size", this.language)}
             </div>
 
             <div data-ght-bot-config-opt="default" class="ght-dropdown-item ght-selected ght-bot-config-opt-size">
               <div class="ght-bot-config-opt">
-                <span>${window.GHT.langHandler.translate(
-                  "default",
-                  this.language,
-                )}</span>
+                <span>${ghtI18n.t("default", this.language)}</span>
                 <i class='ght-icons ght-icons-done'></i>
               </div>
             </div>
 
             <div data-ght-bot-config-opt="large" class="ght-dropdown-item ght-bot-config-opt-size">
               <div class="ght-bot-config-opt">
-                <span>${window.GHT.langHandler.translate(
-                  "large",
-                  this.language,
-                )}</span>
+                <span>${ghtI18n.t("large", this.language)}</span>
                 <i class='ght-icons ght-icons-done ght-hidden'></i>
               </div>
             </div>
 
             <div data-ght-bot-config-opt="medium" class="ght-dropdown-item ght-bot-config-opt-size">
               <div class="ght-bot-config-opt">
-                <span>${window.GHT.langHandler.translate(
-                  "medium",
-                  this.language,
-                )}</span>
+                <span>${ghtI18n.t("medium", this.language)}</span>
                 <i class='ght-icons ght-icons-done ght-hidden'></i>
               </div>
             </div>
@@ -635,12 +629,7 @@ export class GHTBot {
     agentOptions.forEach((option) => {
       option.addEventListener("click", async () => {
         if (this.chatSessions.length >= this.maxChatSessions) {
-          alert(
-            window.GHT.langHandler.translate(
-              "max_chat_sessions_reached",
-              this.language,
-            ),
-          );
+          alert(ghtI18n.t("max_chat_sessions_reached", this.language));
           return;
         }
 
@@ -785,12 +774,9 @@ export class GHTBot {
     if (!this.input.innerHTML.trim()) {
       this.input.innerHTML =
         '<p data-placeholder="' +
-        window.GHT.langHandler.translate("write_a_message", this.language) +
+        ghtI18n.t("write_a_message", this.language) +
         " (" +
-        window.GHT.langHandler.translate(
-          "shift_enter_to_break_line",
-          this.language,
-        ) +
+        ghtI18n.t("shift_enter_to_break_line", this.language) +
         ')"></p>';
       return;
     }
@@ -1210,10 +1196,7 @@ export class GHTBot {
 
     html += `<div class="ght-bot-chat-message-error ght-hidden">
       <i class='ght-icons ght-icons-alert'></i>
-      ${window.GHT.langHandler.translate(
-        "there_was_an_error_processing_your_request",
-        this.language,
-      )}
+      ${ghtI18n.t("there_was_an_error_processing_your_request", this.language)}
     </div>
   `;
 
@@ -1426,10 +1409,7 @@ export class GHTBot {
     </div>
     <div class="ght-bot-chat-message-error ght-hidden">
     <i class='ght-icons ght-icons-alert'></i>
-      ${window.GHT.langHandler.translate(
-        "there_was_an_error_processing_your_request",
-        this.language,
-      )}
+      ${ghtI18n.t("there_was_an_error_processing_your_request", this.language)}
     </div>
     `;
 

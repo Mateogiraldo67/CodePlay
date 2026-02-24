@@ -59,6 +59,8 @@
  * - clearPanel(type) should be called after successful submission.
  *
  */
+
+import { ghtI18n } from "../i18n/index.js";
 export class GHTFeedback {
   constructor({
     selector = ".ght-feedback-toggle",
@@ -104,12 +106,12 @@ export class GHTFeedback {
           dropdownIssueItem.classList.add("ght-dropdown-item");
           dropdownIssueItem.innerHTML = `
             <i class="ght-icons ght-icons-bug"></i>
-            ${window.GHT.langHandler.translate("report_issue")}
+            ${ghtI18n.t("report_issue")}
           `;
 
           this.issuePanel = new GHTPanel({
             width: "300px",
-            title: window.GHT.langHandler.translate("report_issue"),
+            title: ghtI18n.t("report_issue"),
             contentHTML: "",
             blockUserInteraction: false,
             position: "right",
@@ -125,8 +127,7 @@ export class GHTFeedback {
             "ght-feedback-btn-submit",
           );
           btnIssueSubmit.setAttribute("type", "button");
-          btnIssueSubmit.innerHTML =
-            window.GHT.langHandler.translate("submit_issue");
+          btnIssueSubmit.innerHTML = ghtI18n.t("submit_issue");
 
           btnIssueSubmit.addEventListener("click", () => {
             const issueText = this.issuePanel.content
@@ -171,12 +172,12 @@ export class GHTFeedback {
           dropdownFeatureItem.classList.add("ght-dropdown-item");
           dropdownFeatureItem.innerHTML = `
             <i class="ght-icons ght-icons-tools"></i>
-            ${window.GHT.langHandler.translate("suggest_feature")}
+            ${ghtI18n.t("suggest_feature")}
           `;
 
           this.featurePanel = new GHTPanel({
             width: "300px",
-            title: window.GHT.langHandler.translate("suggest_feature"),
+            title: ghtI18n.t("suggest_feature"),
             contentHTML: "",
             blockUserInteraction: false,
             position: "right",
@@ -193,8 +194,7 @@ export class GHTFeedback {
             "ght-feedback-btn-submit",
           );
           btnFeatureSubmit.setAttribute("type", "button");
-          btnFeatureSubmit.innerHTML =
-            window.GHT.langHandler.translate("submit_suggestion");
+          btnFeatureSubmit.innerHTML = ghtI18n.t("submit_suggestion");
 
           btnFeatureSubmit.addEventListener("click", () => {
             const featureText = this.featurePanel.content
@@ -240,12 +240,12 @@ export class GHTFeedback {
           dropdownOtherItem.classList.add("ght-dropdown-item");
           dropdownOtherItem.innerHTML = `
             <i class="ght-icons ght-icons-feedback"></i>
-            ${window.GHT.langHandler.translate("my_feedback")}
+            ${ghtI18n.t("my_feedback")}
           `;
 
           this.otherPanel = new GHTPanel({
             width: "300px",
-            title: window.GHT.langHandler.translate("my_feedback"),
+            title: ghtI18n.t("my_feedback"),
             contentHTML: "",
             blockUserInteraction: false,
             position: "right",
@@ -260,8 +260,7 @@ export class GHTFeedback {
             "ght-feedback-btn-submit",
           );
           btnOtherSubmit.setAttribute("type", "button");
-          btnOtherSubmit.innerHTML =
-            window.GHT.langHandler.translate("submit_feedback");
+          btnOtherSubmit.innerHTML = ghtI18n.t("submit_feedback");
 
           btnOtherSubmit.addEventListener("click", () => {
             const otherText = this.otherPanel.content
@@ -326,15 +325,13 @@ export class GHTFeedback {
     const content = document.createElement("div");
     content.innerHTML = `
       <p>
-         ${window.GHT.langHandler.translate("describe_issue")}
+         ${ghtI18n.t("describe_issue")}
       </p>
       <div class="ght-row">        
         <div class="ght-col-12 ght-spacing-0">
           <div class="ght-textarea-wrapper">
-              <label class="ght-textarea-label">${window.GHT.langHandler.translate(
-                "issue",
-              )}</label>
-              <textarea maxlength="500" class="ght-textarea" placeholder="${window.GHT.langHandler.translate(
+              <label class="ght-textarea-label">${ghtI18n.t("issue")}</label>
+              <textarea maxlength="500" class="ght-textarea" placeholder="${ghtI18n.t(
                 "describe_issue",
               )}" style="height: 150px;"></textarea>
               <div class="ght-display-flex ght-justify-between">
@@ -356,12 +353,12 @@ export class GHTFeedback {
       </div>
        <div class="ght-row ght-mt-8">
         <div class="ght-col-12 ght-spacing-0 ght-display-flex ght-justify-center">
-          <span>${window.GHT.langHandler.translate("or")}</span>
+          <span>${ghtI18n.t("or")}</span>
         </div>
       </div>
       <div class="ght-row ght-mt-8">
         <div class="ght-col-12 ght-spacing-0">
-          <button type="button" class="ght-btn ght-btn-secondary ght-feedback-btn-screenshot">${window.GHT.langHandler.translate(
+          <button type="button" class="ght-btn ght-btn-secondary ght-feedback-btn-screenshot">${ghtI18n.t(
             "take_screenshot",
           )}</button>
         </div>
@@ -474,15 +471,13 @@ export class GHTFeedback {
     const content = document.createElement("div");
     content.innerHTML = `
       <p>
-         ${window.GHT.langHandler.translate("suggest_feature_desc")}
+         ${ghtI18n.t("suggest_feature_desc")}
       </p>
       <div class="ght-row">        
         <div class="ght-col-12 ght-spacing-0">
           <div class="ght-textarea-wrapper">
-              <label class="ght-textarea-label">${window.GHT.langHandler.translate(
-                "feature",
-              )}</label>
-              <textarea maxlength="500" class="ght-textarea" placeholder="${window.GHT.langHandler.translate(
+              <label class="ght-textarea-label">${ghtI18n.t("feature")}</label>
+              <textarea maxlength="500" class="ght-textarea" placeholder="${ghtI18n.t(
                 "suggest_feature",
               )}" style="height: 150px;"></textarea>
               <div class="ght-display-flex ght-justify-between">
@@ -504,12 +499,12 @@ export class GHTFeedback {
       </div>
        <div class="ght-row ght-mt-8">
         <div class="ght-col-12 ght-spacing-0 ght-display-flex ght-justify-center">
-          <span>${window.GHT.langHandler.translate("or")}</span>
+          <span>${ghtI18n.t("or")}</span>
         </div>
       </div>
       <div class="ght-row ght-mt-8">
         <div class="ght-col-12 ght-spacing-0">
-          <button type="button" class="ght-btn ght-btn-secondary ght-feedback-btn-screenshot">${window.GHT.langHandler.translate(
+          <button type="button" class="ght-btn ght-btn-secondary ght-feedback-btn-screenshot">${ghtI18n.t(
             "take_screenshot",
           )}</button>
         </div>
@@ -622,15 +617,13 @@ export class GHTFeedback {
     const content = document.createElement("div");
     content.innerHTML = `
       <p>
-         ${window.GHT.langHandler.translate("your_feedback_help")}      
+         ${ghtI18n.t("your_feedback_help")}      
       </p>
       <div class="ght-row">        
         <div class="ght-col-12 ght-spacing-0">
           <div class="ght-textarea-wrapper">
-              <label class="ght-textarea-label">${window.GHT.langHandler.translate(
-                "feedback",
-              )}</label>
-              <textarea maxlength="500" class="ght-textarea" placeholder="${window.GHT.langHandler.translate(
+              <label class="ght-textarea-label">${ghtI18n.t("feedback")}</label>
+              <textarea maxlength="500" class="ght-textarea" placeholder="${ghtI18n.t(
                 "your_feedback",
               )}" style="height: 150px;"></textarea>
               <div class="ght-display-flex ght-justify-between">
@@ -652,12 +645,12 @@ export class GHTFeedback {
       </div>
        <div class="ght-row ght-mt-8">
         <div class="ght-col-12 ght-spacing-0 ght-display-flex ght-justify-center">
-          <span>${window.GHT.langHandler.translate("or")}</span>
+          <span>${ghtI18n.t("or")}</span>
         </div>
       </div>
       <div class="ght-row ght-mt-8">
         <div class="ght-col-12 ght-spacing-0">
-          <button type="button" class="ght-btn ght-btn-secondary ght-feedback-btn-screenshot">${window.GHT.langHandler.translate(
+          <button type="button" class="ght-btn ght-btn-secondary ght-feedback-btn-screenshot">${ghtI18n.t(
             "take_screenshot",
           )}</button>
         </div>
