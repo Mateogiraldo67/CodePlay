@@ -71,6 +71,7 @@ export class GHTBot {
     apiKey = null,
     asyncMode = true,
     chatMenuCollapse = false,
+    agentBridgeContext = {},
   }) {
     this.selector = selector;
     this.botName = botName;
@@ -125,6 +126,7 @@ export class GHTBot {
     this.attachtments = [];
     this.chatMenuCollapse = chatMenuCollapse;
     this.ghtAlert = new GHTAlert();
+    this.agentBridgeContext = agentBridgeContext;
     this.init();
   }
 
@@ -450,7 +452,7 @@ export class GHTBot {
       <div class="ght-bot-splash-screen">
 
         <div class="ght-bot-splash-screen-maina-icon">
-          <i class='ght-icons ght-icons-connect'></i>
+          <i class="ght-icons" style="width:100px;height:120px;mask: url(https://ghtstoragecdn.blob.core.windows.net/images/WFCopilot_Genesis/agent_logo.svg) no-repeat center;"></i>
         </div>
 
         <div class="ght-bot-splash-screen-content">
@@ -988,19 +990,7 @@ export class GHTBot {
           contextMessage: message,
           asyncMode: this.asyncMode,
           files: this.attachtments,
-          agentBridgeContext: {
-            mcpConfig: [
-              {
-                mcpname: "wfgraphql",
-                headers: [
-                  {
-                    name: "Ocp-Apim-Subscription-Key",
-                    value: "d83c45ae6f9849a49e4adeab575966e8",
-                  },
-                ],
-              },
-            ],
-          },
+          agentBridgeContext: this.agentBridgeContext,
         });
 
         let currentSessionId = beginConversation.chatThreadId;
@@ -1070,19 +1060,7 @@ export class GHTBot {
             contextMessage: message,
             asyncMode: this.asyncMode,
             files: this.attachtments,
-            agentBridgeContext: {
-              mcpConfig: [
-                {
-                  mcpname: "wfgraphql",
-                  headers: [
-                    {
-                      name: "Ocp-Apim-Subscription-Key",
-                      value: "d83c45ae6f9849a49e4adeab575966e8",
-                    },
-                  ],
-                },
-              ],
-            },
+            agentBridgeContext: this.agentBridgeContext,
           });
 
           chatSession.isNewChat = false;
@@ -1138,6 +1116,7 @@ export class GHTBot {
             message: message,
             agentId: chatSession.agentId,
             files: this.attachtments,
+            agentBridgeContext: this.agentBridgeContext,
           };
 
           if (this.asyncMode == true) {
