@@ -9950,6 +9950,13 @@ body.ght-theme-dark .ght-header-classic .ght-icons {
   transform-origin: center;
 }
 
+.ght-loader-container .ght-icons {
+}
+
+body:is(.ght-theme-dark, .dark-theme) .ght-loader-label {
+  color: var(--white);
+}
+
 /* ------------------------------------------------------------------------------------------------  */
 
 /* TRANSFER LIST */

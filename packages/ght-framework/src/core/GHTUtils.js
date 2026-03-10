@@ -65,19 +65,13 @@ export class GHTUtils {
   convertToShortDate(date, includeZ = true) {
     if (!Date.parse(date)) return null;
     const adjustedDate = includeZ ? `${date}Z` : date;
-    return ght_fr_global_fx_ghtFormatDate(
-      adjustedDate,
-      window.GHT.ghtDateConstants.shortDate,
-    );
+    return ght_fr_global_fx_ghtFormatDate(adjustedDate, "MM/dd/yyyy");
   }
 
   convertToLongDate(date, includeZ = true) {
     if (!Date.parse(date)) return null;
     const adjustedDate = includeZ ? `${date}Z` : date;
-    return ght_fr_global_fx_ghtFormatDate(
-      adjustedDate,
-      window.GHT.ghtDateConstants.longDate,
-    );
+    return ght_fr_global_fx_ghtFormatDate(adjustedDate, "MM/dd/yyyy HH:mm");
   }
 
   convertToLongDateTime(date, includeZ = true) {
@@ -85,7 +79,7 @@ export class GHTUtils {
     const adjustedDate = includeZ ? `${date}Z` : date;
     return ght_fr_global_fx_ghtFormatDate(
       adjustedDate,
-      window.GHT.ghtDateConstants.longDateTime,
+      "MM/dd/yyyy HH:mm:ss a",
     );
   }
 
@@ -286,12 +280,12 @@ function ght_fr_global_fx_ghtFormatDate(date, format) {
   };
 
   switch (format) {
-    case window.GHT.ghtDateConstants.shortDate:
+    case "MM/dd/yyyy":
       options.hour = undefined;
       options.minute = undefined;
       options.second = undefined;
       break;
-    case window.GHT.ghtDateConstants.longDate:
+    case "MM/dd/yyyy HH:mm":
       options.second = undefined;
       break;
     default:

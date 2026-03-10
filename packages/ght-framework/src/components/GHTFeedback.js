@@ -61,6 +61,9 @@
  */
 
 import { ghtI18n } from "../i18n/index.js";
+import { GHTPanel } from "./GHTPanel.js";
+import { GHTDropdown } from "./GHTDropdown.js";
+
 export class GHTFeedback {
   constructor({
     selector = ".ght-feedback-toggle",
@@ -316,7 +319,7 @@ export class GHTFeedback {
       } else {
         feedbackSelector.setAttribute("data-ght-toggle", "ght-dropdown-menu");
         feedbackSelector.insertAdjacentElement("afterend", dropdownMenu);
-        window.GHT.dropdown.registerDropdown(feedbackSelector);
+        new GHTDropdown().registerDropdown(feedbackSelector);
       }
     }
   }

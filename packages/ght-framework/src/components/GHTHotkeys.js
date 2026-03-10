@@ -23,6 +23,9 @@
  * - Override default browser shortcuts unintentionally.
  * - Use preventDefault unnecessarily inside editable inputs.
  */
+
+import { ghtI18n } from "../i18n/index.js";
+
 export class GHTHotkeys {
   /**
    * @param {Object} config
@@ -79,7 +82,7 @@ export class GHTHotkeys {
     if (this.toggleFeedbackShortCut && feeback) {
       this.bind({
         combo: this.toggleFeedbackShortCut,
-        description: window.GHT.langHandler.translate("show_hide_feedback"),
+        description: ghtI18n.t("show_hide_feedback"),
         callback: () => this.#toggleFeedback(),
       });
     }
@@ -187,7 +190,7 @@ export class GHTHotkeys {
         </div>
         <div class="ght-hotkey-description">${
           hotkey.description == "Show/Hide hotkeys modal"
-            ? window.GHT.langHandler.translate("show_hide_shortcuts")
+            ? ghtI18n.t("show_hide_shortcuts")
             : hotkey.description
         }</div>
       </div>
@@ -195,7 +198,7 @@ export class GHTHotkeys {
       )
       .join("");
 
-    let notShortcuts = `<p data-ght-i18n="no_shortcuts_available">${window.GHT.langHandler.translate(
+    let notShortcuts = `<p data-ght-i18n="no_shortcuts_available">${ghtI18n.t(
       "no_shortcuts_available",
     )}</p>`;
 
@@ -203,7 +206,7 @@ export class GHTHotkeys {
       <div class="ght-hotkeys-overlay">
         <div class="ght-hotkeys-container">
           <button class="ght-hotkeys-close">&times;</button>
-          <h4 data-ght-i18n="keyboard_shortcuts">${window.GHT.langHandler.translate(
+          <h4 data-ght-i18n="keyboard_shortcuts">${ghtI18n.t(
             "keyboard_shortcuts",
           )}</h4>
           ${hotkeysHtml || notShortcuts}

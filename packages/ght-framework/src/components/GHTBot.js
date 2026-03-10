@@ -50,6 +50,8 @@
  */
 
 import { ghtI18n } from "../i18n/index.js";
+import { GHTPanel } from "./GHTPanel.js";
+import { GHTAlert } from "./GHTAlert.js";
 
 export class GHTBot {
   constructor({
