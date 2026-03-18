@@ -36,9 +36,14 @@ Before accepting any generated HTML as valid, verify each rule:
 
 ### Structure
 - [ ] The document is valid HTML5
-- [ ] `<main>` contains all page sections
-- [ ] Sections follow the mandatory order defined in the page type spec (if one exists)
+- [ ] **MANDATORY**: Uses exact GHTFramework CDN links in head:
+  - [ ] CSS: `https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css`
+  - [ ] Icons: `https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css`
+  - [ ] JS: `https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js`
+- [ ] **MANDATORY**: Includes exact header structure with `.ght-header .ght-header-classic`
+- [ ] **MANDATORY**: `<main class="ght-pt-24">` wraps all page content
 - [ ] `<script src="index.js"></script>` is present at the bottom of `<body>`
+- [ ] Sections follow the mandatory order defined in the page type spec (if one exists)
 
 ### Classes
 - [ ] Only GHTFramework classes are used — no custom CSS classes
@@ -59,9 +64,12 @@ Before accepting any generated HTML as valid, verify each rule:
 - [ ] No inline `<script>` blocks inside the HTML
 
 ### General
-- [ ] No external libraries or CDN links
+- [ ] No external libraries or CDN links (except GHTFramework CDNs listed above)
 - [ ] No custom CSS files other than GHTFramework
 - [ ] No frameworks (React, Vue, Bootstrap, Tailwind, etc.)
+- [ ] **FORBIDDEN**: No inline styles (`style="..."`) anywhere in the document
+- [ ] **FORBIDDEN**: No custom CSS classes created
+- [ ] **FORBIDDEN**: No external JavaScript libraries imported
 
 ---
 
@@ -71,15 +79,24 @@ When generating a new page using this skill:
 
 1. Search for page type spec using `semantic_search("page type spec")` or `file_search("**/*feature*.md")`
 2. Apply the mandatory section order for that page type
-3. Search for component documentation using `semantic_search` or `file_search` tools
-4. Always produce two files: `index.html` and `index.js`
-5. Run the validation checklist above before returning the output
+3. **ALWAYS start with the mandatory HTML template shown above** (with correct CDN links)
+4. Search for component documentation using `semantic_search` or `file_search` tools
+5. Always produce two files: `index.html` and `index.js`
+6. Run the validation checklist above before returning the output
+
+### Critical Requirements:
+- ✅ **MUST use the exact CDN URLs** shown in the base template
+- ✅ **MUST include the exact header structure** with tools icons
+- ✅ **MUST wrap content in** `<main class="ght-pt-24">`
+- ✅ **MUST use section spacing** with `ght-mb-24` between sections
+- ✅ **MUST wrap tables** in `<div class="ght-row"><div class="ght-col-12">`
+- ✅ **NEVER use inline styles** or custom CSS classes
 
 ---
 
 ## Base Page Example
 
-The following is a minimal valid page following GHTFramework conventions:
+The following is a **MANDATORY** template that EVERY page MUST follow exactly:
 
 ```html
 <!DOCTYPE html>
@@ -87,31 +104,52 @@ The following is a minimal valid page following GHTFramework conventions:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Report Page</title>
+
   <!-- GHTFramework CSS -->
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css"/>
+
+  <!-- Icons -->
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css"/>
+
+  <!-- GHTFramework JS -->
+  <script crossorigin="anonymous"
+    src="https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js"></script>
+
+  <title>Page Title</title>
 </head>
 <body>
 
-  <main>
+  <!-- Header -->
+  <header class="ght-header ght-header-classic">
+    <div class="ght-header-title">
+      <span class="ght-header-classic-title-text">Page Title</span>
+    </div>
+    <div class="ght-header-tools">
+      <i class="ght-icons ght-icons-bell"></i>
+      <i class="ght-icons ght-icons-help-center"></i>
+      <i class="ght-icons ght-icons-about"></i>
+      <i class="ght-icons ght-icons-settings"></i>
+    </div>
+  </header>
 
-    <!-- 1. Header -->
-    <section>
-      <!-- Header component -->
-    </section>
+  <main class="ght-pt-24">
 
-    <!-- 2. Buttons -->
-    <section>
+    <!-- 1. Action Buttons Section -->
+    <section class="ght-mb-24">
       <div class="ght-row">
         <div class="ght-col-12">
           <button type="button" class="ght-btn ght-btn-primary ght-btn-small">
+            <i class="ght-icons ght-icons-download"></i>
             <span class="ght-btn-text">Export</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 3. Filters -->
-    <section>
+    <!-- 2. Filters Section -->
+    <section class="ght-mb-24">
       <div class="ght-row">
         <div class="ght-col-4">
           <div class="ght-textfield-container">
@@ -125,16 +163,16 @@ The following is a minimal valid page following GHTFramework conventions:
           <div class="ght-select-wrapper">
             <label class="ght-select-label">Status</label>
             <select class="ght-select">
-              <option value="1">Option 1</option>
-              <option value="2">Option 2</option>
+              <option value="1">Active</option>
+              <option value="2">Inactive</option>
             </select>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Data Table -->
-    <section>
+    <!-- 3. Data Table Section -->
+    <section class="ght-mb-24">
       <div class="ght-row">
         <div class="ght-col-12">
           <table class="ght-table">
@@ -142,14 +180,19 @@ The following is a minimal valid page following GHTFramework conventions:
               <tr>
                 <th>Column 1</th>
                 <th>Column 2</th>
-                <th>Column 3</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Row 1, Cell 1</td>
-                <td>Row 1, Cell 2</td>
-                <td>Row 1, Cell 3</td>
+                <td>Sample Data 1</td>
+                <td>Sample Data 2</td>
+                <td>
+                  <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                    <i class="ght-icons ght-icons-edit"></i>
+                    <span class="ght-btn-text">Edit</span>
+                  </button>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -163,6 +206,7 @@ The following is a minimal valid page following GHTFramework conventions:
 </body>
 </html>
 ```
+
 
 ```js
 // GHT_Framework — Page Logic
