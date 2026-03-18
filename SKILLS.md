@@ -129,8 +129,6 @@ docs/
 │   ├── utilities/          # Layout, icons, spacing
 │   ├── modals/             # Overlays and dialogs  
 │   └── accessibility/      # A11y guidelines
-├── feature/                # Page specifications  
-└── framework_index.md      # Complete reference
 ```
 
 ## Compatible Agents

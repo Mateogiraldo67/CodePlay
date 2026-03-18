@@ -151,49 +151,6 @@ Based on your use case, I recommend using the **Text Input with Autocomplete pat
 
 **Alternative:** If you have a small, known customer list (< 100), consider using a **Select Dropdown** instead for better user experience.
 
-### Layout Organization Advisory  
-**Question:** "How should I organize a dashboard with widgets, filters, and data table?"
-
-**Advisory Response:**  
-I recommend the **3-Section Dashboard Pattern**:
-
-```html
-<main class="ght-pt-24">
-  <!-- 1. Header with key metrics (widgets) -->
-  <section class="ght-mb-24">
-    <div class="ght-row">
-      <div class="ght-col-3">[Widget 1]</div>
-      <div class="ght-col-3">[Widget 2]</div>
-      <div class="ght-col-3">[Widget 3]</div>
-      <div class="ght-col-3">[Widget 4]</div>  
-    </div>
-  </section>
-
-  <!-- 2. Filters and actions -->  
-  <section class="ght-mb-24">
-    <div class="ght-row">
-      <div class="ght-col-8">[Filter Controls]</div>
-      <div class="ght-col-4">[Action Buttons]</div>
-    </div>
-  </section>
-
-  <!-- 3. Main data table -->
-  <section class="ght-mb-24">
-    <div class="ght-row">
-      <div class="ght-col-12">[Data Table]</div>
-    </div>
-  </section>
-</main>
-```
-
-**Benefits:**
-- Clear visual hierarchy (metrics → controls → data)
-- Responsive design that works on all screens
-- Follows enterprise dashboard conventions
-- Proper spacing for breathing room
-
----
-
 ## Best Practices for Advisory
 
 ### ✅ Do This

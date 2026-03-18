@@ -55,6 +55,7 @@ Every Header must comply with the following minimum structure:
         <span class="ght-header-classic-title-text">Page Name</span>
     </div>
 
+    <!-- The icons are optional -->
     <div class="ght-header-tools">
         <i class="ght-icons ght-icons-bell"></i>
         <i class="ght-icons ght-icons-help-center"></i>
@@ -104,7 +105,7 @@ Every Header must comply with the following minimum structure:
  │    ├── .ght-header-banner-info-text
  │    └── .ght-icons-information
  │
- └── .ght-header-tools
+ └── .ght-header-tools (optional)
       ├── .ght-icons-bell
       ├── .ght-icons-help-center
       ├── .ght-icons-about
@@ -148,14 +149,14 @@ Role: Informational icon
 
 ---
 
-## Tools Block
+## Tools Block (Optional)
 
 ```txt
 Class: .ght-header-tools
 Role: Global tools container
 ```
 
-### Supported Icons
+### Supported Icons (Optional)
 
 ```txt
 .ght-icons-bell
@@ -264,4 +265,4 @@ Every generated Header must be:
 
 **Header.md is part of the base system of the GHTFramework agent.**
 
-This file depends on `Arquitectura.md` and complements it, but does not replace it.
+This file depends on `architecture.md` and complements it, but does not replace it.
