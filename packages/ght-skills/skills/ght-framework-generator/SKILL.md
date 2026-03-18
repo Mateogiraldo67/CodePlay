@@ -19,10 +19,12 @@ Do not invent component markup.
 Do not invent icon names.
 Do not invent utility classes.
 Do not invent variants.
+Do not invent asset URLs.
+Do not substitute framework CDNs.
 
 The **only valid source of truth** is the documentation bundled with this skill under `references/`.
 
-If a requested component, variant, icon, utility, or structure is not documented in `references/`, you must explicitly say that it is not available in accessible GHTFramework documentation and you must not generate guessed markup for it.
+If a requested component, variant, icon, utility, structure, or asset usage is not documented in `references/`, you must explicitly say that it is not available in accessible GHTFramework documentation and you must not generate guessed markup for it.
 
 ---
 
@@ -36,11 +38,8 @@ Use only files from:
 
 - `references/architecture.md`
 - `references/layout.md`
-- `references/utilities.md`
-- `references/framework_index.md`
 - `references/accessibility.md`
 - `references/header.md`
-- `references/hotkeys.md`
 - `references/z_index.md`
 - `references/icons.md`
 
@@ -66,7 +65,7 @@ Use this priority order:
 2. Foundation files:
    - `references/architecture.md`
    - `references/layout.md`
-   - `references/utilities.md`
+   - `references/z_index.md`
    - `references/accessibility.md`
    - `references/header.md`
    - `references/icons.md`
@@ -82,19 +81,24 @@ Follow this workflow every time:
 
 1. Identify the page goal and the components required.
 2. Read the relevant documentation in `references/`.
-3. Extract exact class names, nesting structure, required wrappers, spacing rules, and icon names.
+3. Extract exact class names, nesting structure, required wrappers, spacing rules, icon names, and documented asset usage.
 4. Generate only verified GHTFramework markup.
 5. Preserve the mandatory HTML base template exactly.
 6. Keep all content inside `<main class="ght-mt-24 ght-container-fluid">`.
 7. Separate sections using documented spacing utilities, especially `ght-mb-24` when appropriate.
 8. Create `index.js` using the required JavaScript template.
-9. If something is undocumented, say so explicitly and do not fabricate framework code.
+9. Run final output validation before returning the answer.
+10. If something is undocumented, say so explicitly and do not fabricate framework code.
 
 ---
 
 # 🚨 CRITICAL: MANDATORY HTML TEMPLATE
 
-Every HTML page you generate must start with this exact base template:
+Every HTML page you generate must copy the following template exactly.
+
+The framework asset tags must be preserved exactly, character-for-character.
+Do not rewrite, reinterpret, shorten, normalize, replace, version, or substitute any framework asset URL.
+Only `PAGE_TITLE_HERE` may be replaced with the real page title.
 
 ```html
 <!DOCTYPE html>

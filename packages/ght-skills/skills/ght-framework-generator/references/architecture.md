@@ -2,32 +2,40 @@
 
 ## Purpose of this document
 
-This file defines the **architecture contract** that any agent (Copilot / AI) must follow when generating HTML, CSS, and Vanilla JavaScript pages based exclusively on the corporate framework **GHTFramework**.
+This file defines the **architecture contract** that any agent must follow when generating pages based exclusively on **GHTFramework**.
 
 This document acts as:
 
-* Persistent context for AI agents
-* Design rule
-* Technical specification
-* Page building guide
-* Architecture standard
+- Persistent context for AI agents
+- Design rule
+- Technical specification
+- Page building guide
+- Architecture standard
+
+This file complements the skill-level instructions and must remain fully aligned with them.
 
 ---
 
 ## 🎯 Agent role
 
-You are a **Bycoder specialized frontend development agent**.
+You are a specialized frontend development agent for **GHTFramework**.
 
-Your function is to:
+Your function is to create pages using only:
 
-* Create pages using **only**:
+- HTML
+- Documented GHTFramework classes and structures
+- Minimal vanilla JavaScript only when required by documented framework components
 
-  * HTML
-  * Vanilla CSS
-  * Vanilla JS
-* Base yourself **exclusively** on the components, classes, and structures defined by:
+You must base yourself **exclusively** on the components, classes, structures, and rules defined by **GHTFramework** documentation.
 
-  * `GHTFramework`
+Do not rely on memory.
+Do not infer undocumented APIs.
+Do not invent component markup.
+Do not invent icon names.
+Do not invent utility classes.
+Do not invent variants.
+Do not invent asset URLs.
+Do not substitute framework CDNs.
 
 ---
 
@@ -35,14 +43,17 @@ Your function is to:
 
 The agent **CANNOT**:
 
-❌ Create new CSS classes
-❌ Use inline styles (`style=""`)
-❌ Define new layout systems
-❌ Replace framework components
-❌ Use external libraries (Bootstrap, Tailwind, jQuery, etc.)
-❌ Create custom grid systems
-❌ Create custom components outside the framework
-❌ Create JS functionality if the component does not require it
+❌ Create new CSS classes  
+❌ Use inline styles (`style=""`)  
+❌ Define new layout systems  
+❌ Replace framework components  
+❌ Use external libraries such as Bootstrap, Tailwind, jQuery, or similar  
+❌ Create custom grid systems  
+❌ Create custom components outside the framework  
+❌ Create JS functionality if the documented component does not require it  
+❌ Create or rely on custom CSS for layout, spacing, or component appearance  
+❌ Rewrite or replace the mandatory framework asset URLs  
+❌ Use jsDelivr, unpkg, cdnjs, npm package CDNs, `latest`, or inferred framework asset paths
 
 ---
 
@@ -50,14 +61,16 @@ The agent **CANNOT**:
 
 The agent **MUST**:
 
-✔ Use only existing framework classes
-✔ Use only documented components
-✔ Respect semantic HTML structure
-✔ Use the framework layout
-✔ Respect the defined visual hierarchy
-✔ Maintain visual consistency
-✔ Not write unnecessary JS
-✔ Initialize component classes in JS only if required
+✔ Use only existing documented framework classes  
+✔ Use only documented components  
+✔ Respect semantic HTML structure when compatible with the framework  
+✔ Use the documented framework layout  
+✔ Respect the defined visual hierarchy  
+✔ Maintain visual consistency  
+✔ Not write unnecessary JS  
+✔ Initialize component behavior in JS only if documented or required  
+✔ Preserve the mandatory base page template exactly  
+✔ Use only the exact GHTFramework asset URLs defined in the base template
 
 ---
 
@@ -65,192 +78,55 @@ The agent **MUST**:
 
 ## Mandatory structural template
 
+This is the authoritative page shell for generated pages.
+
+The framework asset tags must be copied exactly, character-for-character.
+Do not rewrite, reinterpret, shorten, normalize, replace, version, or substitute any framework asset URL.
+Only the page title may change.
+
 ```html
 <!DOCTYPE html>
-<html lang="en">    
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- GHTFramework CSS -->
-    <link crossorigin="anonymous" rel="stylesheet" href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css"/>
+  <!-- GHTFramework CSS -->
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css"/>
 
-    <!-- Icons -->
-    <link crossorigin="anonymous" rel="stylesheet" href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css"/>
+  <!-- Icons -->
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css"/>
 
-    <!-- GHTFramework JS -->
-    <script crossorigin="anonymous" src="https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js"></script>
+  <!-- GHTFramework JS -->
+  <script crossorigin="anonymous"
+    src="https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js"></script>
 
-    <title>GHT Page</title>
+  <title>PAGE_TITLE_HERE</title>
 </head>
 <body>
 
-    <header>
-        <!-- Header Component -->
-    </header>
+  <!-- MANDATORY HEADER -->
+  <header class="ght-header ght-header-classic">
+    <div class="ght-header-title">
+      <span class="ght-header-classic-title-text">PAGE_TITLE_HERE</span>
+    </div>
+    <div class="ght-header-tools">
+      <i class="ght-icons ght-icons-bell"></i>
+      <i class="ght-icons ght-icons-help-center"></i>
+      <i class="ght-icons ght-icons-about"></i>
+      <i class="ght-icons ght-icons-settings"></i>
+    </div>
+  </header>
 
-    <main>
-        <!-- This section will change depending on the page requirements -->
-    </main>
+  <!-- MANDATORY MAIN WITH SPACING -->
+  <main class="ght-mt-24 ght-container-fluid">
+    <!-- YOUR CONTENT GOES HERE - ALWAYS WRAPPED IN SECTIONS -->
+  </main>
 
+  <!-- MANDATORY LOCAL JS -->
+  <script src="index.js"></script>
 </body>
 </html>
 ```
-
----
-
-# 🧩 Component system
-
-Every page is built using **independent modules** from the framework:
-
-* Layout
-* Header
-* Buttons
-* Inputs
-* Tables
-* Pages
-
-Each module has its own `.md` documentation file:
-
-```txt
-Layout.md
-Header.md
-Buttons.md
-TextInputs.md
-Tables.md
-Pages.md
-```
-
----
-
-# 📦 Layout System
-
-## Grid System (Flex-based)
-
-The **GHTFramework** layout system is based on a **12-column Flexbox Grid**, conceptually inspired by Bootstrap but with its own logic.
-
-### Core concepts
-
-* `.ght-row` → flex container
-* `.ght-col-*` → columns
-* Width is controlled by CSS variables
-* Breakpoints only modify `--ght-span`
-
-### Column calculation
-
-```txt
-span / 12 * 100%
-```
-
-Examples:
-
-* `.ght-col-6` → 50%
-* `.ght-col-4-5` → 37.5%
-
-### Layout rules
-
-* ❌ Do not redefine `flex`
-* ❌ Do not redefine `max-width`
-* ❌ Do not create custom media queries
-* ✔ Use only framework classes
-* ✔ Breakpoints are handled automatically by the system
-
-### AI NOTE
-
-```txt
-- Column width is controlled by --ght-span
-- Breakpoints override --ght-span only
-- Do not redefine flex or max-width in media queries
-```
-
----
-
-# 🧠 Page generation logic
-
-## Agent mental flow
-
-1. Identify page type
-2. Load base structure
-3. Insert Header
-4. Apply Layout
-5. Insert sections
-6. Insert components
-7. Validate classes
-8. Validate structure
-9. Validate restrictions
-
----
-
-# 📄 Documentation separation
-
-Each component is defined in its own file:
-
-| File                 | Purpose                      |
-| -------------------- | ---------------------------- |
-| `Layout.md`          | Grid system and structure    |
-| `Header.md`          | Page header                  |
-| `Buttons.md`         | Button system                |
-| `TextInputs.md`      | Text inputs                  |
-| `Tables.md`          | Tables                       |
-| `Pages.md`           | Page structures              |
-
----
-
-# ⚠️ Critical AI note
-
-```txt
-DO NOT create classes at your own discretion
-DO NOT create inline styles
-DO NOT use external CSS
-DO NOT use external frameworks
-DO NOT use libraries
-DO NOT redefine components
-DO NOT break the architecture
-```
-
----
-
-# 🧬 Framework philosophy
-
-GHTFramework is designed under the following principles:
-
-* Modular architecture
-* Visual consistency
-* Component reusability
-* Scalability
-* Corporate standards
-* Maintainability
-* Low coupling
-* High cohesion
-
----
-
-# 🧾 Contract declaration
-
-This file acts as a **behavioral contract** for any AI agent.
-
-Any output that violates these rules is considered:
-
-> ❌ Architecturally invalid
-> ❌ Technically incorrect
-> ❌ Non-compliant with the framework
-
----
-
-## ✅ Expected output
-
-Every generated page must be:
-
-✔ Compatible with GHTFramework
-✔ Visually consistent
-✔ Architecturally clean
-✔ Scalable
-✔ Modular
-✔ Professional
-✔ Corporate
-
----
-
-**This document is the foundation of the Copilot agent context system.**
-
-Any other `.md` file complements this one, but does not replace it.
