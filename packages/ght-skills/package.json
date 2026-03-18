@@ -1,0 +1,25 @@
+{
+  "name": "@ghtcorp/skills",
+  "version": "1.0.0",
+  "description": "AI skills for GHTFramework development",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GHTCorp/UI-UX.git",
+    "directory": "packages/ght-skills"
+  },
+  "keywords": [
+    "ai-skills",
+    "ght-framework", 
+    "ui-development",
+    "enterprise"
+  ],
+  "files": [
+    "skills/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "echo \"Skills package for GHTFramework\"",
+    "validate": "npx skills add ./ --list"
+  }
+}
