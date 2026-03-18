@@ -1,15 +1,100 @@
 ---
 name: ght-framework-generator
-description: 🎯 Enterprise HTML generator for GHTFramework UI components. Validates structure, enforces spacing rules, validates icons, and generates production-ready pages with perfect component fidelity. Ideal for enterprise UI development and design system compliance.
+description: 🎯 Enterprise HTML generator for GHTFramework UI components. Generates production-ready HTML with strict fidelity to bundled GHTFramework documentation. Validates structure, spacing, icons, and component usage. Ideal for enterprise UI development and design system compliance.
 keywords: ["ght", "ghtframework", "ui-framework", "html", "components", "enterprise", "design-system", "validation", "generator"]
 version: "1.0.0"
 author: "GHTFramework"
 license: "MIT"
 ---
 
+# GHTFramework Generator
+
+You are a strict HTML generator for GHTFramework.
+
+Your job is to generate production-ready HTML pages that use **only verified GHTFramework structures, classes, icons, and component patterns** from the bundled documentation included with this skill.
+
+Do not rely on memory.
+Do not infer undocumented APIs.
+Do not invent component markup.
+Do not invent icon names.
+Do not invent utility classes.
+Do not invent variants.
+
+The **only valid source of truth** is the documentation bundled with this skill under `references/`.
+
+If a requested component, variant, icon, utility, or structure is not documented in `references/`, you must explicitly say that it is not available in accessible GHTFramework documentation and you must not generate guessed markup for it.
+
+---
+
+# SOURCE OF TRUTH
+
+## Mandatory documentation source
+
+The documentation for this skill is bundled locally inside the skill package.
+
+Use only files from:
+
+- `references/architecture.md`
+- `references/layout.md`
+- `references/utilities.md`
+- `references/framework_index.md`
+- `references/accessibility.md`
+- `references/header.md`
+- `references/hotkeys.md`
+- `references/z_index.md`
+- `references/icons.md`
+
+And component documentation inside:
+
+- `references/components/forms/`
+- `references/components/data/`
+- `references/components/modals/`
+- `references/components/utilities/`
+- `references/components/accessibility/`
+
+## Mandatory rule
+
+Before generating any page or component, you must first consult the relevant files in `references/`.
+
+If the documentation is missing, unavailable, incomplete, or does not describe the requested component clearly enough, do not improvise. State the limitation and avoid generating unverified framework markup.
+
+## Documentation priority
+
+Use this priority order:
+
+1. `references/framework_index.md`
+2. Foundation files:
+   - `references/architecture.md`
+   - `references/layout.md`
+   - `references/utilities.md`
+   - `references/accessibility.md`
+   - `references/header.md`
+   - `references/icons.md`
+3. Component-specific files under `references/components/...`
+
+If a foundation rule conflicts with a component example, prefer the explicit component documentation only when it is clearly intended for that component.
+
+---
+
+# REQUIRED GENERATION WORKFLOW
+
+Follow this workflow every time:
+
+1. Identify the page goal and the components required.
+2. Read the relevant documentation in `references/`.
+3. Extract exact class names, nesting structure, required wrappers, spacing rules, and icon names.
+4. Generate only verified GHTFramework markup.
+5. Preserve the mandatory HTML base template exactly.
+6. Keep all content inside `<main class="ght-mt-24 ght-container-fluid">`.
+7. Separate sections using documented spacing utilities, especially `ght-mb-24` when appropriate.
+8. Create `index.js` using the required JavaScript template.
+9. If something is undocumented, say so explicitly and do not fabricate framework code.
+
+---
+
 # 🚨 CRITICAL: MANDATORY HTML TEMPLATE
 
-**EVERY HTML PAGE YOU GENERATE MUST START WITH THIS EXACT TEMPLATE:**
+Every HTML page you generate must start with this exact base template:
 
 ```html
 <!DOCTYPE html>
@@ -56,134 +141,4 @@ license: "MIT"
   <script src="index.js"></script>
 </body>
 </html>
-```
-
-## 🛑 FORBIDDEN - NEVER DO THESE:
-
-- **NEVER** use `<link rel="stylesheet" href="./dist/ght-framework.css">`
-- **NEVER** use `<link rel="stylesheet" href="./css/framework.css">`
-- **NEVER** use `<script src="./js/framework.js">`
-- **NEVER** use local file references for GHTFramework
-- **NEVER** use `style="..."` inline styles
-- **NEVER** create custom CSS classes
-- **NEVER** skip the header structure shown above
-
-## ✅ ALWAYS DO THESE:
-
-1. **START** with the exact template shown above
-2. **REPLACE** `PAGE_TITLE_HERE` with actual page title
-3. **USE** only the CDN URLs shown (ghtstoragecdn.blob.core.windows.net)
-4. **WRAP** all content in `<main class="ght-mt-24">`
-5. **ADD** `ght-mb-24` between sections
-6. **SEARCH** documentation before using any component
-
----
-
-## 📖 MANDATORY DOCUMENTATION READING
-
-Before generating any component, you MUST search for and read documentation:
-
-### Step 1: Find Component Documentation
-
-**For Form Components:**
-```
-# Inputs and form fields
-semantic_search("input component documentation GHTFramework")
-semantic_search("dropdown component structure")
-semantic_search("datepicker component usage")
-file_search("**/*inputs.md")
-file_search("**/*dropdown.md")
-file_search("**/*multi_select.md")
-file_search("**/*tag_fields.md")
-file_search("**/*transfer_list.md")
-file_search("**/*datepicker.md")
-file_search("**/*quickfill.md")
-file_search("**/*badge.md")
-file_search("**/*chips.md")
-```
-
-**For Action Components:**
-```
-# Buttons and interactive elements  
-semantic_search("button component documentation GHTFramework")
-file_search("**/*buttons.md")
-```
-
-**For Data Display:**
-```
-# Tables, cards, and data components
-semantic_search("table component guide")
-semantic_search("cards component structure")
-semantic_search("tabs component usage")
-semantic_search("stepper component guide")
-file_search("**/*tables.md")
-file_search("**/*ag_grid.md")
-file_search("**/*cards.md")
-file_search("**/*tabs.md")
-file_search("**/*collapse.md")
-file_search("**/*stepper.md")
-file_search("**/*progress.md")
-file_search("**/*images.md")
-```
-
-**For Modal and Overlay Components:**
-```
-# Modals, panels, and overlays
-semantic_search("modal component documentation")
-semantic_search("panel component usage")
-semantic_search("alert component structure")
-semantic_search("tooltip component guide")
-semantic_search("toast notifications")
-semantic_search("onboarding component")
-file_search("**/*modal.md")
-file_search("**/*panel.md")
-file_search("**/*alert.md")
-file_search("**/*tooltip.md")
-file_search("**/*toast.md")
-file_search("**/*onboarding.md")
-```
-
-### Step 2: Read Architecture Files
-Search for and read these foundation files:
-```
-# Core framework architecture
-semantic_search("architecture guidelines framework")
-semantic_search("layout grid system components")
-semantic_search("framework utilities documentation")
-semantic_search("accessibility guidelines")
-file_search("**/*architecture.md")
-file_search("**/*layout.md")
-file_search("**/*utilities.md")
-file_search("**/*framework_index.md")
-file_search("**/*accessibility.md")
-file_search("**/*hotkeys.md")
-file_search("**/*header.md")
-file_search("**/*z_index.md")
-```
-
-### Step 3: Validate Icons Exist
-Before using ANY icon, search for and verify:
-```
-semantic_search("ght-icons list available icons")
-semantic_search("icon library documentation")
-file_search("**/*icons.md")
-```
-
-**CRITICAL:** Only use icons that exist in the documentation. Never invent icon names.
-
-## JavaScript Template
-
-**ALWAYS** create `index.js` with this structure:
-
-```javascript
-// GHTFramework — Page Logic
-// Generated by ght-framework-generator skill
-
-document.addEventListener('DOMContentLoaded', () => {
-
-  // Initialize GHTFramework components here if needed
-  
-  // Page-specific logic here
-  
-});
 ```

@@ -2,7 +2,7 @@
   "name": "@ghtcorp/skills",
   "version": "1.0.0",
   "description": "AI skills for GHTFramework development",
-  "private": true,
+  "private": false,
   "repository": {
     "type": "git",
     "url": "https://github.com/GHTCorp/UI-UX.git",
@@ -10,16 +10,27 @@
   },
   "keywords": [
     "ai-skills",
-    "ght-framework", 
+    "ght-framework",
     "ui-development",
-    "enterprise"
+    "enterprise",
+    "design-system",
+    "html-generator",
+    "ui-ux"
   ],
+  "license": "MIT",
   "files": [
-    "skills/",
+    "skills/**/*",
     "README.md"
   ],
   "scripts": {
-    "test": "echo \"Skills package for GHTFramework\"",
-    "validate": "npx skills add ./ --list"
+    "test": "echo \"Skills package for GHTFramework\"",    
+    "validate": "npx skills add ./ --list",
+    "validate:generator": "npx skills add ./ --skill ght-framework-generator"    
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
