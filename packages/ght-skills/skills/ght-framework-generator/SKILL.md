@@ -18,12 +18,12 @@ This skill validates and generates HTML pages for the GHTFramework project. It e
 Before accepting any generated HTML as valid, verify each rule:
 
 ### 🎯 Critical Component Validation
-- [ ] **ICONS:** Every `ght-icons-[name]` used exists in `../../docs/components/icons.md`
+- [ ] **ICONS:** Every `ght-icons-[name]` used exists in the icon documentation (search with `semantic_search` or `file_search`)
 - [ ] **ICONS:** All icons use format `<i class="ght-icons ght-icons-[name]"></i>` (BOTH classes)
 - [ ] **ICONS:** Base class `ght-icons` is present (required for CSS selectors)
 - [ ] **INPUTS:** All text inputs use `ght-textfield-container > ght-textfield-wrapper ght-medium > input`
 - [ ] **INPUTS:** NEVER use `ght-textfield-wrapper` directly without container
-- [ ] **INPUTS:** All input types follow exact structures from `../../docs/components/inputs.md`
+- [ ] **INPUTS:** All input types follow exact structures from input documentation (search for "inputs.md" or "input components")
 - [ ] **SPACING:** Main content has spacing from header (`<main class="ght-pt-24">` or `ght-pt-16`)
 - [ ] **SPACING:** All sections have margin spacing (`ght-mb-16`, `ght-mb-24`, `ght-mt-16`)
 - [ ] **SPACING:** No sections are cramped together without spacing
@@ -69,9 +69,9 @@ Before accepting any generated HTML as valid, verify each rule:
 
 When generating a new page using this skill:
 
-1. Read the page type spec from `../../docs/feature/` if it exists
+1. Search for page type spec using `semantic_search("page type spec")` or `file_search("**/*feature*.md")`
 2. Apply the mandatory section order for that page type
-3. Use only the components and classes listed in `Copilot.instructions.md`
+3. Search for component documentation using `semantic_search` or `file_search` tools
 4. Always produce two files: `index.html` and `index.js`
 5. Run the validation checklist above before returning the output
 

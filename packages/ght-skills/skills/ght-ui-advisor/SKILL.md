@@ -43,7 +43,7 @@ Use this skill when you need guidance on:
 When users ask about which components to use:
 
 1. **Analyze the use case** - Understand the user's requirements
-2. **Reference GHTFramework docs** - Check available components in `/docs/components/`
+1. **Reference GHTFramework docs** - Use `semantic_search("component documentation")` to find available components
 3. **Consider context** - Think about user type (admin, customer, etc.)
 4. **Recommend optimal choice** - Suggest best component with rationale
 
@@ -56,7 +56,7 @@ When users ask about which components to use:
 
 For layout and structure questions:
 
-1. **Read layout documentation** - Reference `../../docs/components/utilities/layout.md`
+1. **Read layout documentation** - Use `semantic_search("layout grid system")` or `file_search("**/*layout.md")`
 2. **Consider screen sizes** - Think responsive design
 3. **Plan content hierarchy** - Organize information effectively  
 4. **Use grid system properly** - Apply 12-column grid best practices
@@ -70,7 +70,7 @@ For layout and structure questions:
 
 For accessibility guidance:
 
-1. **Check accessibility docs** - Reference `../../docs/components/accessibility/`
+1. **Check accessibility docs** - Use `semantic_search("accessibility guidelines")` or `file_search("**/*accessibility*.md")`
 2. **Consider WCAG guidelines** - Ensure compliance
 3. **Think about all users** - Include keyboard navigation, screen readers
 4. **Test interaction patterns** - Verify usability
