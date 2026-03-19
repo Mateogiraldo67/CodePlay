@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css"/>
+
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css"/>
+
+  <script crossorigin="anonymous"
+    src="https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js"></script>
+
+  <title>Reports - Hardgoods Boxes</title>
+</head>
+<body>
+
+  <header class="ght-header ght-header-classic">
+    <div class="ght-header-title">
+      <span class="ght-header-classic-title-text">Reports - Hardgoods Boxes</span>
+    </div>
+    <div class="ght-header-banner-info">
+      <span class="ght-header-banner-info-text" id="executionTime">Executed: 3/17/2026 11:35:20 AM</span>
+      <i class="ght-icons ght-icons-information"></i>
+    </div>
+    <div class="ght-header-tools">
+      <i class="ght-icons ght-icons-bell"></i>
+      <i class="ght-icons ght-icons-help-center"></i>
+      <i class="ght-icons ght-icons-about"></i>
+      <i class="ght-icons ght-icons-settings"></i>
+    </div>
+  </header>
+
+  <main class="ght-pt-24">
+
+    <!-- Filter Section -->
+    <section class="ght-section ght-mb-24">
+
+      <!-- Row 1: Customer Group, Customer, Order Reference -->
+      <div class="ght-row ght-mb-16">
+        <div class="ght-col-4">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Customer Group</label>
+            <select class="ght-select" id="customerGroup">
+              <option value="">[All]</option>
+              <option value="group1">Group 1</option>
+              <option value="group2">Group 2</option>
+              <option value="group3">Group 3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ght-col-4">
+          <div class="ght-textfield-container">
+            <label class="ght-textfield-label">Customer</label>
+            <div class="ght-textfield-wrapper ght-medium">
+              <input type="text" class="ght-textfield" id="customer" placeholder="Search customer">
+              <i class="ght-icons ght-icons-search"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="ght-col-4">
+          <div class="ght-textfield-container">
+            <label class="ght-textfield-label">Order Reference</label>
+            <div class="ght-textfield-wrapper ght-medium">
+              <input type="text" class="ght-textfield" id="orderReference" placeholder="Enter order reference">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Due Date From, Due Date To -->
+      <div class="ght-row ght-mb-16">
+        <div class="ght-col-6">
+          <div class="ght-datepicker-container">
+            <label class="ght-datepicker-label">Due Date From</label>
+            <div class="ght-datepicker-wrapper">
+              <input autocomplete="off" id="dueDateFrom" type="text" class="ght-datepicker-textfield" placeholder="Select date">
+              <i class="ght-icons ght-icons-calendar-date ght-datepicker-icon"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="ght-col-6">
+          <div class="ght-datepicker-container">
+            <label class="ght-datepicker-label">Due Date To</label>
+            <div class="ght-datepicker-wrapper">
+              <input autocomplete="off" id="dueDateTo" type="text" class="ght-datepicker-textfield" placeholder="Select date">
+              <i class="ght-icons ght-icons-calendar-date ght-datepicker-icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Shipping Date From, Shipping Date To -->
+      <div class="ght-row ght-mb-16">
+        <div class="ght-col-6">
+          <div class="ght-datepicker-container">
+            <label class="ght-datepicker-label">Shipping Date From</label>
+            <div class="ght-datepicker-wrapper">
+              <input autocomplete="off" id="shippingDateFrom" type="text" class="ght-datepicker-textfield" placeholder="Select date">
+              <i class="ght-icons ght-icons-calendar-date ght-datepicker-icon"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="ght-col-6">
+          <div class="ght-datepicker-container">
+            <label class="ght-datepicker-label">Shipping Date To</label>
+            <div class="ght-datepicker-wrapper">
+              <input autocomplete="off" id="shippingDateTo" type="text" class="ght-datepicker-textfield" placeholder="Select date">
+              <i class="ght-icons ght-icons-calendar-date ght-datepicker-icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Hardgood Type, Missing Hardgoods -->
+      <div class="ght-row ght-mb-16">
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Hardgood Type</label>
+            <select class="ght-select" id="hardgoodType">
+              <option value="all">All</option>
+              <option value="cardboard">Cardboard</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ght-col-4">
+          <div class="ght-pt-32">
+            <label class="ght-checkbox-wrapper">
+              <input type="checkbox" class="ght-checkbox" id="missingHardgoods">
+              <span class="ght-checkbox-label">Missing Hardgoods</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="ght-row">
+        <div class="ght-col-2">
+          <button type="button" class="ght-btn ght-btn-primary ght-btn-small" id="refreshBtn">
+            <i class="ght-icons ght-icons-refresh"></i>
+            <span class="ght-btn-text">Refresh</span>
+          </button>
+        </div>
+        <div class="ght-col-2">
+          <button type="button" class="ght-btn ght-btn-secondary ght-btn-small" id="exportBtn">
+            <i class="ght-icons ght-icons-download"></i>
+            <span class="ght-btn-text">Export</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Data Table Section -->
+    <section class="ght-section">
+      <div class="ght-row">
+        <div class="ght-col-12">
+          <div class="ght-table-wrapper">
+            <table class="ght-table" id="hardgoodsTable">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Order Reference</th>
+                  <th>Item</th>
+                  <th>Vendor Code</th>
+                  <th>Product Name</th>
+                  <th>BoxType</th>
+                  <th>Boxes</th>
+                  <th>Customer Group</th>
+                  <th>Customer</th>
+                  <th>DateCreated</th>
+                  <th>Due Date</th>
+                  <th>Hardgood Type</th>
+                  <th>Hardgood Integration Code</th>
+                  <th>Hardgood Name</th>
+                  <th>Quantity (Hardgoods)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ORD-001</td>
+                  <td>REF-2026-001</td>
+                  <td>ITEM-A01</td>
+                  <td>V-001</td>
+                  <td>Mixed Bouquet Rose</td>
+                  <td>Cardboard</td>
+                  <td>10</td>
+                  <td>Group 1</td>
+                  <td>Customer A</td>
+                  <td>2026/02/10</td>
+                  <td>2026/03/15</td>
+                  <td>Cardboard</td>
+                  <td>HG-CB-001</td>
+                  <td>Standard Box 20x20</td>
+                  <td>50</td>
+                </tr>
+                <tr>
+                  <td>ORD-002</td>
+                  <td>REF-2026-002</td>
+                  <td>ITEM-B02</td>
+                  <td>V-002</td>
+                  <td>Consumer Bunch Lily</td>
+                  <td></td>
+                  <td>0</td>
+                  <td>Group 2</td>
+                  <td>Customer B</td>
+                  <td>2026/02/11</td>
+                  <td>2026/03/16</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>ORD-003</td>
+                  <td>REF-2026-003</td>
+                  <td>ITEM-C03</td>
+                  <td>V-003</td>
+                  <td>Rose Bouquet Premium</td>
+                  <td>Other</td>
+                  <td>5</td>
+                  <td>Group 1</td>
+                  <td>Customer C</td>
+                  <td>2026/02/12</td>
+                  <td>2026/03/17</td>
+                  <td>Other</td>
+                  <td>HG-OT-045</td>
+                  <td>Plastic Container</td>
+                  <td>25</td>
+                </tr>
+                <tr>
+                  <td>ORD-004</td>
+                  <td>REF-2026-004</td>
+                  <td>ITEM-D04</td>
+                  <td>V-004</td>
+                  <td>Bulk Roses</td>
+                  <td></td>
+                  <td>0</td>
+                  <td>Group 3</td>
+                  <td>Customer D</td>
+                  <td>2026/02/13</td>
+                  <td>2026/03/18</td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>ORD-005</td>
+                  <td>REF-2026-005</td>
+                  <td>ITEM-E05</td>
+                  <td>V-005</td>
+                  <td>Arrangement Tulips</td>
+                  <td>Cardboard</td>
+                  <td>8</td>
+                  <td>Group 2</td>
+                  <td>Customer E</td>
+                  <td>2026/02/14</td>
+                  <td>2026/03/19</td>
+                  <td>Cardboard</td>
+                  <td>HG-CB-002</td>
+                  <td>Large Box 30x30</td>
+                  <td>40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css"/>
+
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css"/>
+
+  <script crossorigin="anonymous"
+    src="https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js"></script>
+
+  <title>Reports - Table</title>
+</head>
+<body>
+  <!-- Header Classic -->
+  <header class="ght-header ght-header-classic">
+    <div class="ght-header-title">
+      <span class="ght-header-classic-title-text">Reports - Table</span>
+    </div>
+
+    <div class="ght-header-tools">
+      <i class="ght-icons ght-icons-bell"></i>
+      <i class="ght-icons ght-icons-help-center"></i>
+      <i class="ght-icons ght-icons-about"></i>
+      <i class="ght-icons ght-icons-settings"></i>
+    </div>
+  </header>
+
+  <main class="ght-pt-24 ght-pl-24 ght-pr-24">
+    
+    <!-- Action Buttons Section -->
+    <section class="ght-mb-24">
+      <div class="ght-row">
+        <div class="ght-col-2">
+          <button type="button" class="ght-btn ght-btn-primary ght-btn-medium" id="refreshBtn">
+            <i class="ght-icons ght-icons-refresh"></i>
+            <span class="ght-btn-text">Refresh</span>
+          </button>
+        </div>
+        <div class="ght-col-2">
+          <button type="button" class="ght-btn ght-btn-secondary ght-btn-medium" id="exportBtn">
+            <i class="ght-icons ght-icons-download"></i>
+            <span class="ght-btn-text">Export</span>
+          </button>
+        </div>
+        <div class="ght-col-2">
+          <button type="button" class="ght-btn ght-btn-secondary ght-btn-medium" id="printBtn">
+            <i class="ght-icons ght-icons-print"></i>
+            <span class="ght-btn-text">Print</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="ght-mb-24">
+      <div class="ght-row ght-mb-16">
+        <!-- Products Dropdown -->
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Products</label>
+            <select class="ght-select" id="productsFilter">
+              <option value="">All</option>
+              <option value="1">Product 1</option>
+              <option value="2">Product 2</option>
+              <option value="3">Product 3</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quantity Dropdown -->
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Quantity</label>
+            <select class="ght-select" id="quantityFilter">
+              <option value="">All</option>
+              <option value="1-10">1-10</option>
+              <option value="11-50">11-50</option>
+              <option value="51+">51+</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Order Type Dropdown -->
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Order Type</label>
+            <select class="ght-select" id="orderTypeFilter">
+              <option value="">All</option>
+              <option value="delivery">Delivery</option>
+              <option value="pickup">Pickup</option>
+              <option value="rush">Rush</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- LPO Number Input -->
+        <div class="ght-col-3">
+          <div class="ght-textfield-container">
+            <label class="ght-textfield-label">LPO Number</label>
+            <div class="ght-textfield-wrapper ght-medium">
+              <input type="text" class="ght-textfield" id="lpoNumberFilter" placeholder="Enter LPO Number">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ght-row ght-mb-16">
+        <!-- Items Dropdown -->
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Items</label>
+            <select class="ght-select" id="itemsFilter">
+              <option value="">All</option>
+              <option value="item1">Item 1</option>
+              <option value="item2">Item 2</option>
+              <option value="item3">Item 3</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Date From -->
+        <div class="ght-col-3">
+          <div class="ght-datepicker-container">
+            <label class="ght-datepicker-label">Date From</label>
+            <div class="ght-datepicker-wrapper">
+              <input autocomplete="off" id="dateFromPicker" type="text" class="ght-datepicker-textfield" placeholder="Select date">
+              <i class="ght-icons ght-icons-calendar-date ght-datepicker-icon"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Date To -->
+        <div class="ght-col-3">
+          <div class="ght-datepicker-container">
+            <label class="ght-datepicker-label">Date To</label>
+            <div class="ght-datepicker-wrapper">
+              <input autocomplete="off" id="dateToPicker" type="text" class="ght-datepicker-textfield" placeholder="Select date">
+              <i class="ght-icons ght-icons-calendar-date ght-datepicker-icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Table Section -->
+    <section>
+      <div class="ght-row">
+        <div class="ght-col-12">
+          <div class="ght-table-wrapper">
+            <table class="ght-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Order Number</th>
+                  <th>Product</th>
+                  <th>Quantity</th>
+                  <th>Order Type</th>
+                  <th>LPO Number</th>
+                  <th>Items</th>
+                  <th>Date Range</th>
+                  <th>Order Date</th>
+                  <th>Delivery Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <tr>
+                  <td>1</td>
+                  <td>ORD-001</td>
+                  <td>HARDGOODS/25</td>
+                  <td class="ght-text-center">450</td>
+                  <td>Delivery</td>
+                  <td>LPO-12345</td>
+                  <td>Multiple Items</td>
+                  <td>01/01/2024 - 01/15/2024</td>
+                  <td>01/01/2024</td>
+                  <td>01/15/2024</td>
+                  <td>Completed</td>
+                  <td>
+                    <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                      <i class="ght-icons ght-icons-view"></i>
+                      <span class="ght-btn-text">View</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>ORD-002</td>
+                  <td>THE GREENHOUSE AT DRIFTWOOD</td>
+                  <td class="ght-text-center">325</td>
+                  <td>Pickup</td>
+                  <td>LPO-12346</td>
+                  <td>Seasonal Flowers</td>
+                  <td>01/05/2024 - 01/20/2024</td>
+                  <td>01/05/2024</td>
+                  <td>01/20/2024</td>
+                  <td>In Progress</td>
+                  <td>
+                    <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                      <i class="ght-icons ght-icons-view"></i>
+                      <span class="ght-btn-text">View</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>ORD-003</td>
+                  <td>1-800 GUZZMANN CHICAGO</td>
+                  <td class="ght-text-center">275</td>
+                  <td>Delivery</td>
+                  <td>LPO-12347</td>
+                  <td>Bulk Order</td>
+                  <td>01/10/2024 - 01/25/2024</td>
+                  <td>01/10/2024</td>
+                  <td>01/25/2024</td>
+                  <td>Pending</td>
+                  <td>
+                    <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                      <i class="ght-icons ght-icons-view"></i>
+                      <span class="ght-btn-text">View</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>ORD-004</td>
+                  <td>RHP SWAMI GOLDEN POTS TRL</td>
+                  <td class="ght-text-center">180</td>
+                  <td>Rush</td>
+                  <td>LPO-12348</td>
+                  <td>Express Delivery</td>
+                  <td>01/15/2024 - 01/18/2024</td>
+                  <td>01/15/2024</td>
+                  <td>01/18/2024</td>
+                  <td>Completed</td>
+                  <td>
+                    <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                      <i class="ght-icons ght-icons-view"></i>
+                      <span class="ght-btn-text">View</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>ORD-005</td>
+                  <td>RHP SWAMI GOLDEN POTS TRL</td>
+                  <td class="ght-text-center">420</td>
+                  <td>Delivery</td>
+                  <td>LPO-12349</td>
+                  <td>Garden Supplies</td>
+                  <td>01/20/2024 - 02/05/2024</td>
+                  <td>01/20/2024</td>
+                  <td>02/05/2024</td>
+                  <td>In Progress</td>
+                  <td>
+                    <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                      <i class="ght-icons ght-icons-view"></i>
+                      <span class="ght-btn-text">View</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>

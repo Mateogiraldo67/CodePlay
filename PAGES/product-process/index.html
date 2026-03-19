@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- GHTFramework CSS -->
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css" />
+
+  <!-- Icons -->
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css" />
+
+  <!-- GHTFramework JS -->
+  <script crossorigin="anonymous"
+    src="https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js"></script>
+
+  <title>WebFlowers - Gestión de Procesos</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+    }
+
+    .process-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .process-info-label {
+      font-size: 12px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .process-info-value {
+      font-size: 14px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    /* Items Panel Styles */
+    #itemsPanel {
+      position: sticky;
+      top: 80px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+    }
+
+    #itemsPanel::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #itemsPanel::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 3px;
+    }
+
+    #itemsPanel::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 3px;
+    }
+
+    #itemsPanel::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+
+    /* Table checkboxes alignment */
+    .ght-table td:first-child {
+      text-align: center;
+    }
+
+    /* Edit icon hover */
+    .ght-table .ght-icons-edit:hover {
+      color: #0984e3;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="ght-header ght-header-classic">
+    <div class="ght-header-title">
+      <span class="ght-header-classic-title-text">WebFlowers</span>
+    </div>
+
+    <div class="ght-header-tools">
+      <i class="ght-icons ght-icons-bell"></i>
+      <i class="ght-icons ght-icons-help-center"></i>
+      <i class="ght-icons ght-icons-about"></i>
+      <i class="ght-icons ght-icons-settings"></i>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="ght-pt-24 ght-pl-24 ght-pr-24">
+    
+    <!-- Product Selection Section -->
+    <section class="ght-mb-24">
+      <div class="ght-row ght-mb-16">
+        <div class="ght-col-4">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Producto</label>
+            <select class="ght-select" id="productSelect">
+              <option value="">Seleccionar...</option>
+              <option value="rosa" selected>Rosa</option>
+              <option value="clavel">Clavel</option>
+              <option value="girasol">Girasol</option>
+              <option value="orquidea">Orquídea</option>
+            </select>
+          </div>
+        </div>
+        <div class="ght-col-4 ght-display-flex ght-align-items-end ght-gap-8">
+          <button type="button" class="ght-btn ght-btn-primary ght-btn-medium" id="saveBtn">
+            <i class="ght-icons ght-icons-save"></i>
+            <span class="ght-btn-text">Guardar</span>
+          </button>
+          <button type="button" class="ght-btn ght-btn-secondary ght-btn-medium" id="logBtn">
+            <span class="ght-btn-text">Log de eventos</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Process Form -->
+    <section class="ght-mb-24">
+      <div class="ght-row ght-align-items-end">
+        <div class="ght-col-3">
+          <div class="ght-textfield-container">
+            <label class="ght-textfield-label">Proceso</label>
+            <div class="ght-textfield-wrapper ght-medium">
+              <input type="text" class="ght-textfield" id="processInput" placeholder="Nombre del proceso">
+            </div>
+          </div>
+        </div>
+        <div class="ght-col-2">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Unidad</label>
+            <select class="ght-select" id="unitSelect">
+              <option value="">Seleccionar...</option>
+              <option value="cama">Cama</option>
+              <option value="tallos">Tallos</option>
+              <option value="cajas">Cajas</option>
+              <option value="unidades">Unidades</option>
+            </select>
+          </div>
+        </div>
+        <div class="ght-col-2">
+          <div class="ght-number-wrapper">
+            <label class="ght-number-label">Muestra</label>
+            <div class="ght-number-container">
+              <i class="ght-icons ght-icons-less ght-minus"></i>
+              <input type="number" class="ght-number" id="sampleInput" value="80" min="0" step="1" placeholder="80">
+              <i class="ght-icons ght-icons-more ght-plus"></i>
+            </div>
+          </div>
+        </div>
+        <div class="ght-col-2">
+          <button type="button" class="ght-btn ght-btn-primary ght-btn-medium" id="addBtn">
+            <span class="ght-btn-text">Agregar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Cards Grid and Items Panel -->
+    <section>
+      <div class="ght-row">
+        <!-- Left Column: Process Cards -->
+        <div class="ght-col-8">
+          <div class="ght-card-container" id="processCardsContainer">
+            
+            <!-- Siembra Card -->
+            <div class="ght-card">
+              <div class="ght-card-header">
+                <span class="ght-card-title">Siembra</span>
+                <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+              </div>
+              <div class="ght-card-content">
+                <div class="process-info">
+                  <span class="process-info-label">Ítems creados:</span>
+                  <span class="process-info-value">5</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Unidad:</span>
+                  <span class="process-info-value">Cama</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Muestra:</span>
+                  <span class="process-info-value">80</span>
+                </div>
+              </div>
+              <div class="ght-card-footer">
+                <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-8">
+                  <button type="button" class="ght-btn ght-btn-tertiary ght-btn-small">
+                    <i class="ght-icons ght-icons-add"></i>
+                    <span class="ght-btn-text">Crear ponderación</span>
+                  </button>
+                  <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                    <span class="ght-btn-text">Ver ítems</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formación Card -->
+            <div class="ght-card">
+              <div class="ght-card-header">
+                <span class="ght-card-title">Formación</span>
+                <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+              </div>
+              <div class="ght-card-content">
+                <div class="process-info">
+                  <span class="process-info-label">Ítems creados:</span>
+                  <span class="process-info-value">0</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Unidad:</span>
+                  <span class="process-info-value">Cama</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Muestra:</span>
+                  <span class="process-info-value">80</span>
+                </div>
+              </div>
+              <div class="ght-card-footer">
+                <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-8">
+                  <button type="button" class="ght-btn ght-btn-tertiary ght-btn-small">
+                    <i class="ght-icons ght-icons-add"></i>
+                    <span class="ght-btn-text">Crear ponderación</span>
+                  </button>
+                  <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                    <span class="ght-btn-text">Ver ítems</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Corte Card -->
+            <div class="ght-card">
+              <div class="ght-card-header">
+                <span class="ght-card-title">Corte</span>
+                <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+              </div>
+              <div class="ght-card-content">
+                <div class="process-info">
+                  <span class="process-info-label">Ítems creados:</span>
+                  <span class="process-info-value">0</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Unidad:</span>
+                  <span class="process-info-value">Tallos</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Muestra:</span>
+                  <span class="process-info-value">80</span>
+                </div>
+              </div>
+              <div class="ght-card-footer">
+                <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-8">
+                  <button type="button" class="ght-btn ght-btn-tertiary ght-btn-small">
+                    <i class="ght-icons ght-icons-add"></i>
+                    <span class="ght-btn-text">Crear ponderación</span>
+                  </button>
+                  <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                    <span class="ght-btn-text">Ver ítems</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Labores Card -->
+            <div class="ght-card">
+              <div class="ght-card-header">
+                <span class="ght-card-title">Labores</span>
+                <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+              </div>
+              <div class="ght-card-content">
+                <div class="process-info">
+                  <span class="process-info-label">Ítems creados:</span>
+                  <span class="process-info-value">8</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Unidad:</span>
+                  <span class="process-info-value">Cama</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Muestra:</span>
+                  <span class="process-info-value">80</span>
+                </div>
+              </div>
+              <div class="ght-card-footer">
+                <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-8">
+                  <button type="button" class="ght-btn ght-btn-tertiary ght-btn-small">
+                    <i class="ght-icons ght-icons-add"></i>
+                    <span class="ght-btn-text">Crear ponderación</span>
+                  </button>
+                  <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                    <span class="ght-btn-text">Ver ítems</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Postcorte embalaje Card -->
+            <div class="ght-card">
+              <div class="ght-card-header">
+                <span class="ght-card-title">Postcorte embalaje</span>
+                <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+              </div>
+              <div class="ght-card-content">
+                <div class="process-info">
+                  <span class="process-info-label">Ítems creados:</span>
+                  <span class="process-info-value">0</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Unidad:</span>
+                  <span class="process-info-value">Cajas</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Muestra:</span>
+                  <span class="process-info-value">80</span>
+                </div>
+              </div>
+              <div class="ght-card-footer">
+                <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-8">
+                  <button type="button" class="ght-btn ght-btn-tertiary ght-btn-small">
+                    <i class="ght-icons ght-icons-add"></i>
+                    <span class="ght-btn-text">Crear ponderación</span>
+                  </button>
+                  <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                    <span class="ght-btn-text">Ver ítems</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Postcorte calidad Card -->
+            <div class="ght-card">
+              <div class="ght-card-header">
+                <span class="ght-card-title">Postcorte calidad</span>
+                <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+              </div>
+              <div class="ght-card-content">
+                <div class="process-info">
+                  <span class="process-info-label">Ítems creados:</span>
+                  <span class="process-info-value">2</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Unidad:</span>
+                  <span class="process-info-value">Tallos</span>
+                </div>
+                <div class="process-info">
+                  <span class="process-info-label">Muestra:</span>
+                  <span class="process-info-value">80</span>
+                </div>
+              </div>
+              <div class="ght-card-footer">
+                <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-8">
+                  <button type="button" class="ght-btn ght-btn-tertiary ght-btn-small">
+                    <i class="ght-icons ght-icons-add"></i>
+                    <span class="ght-btn-text">Crear ponderación</span>
+                  </button>
+                  <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                    <span class="ght-btn-text">Ver ítems</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- End Left Column -->
+
+        <!-- Right Column: Items Panel -->
+        <div class="ght-col-4">
+          <div id="itemsPanel" style="display: none;">
+            <!-- Panel Header -->
+            <div style="background: white; padding: 16px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px;" id="panelHeader">
+                Labores | ítems creados: 8 | unidad: Cama | Cantidad: 80
+              </div>
+              <div class="ght-display-flex ght-gap-8">
+                <button type="button" class="ght-btn ght-btn-primary ght-btn-small" id="newItemBtn">
+                  <span class="ght-btn-text">Nuevo ítem</span>
+                </button>
+                <button type="button" class="ght-btn ght-btn-secondary ght-btn-small" id="assignWeightBtn">
+                  <span class="ght-btn-text">Asignar ponderación</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Items Table -->
+            <div class="ght-table-wrapper" style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+              <table class="ght-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"></th>
+                    <th style="width: 60px;">N°</th>
+                    <th>Ítems de control</th>
+                    <th style="width: 100px;">Tolerancia</th>
+                    <th style="width: 50px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="itemsTableBody">
+                  <tr>
+                    <td>
+                      <label class="ght-checkbox-wrapper">
+                        <input type="checkbox" class="ght-checkbox">
+                      </label>
+                    </td>
+                    <td>11</td>
+                    <td>Descabece con pedúnculo</td>
+                    <td>4</td>
+                    <td>
+                      <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label class="ght-checkbox-wrapper">
+                        <input type="checkbox" class="ght-checkbox">
+                      </label>
+                    </td>
+                    <td>12</td>
+                    <td>Desbrote o despunte</td>
+                    <td>4</td>
+                    <td>
+                      <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label class="ght-checkbox-wrapper">
+                        <input type="checkbox" class="ght-checkbox">
+                      </label>
+                    </td>
+                    <td>13</td>
+                    <td>Selección de brotes</td>
+                    <td>4</td>
+                    <td>
+                      <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label class="ght-checkbox-wrapper">
+                        <input type="checkbox" class="ght-checkbox">
+                      </label>
+                    </td>
+                    <td>14</td>
+                    <td>Agobio</td>
+                    <td>4</td>
+                    <td>
+                      <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label class="ght-checkbox-wrapper">
+                        <input type="checkbox" class="ght-checkbox">
+                      </label>
+                    </td>
+                    <td>15</td>
+                    <td>Activación de tallos</td>
+                    <td>4</td>
+                    <td>
+                      <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label class="ght-checkbox-wrapper">
+                        <input type="checkbox" class="ght-checkbox">
+                      </label>
+                    </td>
+                    <td>16</td>
+                    <td>Tallos cortos, delgados y torcidos descabezados</td>
+                    <td>4</td>
+                    <td>
+                      <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label class="ght-checkbox-wrapper">
+                        <input type="checkbox" class="ght-checkbox">
+                      </label>
+                    </td>
+                    <td>17</td>
+                    <td>Pinch de basales</td>
+                    <td>4</td>
+                    <td>
+                      <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label class="ght-checkbox-wrapper">
+                        <input type="checkbox" class="ght-checkbox">
+                      </label>
+                    </td>
+                    <td>18</td>
+                    <td>Guiado/Desenrede</td>
+                    <td>4</td>
+                    <td>
+                      <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <label class="ght-checkbox-wrapper">
+                        <input type="checkbox" class="ght-checkbox">
+                      </label>
+                    </td>
+                    <td>19</td>
+                    <td>Desbotone</td>
+                    <td>4</td>
+                    <td>
+                      <i class="ght-icons ght-icons-edit" style="cursor: pointer;"></i>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <!-- End Right Column -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>

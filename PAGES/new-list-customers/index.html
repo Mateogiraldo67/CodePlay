@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- GHTFramework CSS -->
+  <link crossorigin="anonymous" rel="stylesheet" href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css"/>
+
+  <!-- Icons -->
+  <link crossorigin="anonymous" rel="stylesheet" href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css"/>
+
+  <!-- GHTFramework JS -->
+  <script crossorigin="anonymous" src="https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js"></script>
+
+  <title>New List Customers</title>
+</head>
+
+<body>
+
+  <header class="ght-header ght-header-classic">
+    <div class="ght-header-title">
+      <span class="ght-header-classic-title-text">New List Customers</span>
+    </div>
+
+    <div class="ght-header-tools">
+      <i class="ght-icons ght-icons-help-center"></i>
+      <i class="ght-icons ght-icons-light-mode"></i>
+    </div>
+  </header>
+
+  <main class="ght-pl-16 ght-pr-16">
+
+    <!-- Action Buttons Section -->
+    <section class="ght-pt-16 ght-pb-16">
+      <div class="ght-row">
+        <div class="ght-col-2">
+          <button type="button" class="ght-btn ght-btn-primary ght-btn-small" id="searchBtn">
+            <i class="ght-icons ght-icons-search"></i>
+            <span class="ght-btn-text">Search</span>
+          </button>
+        </div>
+        <div class="ght-col-2">
+          <button type="button" class="ght-btn ght-btn-primary ght-btn-small" id="quickFillBtn">
+            <i class="ght-icons ght-icons-auto-fix"></i>
+            <span class="ght-btn-text">Quick Fill</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="ght-pt-16 ght-pb-16">
+      <!-- Row 1: Company, Customer, Status, Location (3-3-3-3 cols) -->
+      <div class="ght-row">
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Company</label>
+            <select class="ght-select" id="filterCompany">
+              <option value="QU">QU</option>
+              <option value="OTHER">OTHER</option>
+            </select>
+          </div>
+        </div>
+        <div class="ght-col-3">
+          <div class="ght-textfield-wrapper">
+            <label class="ght-textfield-label">Customer</label>
+            <input type="text" class="ght-textfield" id="filterCustomer" placeholder="Search ...">
+          </div>
+        </div>
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Status</label>
+            <select class="ght-select" id="filterStatus">
+              <option value="">[Select]</option>
+              <option value="O">O</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Location</label>
+            <select class="ght-select" id="filterLocation">
+              <option value="">[Select]</option>
+              <option value="Location1">Location 1</option>
+              <option value="Location2">Location 2</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: State, Analysis Group, Sales Person, Sales Term (3-3-3-3 cols) -->
+      <div class="ght-row">
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">State</label>
+            <select class="ght-select" id="filterState">
+              <option value="">[Select]</option>
+              <option value="NY">NY</option>
+              <option value="CA">CA</option>
+              <option value="TX">TX</option>
+            </select>
+          </div>
+        </div>
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Analysis Group</label>
+            <select class="ght-select" id="filterAnalysisGroup">
+              <option value="">[Select]</option>
+              <option value="WHOLESALE">WHOLESALE</option>
+              <option value="OTHER">OTHER</option>
+            </select>
+          </div>
+        </div>
+        <div class="ght-col-3">
+          <div class="ght-textfield-wrapper">
+            <label class="ght-textfield-label">Sales Person</label>
+            <input type="text" class="ght-textfield" id="filterSalesPerson" placeholder="Select...">
+          </div>
+        </div>
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Sales Term</label>
+            <select class="ght-select" id="filterSalesTerm">
+              <option value="">[Select]</option>
+              <option value="Term1">Term 1</option>
+              <option value="Term2">Term 2</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Customer Type, Customer Group, Only Ship to (3-3-3-3 cols) -->
+      <div class="ght-row">
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Customer Type</label>
+            <select class="ght-select" id="filterCustomerType">
+              <option value="">[Select]</option>
+              <option value="RETAILER">RETAILER</option>
+              <option value="DISTRIBUTOR">DISTRIBUTOR</option>
+            </select>
+          </div>
+        </div>
+        <div class="ght-col-3">
+          <div class="ght-select-wrapper">
+            <label class="ght-select-label">Customer Group</label>
+            <select class="ght-select" id="filterCustomerGroup">
+              <option value="">[Select]</option>
+              <option value="Group1">Group 1</option>
+              <option value="Group2">Group 2</option>
+            </select>
+          </div>
+        </div>
+        <div class="ght-col-3">
+          <label class="ght-radio-wrapper">
+            <input type="checkbox" class="ght-radio" id="filterOnlyShipTo">
+            <span class="ght-radio-label">Only Ship to</span>
+          </label>
+        </div>
+        <div class="ght-col-3"></div>
+      </div>
+    </section>
+
+    <!-- Data Table Section -->
+    <section class="ght-pt-16 ght-pb-16">
+      <div class="ght-table-wrapper">
+        <table class="ght-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" class="ght-radio" id="masterCheckbox"></th>
+              <th></th>
+              <th>Importer</th>
+              <th>Status</th>
+              <th>Customer #</th>
+              <th>Customer</th>
+              <th>Bill to Name</th>
+              <th>Analysis Group</th>
+              <th>Customer Type</th>
+              <th>C</th>
+            </tr>
+          </thead>
+          <tbody id="customerTableBody">
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 3" data-analysis-group="WHOLESALE" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00003</td>
+              <td>MINYARD F. STORE 3</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>WHOLESALE</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 4" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00004</td>
+              <td>MINYARD F. STORE 4</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 5" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00005</td>
+              <td>MINYARD F. STORE 5</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 6" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00006</td>
+              <td>MINYARD F. STORE 6</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 7" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00007</td>
+              <td>MINYARD F. STORE 7</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 9" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00009</td>
+              <td>MINYARD F. STORE 9</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 14" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00014</td>
+              <td>MINYARD F. STORE 14</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 16" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00016</td>
+              <td>MINYARD F. STORE 16</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 19" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00019</td>
+              <td>MINYARD F. STORE 19</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 20" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00020</td>
+              <td>MINYARD F. STORE 20</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 21" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00021</td>
+              <td>MINYARD F. STORE 21</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 24" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00024</td>
+              <td>MINYARD F. STORE 24</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 26" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00026</td>
+              <td>MINYARD F. STORE 26</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 29" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00029</td>
+              <td>MINYARD F. STORE 29</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 30" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00030</td>
+              <td>MINYARD F. STORE 30</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 31" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00031</td>
+              <td>MINYARD F. STORE 31</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 32" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00032</td>
+              <td>MINYARD F. STORE 32</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 34" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00034</td>
+              <td>MINYARD F. STORE 34</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 35" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00035</td>
+              <td>MINYARD F. STORE 35</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 38" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00038</td>
+              <td>MINYARD F. STORE 38</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 39" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00039</td>
+              <td>MINYARD F. STORE 39</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 50" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00050</td>
+              <td>MINYARD F. STORE 50</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 52" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00052</td>
+              <td>MINYARD F. STORE 52</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+            <tr data-importer="QU" data-status="O" data-customer="MINYARD F. STORE 53" data-analysis-group="OTHER" data-customer-type="RETAILER">
+              <td><input type="checkbox" class="ght-radio row-checkbox"></td>
+              <td>
+                <i class="ght-icons ght-icons-edit"></i>
+                <i class="ght-icons ght-icons-information"></i>
+              </td>
+              <td>QU</td>
+              <td>O</td>
+              <td>QU00053</td>
+              <td>MINYARD F. STORE 53</td>
+              <td>QU14142 - MINYARD FOOD STORES</td>
+              <td>OTHER</td>
+              <td>RETAILER</td>
+              <td>OBSOLETE</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="index.js"></script>
+
+</body>
+</html>
