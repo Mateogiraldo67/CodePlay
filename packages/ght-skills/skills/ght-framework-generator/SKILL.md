@@ -38,17 +38,16 @@ Use only files from:
 
 - `references/architecture.md`
 - `references/layout.md`
-- `references/accessibility.md`
 - `references/header.md`
 - `references/z_index.md`
 - `references/icons.md`
+- `references/utilities.md`
 
 And component documentation inside:
 
 - `references/components/forms/`
 - `references/components/data/`
 - `references/components/modals/`
-- `references/components/utilities/`
 - `references/components/accessibility/`
 
 ## Mandatory rule
@@ -61,15 +60,13 @@ If the documentation is missing, unavailable, incomplete, or does not describe t
 
 Use this priority order:
 
-1. `references/framework_index.md`
-2. Foundation files:
+1. Foundation files:
    - `references/architecture.md`
    - `references/layout.md`
    - `references/z_index.md`
-   - `references/accessibility.md`
    - `references/header.md`
    - `references/icons.md`
-3. Component-specific files under `references/components/...`
+2. Component-specific files under `references/components/...`
 
 If a foundation rule conflicts with a component example, prefer the explicit component documentation only when it is clearly intended for that component.
 
