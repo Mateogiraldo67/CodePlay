@@ -94,3 +94,4 @@ document.addEventListener("DOMContentLoaded", () => {
 8. **Use `duration: 0` for critical messages** that must not auto-dismiss (errors, important warnings).
 9. **Use `duration: 3000` or higher for success and info toasts** that are transient confirmations.
 10. **Do not confuse `GHTToast` with `GHTAlert`** — toasts are non-blocking, lightweight notifications; alerts are modal dialogs that require user interaction.
+11. **Use 'ght-{## Position Options}'** — ALways use pseudo class `ght` to infer the positioning
