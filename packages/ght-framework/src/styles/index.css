@@ -9014,11 +9014,87 @@ body.dark-theme .ght-collapsible-item {
   background-color: var(--white);
 }
 
-.ght-feeback-img-delete {
+.ght-feedback-file-delete {
   position: absolute;
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: var(--border-color);
   padding: 6px;
   border-radius: 50px;
+  left: 15px;
+}
+
+.ght-feedback-survey-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: var(--height-36);
+  height: var(--height-36);
+  font-size: var(--font-size-12);
+  cursor: pointer;
+}
+
+.ght-feedback-survey-rating:hover {
+  background-color: var(--inactive-bg-light);
+  color: var(--text-color-title-light);
+}
+
+.ght-feedback-survey-rating.ght-selected {
+  background-color: var(--secondary-blue-600);
+  color: var(--white);
+}
+
+.ght-feedback-survey-rating-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ght-feedback-title-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background-color: var(--secondary-blue-300);
+  width: 68px;
+  height: 68px;
+}
+
+.ght-feedback-title-btn-icon .ght-icons {
+  background-color: var(--black);
+  width: 48px;
+  height: 48px;
+}
+
+.ght-feedback-file-icon {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+.ght-feedback-file-preview-item {
+  display: flex;
+  flex-direction: row;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  padding: 5px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+.ght-feedback-img{
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.ght-feedback-file-name {
+  flex: 1;
+  min-width: 0;
 }
 
 /* ------------------------------------------------------------------------------------------------  */

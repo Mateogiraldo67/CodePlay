@@ -43,12 +43,12 @@ export const es = {
   issue: "Problema",
   or: "Ó",
   take_screenshot: "Tomar Captura de Pantalla",
-  suggest_feature: "Sugerir una Función",
+  suggest_feature: "Sugerir una funcionalidad",
   submit_suggestion: "Enviar Sugerencia",
   my_feedback: "Mis Sugerencias",
   submit_feedback: "Enviar Sugerencia",
   suggest_feature_desc: "Describa la mejora que le gustaría ver:",
-  feature: "Función",
+  feature: "Funcionalidad",
   your_feedback: "Su opinión",
   submit_feedback: "Enviar Sugerencia",
   your_feedback_help: "Por favor, proporcione sus comentarios aquí.",
@@ -68,4 +68,6 @@ export const es = {
     "No se puede eliminar la última sesión de chat.",
   there_was_an_error_processing_your_request:
     "Hubo un error al procesar su solicitud.",
+      submit: "Enviar",
+  file_size_exceeded: "El tamaño del archivo excede el límite permitido.",
 };

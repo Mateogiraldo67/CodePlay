@@ -68,7 +68,7 @@ export class GHTTextarea {
        * Only enable counter if maxlength is defined
        */
       if (maxLength > 0 && textAreaCounter) {
-        this.#updateCounter(textAreaCounter, 0, maxLength);
+        this.#updateCounter(textAreaCounter, textarea.value.length, maxLength);
         textarea.addEventListener("input", (event) => {
           /**
            * Remove visual "required" indicator on user input
@@ -171,4 +171,24 @@ export class GHTTextarea {
       this.observer.disconnect();
     }
   }
+
+   /**
+   * #refresh
+   * -------------------
+   * Refresh counter manually when .value is called from JS
+   *
+   */
+  refresh(textarea) {
+    try {
+      const maxLength = textarea.maxLength;
+      const counterElement = this.#getCounterElement(textarea);
+
+      if (maxLength > 0 && counterElement) {
+        this.#updateCounter(counterElement, textarea.value.length, maxLength);
+      }
+    } catch (error) {
+      console.error("Error on refresh:", error);
+    }
+  }
+
 }

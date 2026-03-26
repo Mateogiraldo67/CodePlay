@@ -67,4 +67,6 @@ export const en = {
   cannot_delete_last_chat_session: "Cannot delete the last chat session.",
   there_was_an_error_processing_your_request:
     "There was an error processing your request.",
+      submit: "Submit",
+  file_size_exceeded: "File size exceeds the allowed limit.",
 };

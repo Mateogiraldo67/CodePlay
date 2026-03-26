@@ -62,34 +62,36 @@
 
 import { ghtI18n } from "../i18n/index.js";
 import { GHTPanel } from "./GHTPanel.js";
-import { GHTDropdown } from "./GHTDropdown.js";
-
 export class GHTFeedback {
   constructor({
     selector = ".ght-feedback-toggle",
-    feedbackModes = ["issue", "feature", "other", "survey"],
+    feedbackModes = ["issue", "feature", "other"],
     onSubmited = null,
     iframe = null,
-    selectorOnClick = null,
-    optionsContainerSelector = null,
+    surveyContent = null,
+    width = "350px",
   }) {
-    this.imgIssueArray = [];
-    this.imgFeatureArray = [];
-    this.imgOtherArray = [];
     this.feedbackModes = feedbackModes;
     this.selector = selector;
-    this.issuePanel = null;
-    this.featurePanel = null;
-    this.otherPanel = null;
     this.onSubmited = onSubmited;
     this.iframe = iframe;
-    this.selectorOnClick = selectorOnClick;
-    this.optionsContainerSelector = optionsContainerSelector;
+    this.feedbackPanel = null;
+    this.defaultSelected = feedbackModes[0] || "issue";
+    this.filesArray = [];
+    this.surveyContent = surveyContent;
+    this.width = width;
+    this.maxFileSize = 5 * 1024 * 1024;
     this.init();
   }
 
   init() {
     var feedbackSelector = null;
+
+    if (this.surveyContent) {
+      this.surveyContent?.questions?.forEach((question) => {
+        question.id = this.#generateUniqueId();
+      });
+    }
 
     if (this.iframe) {
       let _iframe = document.getElementById(this.iframe);
@@ -100,243 +102,104 @@ export class GHTFeedback {
     }
 
     if (feedbackSelector) {
-      const dropdownMenu = document.createElement("div");
-      dropdownMenu.classList.add("ght-dropdown-menu");
-
-      this.feedbackModes.forEach((mode) => {
-        if (mode === "issue") {
-          const dropdownIssueItem = document.createElement("div");
-          dropdownIssueItem.classList.add("ght-dropdown-item");
-          dropdownIssueItem.innerHTML = `
-            <i class="ght-icons ght-icons-bug"></i>
-            ${ghtI18n.t("report_issue")}
-          `;
-
-          this.issuePanel = new GHTPanel({
-            width: "300px",
-            title: ghtI18n.t("report_issue"),
-            contentHTML: "",
-            blockUserInteraction: false,
-            position: "right",
-            keyboard: true,
-            onClosed: () => {},
-          });
-
-          this.issuePanel.setContentHTML(this._renderIssuePanel());
-          const btnIssueSubmit = document.createElement("button");
-          btnIssueSubmit.classList.add(
-            "ght-btn",
-            "ght-btn-primary",
-            "ght-feedback-btn-submit",
-          );
-          btnIssueSubmit.setAttribute("type", "button");
-          btnIssueSubmit.innerHTML = ghtI18n.t("submit_issue");
-
-          btnIssueSubmit.addEventListener("click", () => {
-            const issueText = this.issuePanel.content
-              .querySelector("textarea")
-              .value.trim();
-
-            if (issueText.length === 0) {
-              this.issuePanel.content
-                .querySelector("textarea")
-                .classList.add("ght-input-required");
-              return;
-            }
-
-            if (this.onSubmited) {
-              this.onSubmited({
-                type: "issue",
-                images: this.imgIssueArray,
-                text: issueText,
-              });
-            }
-          });
-
-          this.issuePanel.setFooterHTML(btnIssueSubmit);
-
-          dropdownIssueItem.addEventListener("click", () => {
-            if (this.featurePanel) {
-              this.featurePanel.hide();
-            }
-
-            if (this.otherPanel) {
-              this.otherPanel.hide();
-            }
-
-            this.issuePanel.toggle();
-            dropdownMenu.style.display = "none";
-          });
-          dropdownMenu.appendChild(dropdownIssueItem);
-        }
-
-        if (mode === "feature") {
-          const dropdownFeatureItem = document.createElement("div");
-          dropdownFeatureItem.classList.add("ght-dropdown-item");
-          dropdownFeatureItem.innerHTML = `
-            <i class="ght-icons ght-icons-tools"></i>
-            ${ghtI18n.t("suggest_feature")}
-          `;
-
-          this.featurePanel = new GHTPanel({
-            width: "300px",
-            title: ghtI18n.t("suggest_feature"),
-            contentHTML: "",
-            blockUserInteraction: false,
-            position: "right",
-            keyboard: true,
-            onClosed: () => {},
-          });
-
-          this.featurePanel.setContentHTML(this._renderFeaturePanel());
-
-          const btnFeatureSubmit = document.createElement("button");
-          btnFeatureSubmit.classList.add(
-            "ght-btn",
-            "ght-btn-primary",
-            "ght-feedback-btn-submit",
-          );
-          btnFeatureSubmit.setAttribute("type", "button");
-          btnFeatureSubmit.innerHTML = ghtI18n.t("submit_suggestion");
-
-          btnFeatureSubmit.addEventListener("click", () => {
-            const featureText = this.featurePanel.content
-              .querySelector("textarea")
-              .value.trim();
-
-            if (featureText.length === 0) {
-              this.featurePanel.content
-                .querySelector("textarea")
-                .classList.add("ght-input-required");
-              return;
-            }
-
-            if (this.onSubmited) {
-              this.onSubmited({
-                type: "feature",
-                images: this.imgFeatureArray,
-                text: featureText,
-              });
-            }
-          });
-
-          this.featurePanel.setFooterHTML(btnFeatureSubmit);
-
-          dropdownFeatureItem.addEventListener("click", () => {
-            if (this.issuePanel) {
-              this.issuePanel.hide();
-            }
-
-            if (this.otherPanel) {
-              this.otherPanel.hide();
-            }
-
-            this.featurePanel.toggle();
-            dropdownMenu.style.display = "none";
-          });
-
-          dropdownMenu.appendChild(dropdownFeatureItem);
-        }
-
-        if (mode === "other") {
-          const dropdownOtherItem = document.createElement("div");
-          dropdownOtherItem.classList.add("ght-dropdown-item");
-          dropdownOtherItem.innerHTML = `
-            <i class="ght-icons ght-icons-feedback"></i>
-            ${ghtI18n.t("my_feedback")}
-          `;
-
-          this.otherPanel = new GHTPanel({
-            width: "300px",
-            title: ghtI18n.t("my_feedback"),
-            contentHTML: "",
-            blockUserInteraction: false,
-            position: "right",
-            keyboard: true,
-            onClosed: () => {},
-          });
-
-          const btnOtherSubmit = document.createElement("button");
-          btnOtherSubmit.classList.add(
-            "ght-btn",
-            "ght-btn-primary",
-            "ght-feedback-btn-submit",
-          );
-          btnOtherSubmit.setAttribute("type", "button");
-          btnOtherSubmit.innerHTML = ghtI18n.t("submit_feedback");
-
-          btnOtherSubmit.addEventListener("click", () => {
-            const otherText = this.otherPanel.content
-              .querySelector("textarea")
-              .value.trim();
-
-            if (otherText.length === 0) {
-              this.otherPanel.content
-                .querySelector("textarea")
-                .classList.add("ght-input-required");
-              return;
-            }
-
-            if (this.onSubmited) {
-              this.onSubmited({
-                type: "other",
-                images: this.imgOtherArray,
-                text: otherText,
-              });
-            }
-          });
-
-          this.otherPanel.setFooterHTML(btnOtherSubmit);
-          this.otherPanel.setContentHTML(this._renderOtherPanel());
-
-          dropdownOtherItem.addEventListener("click", () => {
-            if (this.issuePanel) {
-              this.issuePanel.hide();
-            }
-
-            if (this.featurePanel) {
-              this.featurePanel.hide();
-            }
-
-            this.otherPanel.toggle();
-            dropdownMenu.style.display = "none";
-          });
-
-          dropdownMenu.appendChild(dropdownOtherItem);
-        }
+      this.feedbackPanel = new GHTPanel({
+        width: this.width,
+        title: ghtI18n.t("feedback"),
+        contentHTML: "",
+        blockUserInteraction: false,
+        position: "right",
+        keyboard: true,
+        onClosed: () => {},
       });
 
-      if (this.iframe) {
-        document
-          .querySelector(this.optionsContainerSelector)
-          .appendChild(dropdownMenu);
+      this.feedbackPanel.setContentHTML(this.#renderFeedback());
+      this.feedbackPanel.setFooterHTML(this.#renderFeedbackFooter());
 
-        if (this.selectorOnClick) {
-          feedbackSelector.addEventListener("click", () => {
-            this.selectorOnClick(feedbackSelector);
-          });
-        }
-      } else {
-        feedbackSelector.setAttribute("data-ght-toggle", "ght-dropdown-menu");
-        feedbackSelector.insertAdjacentElement("afterend", dropdownMenu);
-        new GHTDropdown().registerDropdown(feedbackSelector);
-      }
+      feedbackSelector.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.feedbackPanel.toggle();
+      });
     }
   }
 
-  _renderIssuePanel() {
-    const content = document.createElement("div");
-    content.innerHTML = `
-      <p>
-         ${ghtI18n.t("describe_issue")}
-      </p>
-      <div class="ght-row">        
+  #renderFeedback() {
+    const container = document.createElement("div");
+    const feedbackOptions = document.createElement("div");
+
+    feedbackOptions.classList.add("ght-mb-12");
+
+    const title = document.createElement("div");
+
+    title.classList.add(
+      "ght-display-flex",
+      "ght-justify-center",
+      "ght-display-direction-column",
+      "ght-align-center",
+      "ght-mb-12",
+    );
+
+    const body = document.createElement("div");
+
+    title.innerHTML = `
+      <span class="ght-mb-12 ght-feedback-title-btn-icon"> 
+          <i class="ght-icons ght-icons-bug ght-title-icon"></i>  
+      </span>
+
+      <div class="ght-text-bold ght-feedback-title">
+        Report an issue
+      </div>
+    `;
+
+    feedbackOptions.innerHTML = `
+
+      <div class="ght-select-wrapper">        
+        <select class="ght-select">
+          ${this.feedbackModes
+            .map((mode) => {
+              let selected = mode === this.defaultSelected ? "selected" : "";
+
+              let icon = "";
+              let label = "";
+              switch (mode) {
+                case "issue":
+                  icon = "ght-icons-bug";
+                  label = ghtI18n.t("report_issue");
+                  break;
+                case "feature":
+                  icon = "ght-icons-tools";
+                  label = ghtI18n.t("suggest_feature");
+                  break;
+                case "other":
+                  icon = "ght-icons-feedback";
+                  label = ghtI18n.t("my_feedback");
+                  break;
+                default:
+                  break;
+              }
+              return `
+                <option ${selected} value="${mode}">                
+                  ${label}
+                </option>
+              `;
+            })
+            .join("")}
+        </select>        
+      </div>
+    `;
+
+    let surveyText = this.surveyContent?.exampleText;
+
+    body.innerHTML = `
+
+    <div class="ght-feedback-main-content">
+
+      <div class="ght-row">       
         <div class="ght-col-12 ght-spacing-0">
-          <div class="ght-textarea-wrapper">
-              <label class="ght-textarea-label">${ghtI18n.t("issue")}</label>
-              <textarea maxlength="500" class="ght-textarea" placeholder="${ghtI18n.t(
-                "describe_issue",
-              )}" style="height: 150px;"></textarea>
+          <div class="ght-textarea-wrapper">      
+              <label class="ght-textarea-label">${ghtI18n.t(
+                "issue",
+              )}</label>
+              <textarea maxlength="500" class="ght-textarea" style="height: 150px;"></textarea>
               <div class="ght-display-flex ght-justify-between">
                 <div class="ght-display-flex ght-justify-right">
                 </div>
@@ -345,20 +208,23 @@ export class GHTFeedback {
                 </div>  
               </div>
             </div>
-        </div>
+          </div>
       </div>
+
       <div class="ght-row ght-mt-8">
         <div class="ght-col-12 ght-spacing-0">
           <div class="ght-input-file-wrapper">
-              <input type="file" class="ght-input-file" multiple>
+              <input type="file" accept="image/*, .gif, .pdf" class="ght-input-file ght-feedback-input-file" multiple>
             </div>
         </div>
       </div>
-       <div class="ght-row ght-mt-8">
+
+      <div class="ght-row ght-mt-8">
         <div class="ght-col-12 ght-spacing-0 ght-display-flex ght-justify-center">
           <span>${ghtI18n.t("or")}</span>
         </div>
       </div>
+
       <div class="ght-row ght-mt-8">
         <div class="ght-col-12 ght-spacing-0">
           <button type="button" class="ght-btn ght-btn-secondary ght-feedback-btn-screenshot">${ghtI18n.t(
@@ -366,403 +232,347 @@ export class GHTFeedback {
           )}</button>
         </div>
       </div>
-      <div class="ght-row ght-mt-8">
+
+      <div class="ght-row ght-mt-20">
         <div class="ght-col-12 ght-spacing-0">
           <div class="ght-display-flex ght-justify-center ght-display-direction-column ght-gap-12 ght-feedback-img-preview">
-           </div>
-        </div>
+          </div>
+        </div>      
       </div>     
-    `;
 
-    const btnScreenshot = content.querySelector(".ght-feedback-btn-screenshot");
-    const ghtFeedbackImgPreview = content.querySelector(
-      ".ght-feedback-img-preview",
-    );
-    const inputFile = content.querySelector(".ght-input-file");
+    </div>  
+  
+    <div class="ght-feedback-main-content-survey ght-hidden ght-width-100">
 
-    inputFile.addEventListener("change", (event) => {
-      const files = event.target.files;
-      if (files.length > 0) {
-        Array.from(files).forEach((file) => {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            let id = this._generateUniqueId();
-            this.imgIssueArray.push({
-              base64: e.target.result,
-              name: id,
-              extension: file.name.split(".").pop(),
-            });
-            const imgContainer = document.createElement("div");
-            imgContainer.classList.add("ght-feedback-img-preview-item");
-            const img = document.createElement("img");
-            img.src = e.target.result;
-            img.setAttribute("data-img-preview", "true");
-            img.setAttribute("ght-image-preview-editable", "true");
-            img.setAttribute("data-ght-feedback-img-id", id);
-            const deleteImgContainer = document.createElement("span");
-            deleteImgContainer.setAttribute("data-ght-feedback-img-id", id);
-            deleteImgContainer.classList.add("ght-feeback-img-delete");
-            const deleteImg = document.createElement("i");
-            deleteImg.classList.add("ght-icons", "ght-icons-delete");
-            deleteImgContainer.addEventListener("click", (event) => {
-              const imgId = event.currentTarget.getAttribute(
-                "data-ght-feedback-img-id",
-              );
-              const imgIndex = this.imgIssueArray.findIndex(
-                (img) => img.name === imgId,
-              );
-              if (imgIndex !== -1) {
-                this.imgIssueArray.splice(imgIndex, 1);
-              }
-              ghtFeedbackImgPreview.removeChild(imgContainer);
-            });
-            deleteImgContainer.appendChild(deleteImg);
-            imgContainer.appendChild(deleteImgContainer);
-            imgContainer.appendChild(img);
-            ghtFeedbackImgPreview.appendChild(imgContainer);
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-    });
-
-    btnScreenshot.addEventListener("click", () => {
-      this._takeScreenshot()
-        .then((base64) => {
-          let id = this._generateUniqueId();
-          this.imgIssueArray.push({
-            base64: base64,
-            name: id,
-            extension: "png",
-          });
-          const imgContainer = document.createElement("div");
-          imgContainer.classList.add("ght-feedback-img-preview-item");
-          const img = document.createElement("img");
-          img.src = base64;
-          img.setAttribute("data-img-preview", "true");
-          img.setAttribute("ght-image-preview-editable", "true");
-          img.setAttribute("data-ght-feedback-img-id", id);
-          const deleteImgContainer = document.createElement("span");
-          deleteImgContainer.setAttribute("data-ght-feedback-img-id", id);
-          deleteImgContainer.classList.add("ght-feeback-img-delete");
-          const deleteImg = document.createElement("i");
-          deleteImg.classList.add("ght-icons", "ght-icons-delete");
-          deleteImgContainer.addEventListener("click", (event) => {
-            const imgId = event.currentTarget.getAttribute(
-              "data-ght-feedback-img-id",
-            );
-            const imgIndex = this.imgIssueArray.findIndex(
-              (img) => img.name === imgId,
-            );
-            if (imgIndex !== -1) {
-              this.imgIssueArray.splice(imgIndex, 1);
-            }
-            ghtFeedbackImgPreview.removeChild(imgContainer);
-          });
-          deleteImgContainer.appendChild(deleteImg);
-          imgContainer.appendChild(deleteImgContainer);
-          imgContainer.appendChild(img);
-          ghtFeedbackImgPreview.appendChild(imgContainer);
-        })
-        .catch((err) => console.error("Error:", err));
-    });
-
-    return content;
-  }
-
-  _renderFeaturePanel() {
-    const content = document.createElement("div");
-    content.innerHTML = `
-      <p>
-         ${ghtI18n.t("suggest_feature_desc")}
-      </p>
-      <div class="ght-row">        
+      <div class="ght-row ght-mt-20 ght-mb-20">
         <div class="ght-col-12 ght-spacing-0">
-          <div class="ght-textarea-wrapper">
-              <label class="ght-textarea-label">${ghtI18n.t("feature")}</label>
-              <textarea maxlength="500" class="ght-textarea" placeholder="${ghtI18n.t(
-                "suggest_feature",
-              )}" style="height: 150px;"></textarea>
-              <div class="ght-display-flex ght-justify-between">
-                <div class="ght-display-flex ght-justify-right">
-                </div>
-                <div class="ght-display-flex ght-justify-right">
-                  <label class="ght-textarea-counter">0/200</label>
+          <span class="ght-text-bold">${surveyText}</span>
+        </div>
+      </div>
+
+      ${this.surveyContent?.questions
+        .map((question, index) => {
+          if (question?.type === "rating") {
+            return `
+            <div class="ght-row ght-mb-20">
+              <div class="ght-col-12 ght-spacing-0">
+                <label class="ght-textarea-label">${question.label}</label>
+                <div data-question-id="${question.id}" class="ght-feedback-survey-rating-wrapper">
+                  <span class="ght-feedback-survey-rating">1</span>
+                  <span class="ght-feedback-survey-rating">2</span>
+                  <span class="ght-feedback-survey-rating">3</span>
+                  <span class="ght-feedback-survey-rating">4</span>
+                  <span class="ght-feedback-survey-rating">5</span>
                 </div>
               </div>
             </div>
-        </div>
-      </div>
-      <div class="ght-row ght-mt-8">
-        <div class="ght-col-12 ght-spacing-0">
-          <div class="ght-input-file-wrapper">
-              <input type="file" class="ght-input-file" multiple>
-            </div>
-        </div>
-      </div>
-       <div class="ght-row ght-mt-8">
-        <div class="ght-col-12 ght-spacing-0 ght-display-flex ght-justify-center">
-          <span>${ghtI18n.t("or")}</span>
-        </div>
-      </div>
-      <div class="ght-row ght-mt-8">
-        <div class="ght-col-12 ght-spacing-0">
-          <button type="button" class="ght-btn ght-btn-secondary ght-feedback-btn-screenshot">${ghtI18n.t(
-            "take_screenshot",
-          )}</button>
-        </div>
-      </div>
-      <div class="ght-row ght-mt-8">
-        <div class="ght-col-12 ght-spacing-0">
-          <div class="ght-display-flex ght-justify-center ght-display-direction-column ght-gap-12 ght-feedback-img-preview">
-           </div>
-        </div>
-      </div>
+          `;
+          } else {
+            return "";
+          }
+        })
+        .join("")}  
+
+    </div> 
+
     `;
 
-    const btnScreenshot = content.querySelector(".ght-feedback-btn-screenshot");
-    const ghtFeedbackImgPreview = content.querySelector(
+    container.appendChild(title);
+    container.appendChild(feedbackOptions);
+    container.appendChild(body);
+
+    const btnScreenshot = container.querySelector(
+      ".ght-feedback-btn-screenshot",
+    );
+    const ghtFeedbackImgPreview = container.querySelector(
       ".ght-feedback-img-preview",
     );
-    const inputFile = content.querySelector(".ght-input-file");
+    const selectType = container.querySelector(".ght-select");
+    const inputFile = container.querySelector(".ght-input-file");
+    const titleText = title.querySelector(".ght-feedback-title");
+    const titleIcon = title.querySelector(".ght-title-icon");
+    const label = body.querySelector(".ght-textarea-label");
+    const mainContent = container.querySelector(".ght-feedback-main-content");
+    const survey = container.querySelector(".ght-feedback-main-content-survey");
+    const surveyRating = survey.querySelectorAll(".ght-feedback-survey-rating");
 
     inputFile.addEventListener("change", (event) => {
       const files = event.target.files;
+      const file = files[0];
+
+      if (file && file.size > this.maxFileSize) {
+        alert(
+          ghtI18n.t("file_size_exceeded") + " (5mb)",
+        );
+        inputFile.value = "";
+        return;
+      }
+
       if (files.length > 0) {
         Array.from(files).forEach((file) => {
           const reader = new FileReader();
           reader.onload = (e) => {
-            let id = this._generateUniqueId();
-            this.imgFeatureArray.push({
+            let id = this.#generateUniqueId();
+
+            this.filesArray.push({
               base64: e.target.result,
               name: id,
               extension: file.name.split(".").pop(),
+              text: file.name,
             });
-            const imgContainer = document.createElement("div");
-            imgContainer.classList.add("ght-feedback-img-preview-item");
-            const img = document.createElement("img");
-            img.src = e.target.result;
-            img.setAttribute("data-img-preview", "true");
-            img.setAttribute("ght-image-preview-editable", "true");
-            img.setAttribute("data-ght-feedback-img-id", id);
-            const deleteImgContainer = document.createElement("span");
-            deleteImgContainer.setAttribute("data-ght-feedback-img-id", id);
-            deleteImgContainer.classList.add("ght-feeback-img-delete");
-            const deleteImg = document.createElement("i");
-            deleteImg.classList.add("ght-icons", "ght-icons-delete");
-            deleteImgContainer.addEventListener("click", (event) => {
-              const imgId = event.currentTarget.getAttribute(
-                "data-ght-feedback-img-id",
+
+            if (
+              file.name.split(".").pop() === "png" ||
+              file.name.split(".").pop() === "jpg" ||
+              file.name.split(".").pop() === "jpeg" ||
+              file.name.split(".").pop() === "gif"
+            ) {
+         
+              const fileContainer = document.createElement("div");
+              fileContainer.classList.add("ght-feedback-file-preview-item");
+              const imgContainer = document.createElement("div");
+              imgContainer.classList.add("ght-feedback-img-preview-item");
+              const img = document.createElement("img");
+              img.classList.add("ght-feedback-img");
+              img.src = e.target.result;
+              img.setAttribute("data-img-preview", "true");
+              img.setAttribute("data-ght-feedback-img-id", id);
+              imgContainer.appendChild(img);
+              fileContainer.appendChild(imgContainer);
+              const fileName = document.createElement("span");
+              fileName.classList.add("ght-text-ellipsis", "ght-feedback-file-name");
+              fileName.textContent = file.name;
+              fileContainer.appendChild(fileName);
+              const deleteFileContainer = document.createElement("div");
+              const deleteIcon = document.createElement("i");
+              deleteIcon.classList.add("ght-icons", "ght-icons-delete");
+              deleteIcon.setAttribute("data-ght-feedback-img-id", id);
+              deleteIcon.addEventListener("click", (event) => {
+                const imgId = event.currentTarget.getAttribute(
+                  "data-ght-feedback-img-id",
+                );
+                const imgIndex = this.filesArray.findIndex(
+                  (img) => img.name === imgId,
+                );
+                if (imgIndex !== -1) {
+                  this.filesArray.splice(imgIndex, 1);
+                }
+                ghtFeedbackImgPreview.removeChild(fileContainer);
+              });
+
+              deleteFileContainer.appendChild(deleteIcon);
+              fileContainer.appendChild(deleteFileContainer);
+              ghtFeedbackImgPreview.appendChild(fileContainer);
+
+            } else {
+
+              const fileContainer = document.createElement("div");
+              fileContainer.classList.add("ght-feedback-file-preview-item");
+
+              const fileIcon = document.createElement("i");
+              fileIcon.classList.add(
+                "ght-icons",
+                "ght-icons-files",
+                "ght-feedback-file-icon",
               );
-              const imgIndex = this.imgFeatureArray.findIndex(
-                (img) => img.name === imgId,
-              );
-              if (imgIndex !== -1) {
-                this.imgFeatureArray.splice(imgIndex, 1);
-              }
-              ghtFeedbackImgPreview.removeChild(imgContainer);
-            });
-            deleteImgContainer.appendChild(deleteImg);
-            imgContainer.appendChild(deleteImgContainer);
-            imgContainer.appendChild(img);
-            ghtFeedbackImgPreview.appendChild(imgContainer);
+
+                const fileName = document.createElement("span");
+
+              fileName.classList.add("ght-text-ellipsis", "ght-feedback-file-name");
+              fileName.textContent = file.name;
+
+              const deleteFileContainer = document.createElement("div");
+              const deleteIcon = document.createElement("i");
+              deleteIcon.classList.add("ght-icons", "ght-icons-delete");
+              deleteIcon.setAttribute("data-ght-feedback-img-id", id);
+              deleteIcon.addEventListener("click", (event) => {
+                const imgId = event.currentTarget.getAttribute(
+                  "data-ght-feedback-img-id",
+                );
+                const imgIndex = this.filesArray.findIndex(
+                  (img) => img.name === imgId,
+                );
+                if (imgIndex !== -1) {
+                  this.filesArray.splice(imgIndex, 1);
+                }
+                ghtFeedbackImgPreview.removeChild(fileContainer);
+              });
+
+              deleteFileContainer.appendChild(deleteIcon);
+              fileContainer.appendChild(fileIcon);
+              fileContainer.appendChild(fileName);
+              fileContainer.appendChild(deleteFileContainer);
+              ghtFeedbackImgPreview.appendChild(fileContainer);             
+            }
           };
           reader.readAsDataURL(file);
+          inputFile.value = "";
         });
       }
     });
 
     btnScreenshot.addEventListener("click", () => {
-      this._takeScreenshot()
+      this.feedbackPanel.toggle();
+
+      this.#takeScreenshot()
         .then((base64) => {
-          let id = this._generateUniqueId();
-          this.imgFeatureArray.push({
+          this.feedbackPanel.toggle();
+
+          let id = this.#generateUniqueId();
+          let text = `screenshot-${new Date().toISOString()}.png`;
+
+          this.filesArray.push({
             base64: base64,
             name: id,
             extension: "png",
+            text: text,
           });
+
+          const fileContainer = document.createElement("div");
+          fileContainer.classList.add("ght-feedback-file-preview-item");
           const imgContainer = document.createElement("div");
           imgContainer.classList.add("ght-feedback-img-preview-item");
           const img = document.createElement("img");
+          img.classList.add("ght-feedback-img");
           img.src = base64;
           img.setAttribute("data-img-preview", "true");
-          img.setAttribute("ght-image-preview-editable", "true");
           img.setAttribute("data-ght-feedback-img-id", id);
-          const deleteImgContainer = document.createElement("span");
-          deleteImgContainer.setAttribute("data-ght-feedback-img-id", id);
-          deleteImgContainer.classList.add("ght-feeback-img-delete");
-          const deleteImg = document.createElement("i");
-          deleteImg.classList.add("ght-icons", "ght-icons-delete");
-          deleteImgContainer.addEventListener("click", (event) => {
+          imgContainer.appendChild(img);
+          fileContainer.appendChild(imgContainer);
+          const fileName = document.createElement("span");
+          fileName.classList.add("ght-text-ellipsis", "ght-feedback-file-name");
+          fileName.textContent = text;
+          fileContainer.appendChild(fileName);
+          const deleteFileContainer = document.createElement("div");
+          const deleteIcon = document.createElement("i");
+          deleteIcon.classList.add("ght-icons", "ght-icons-delete");
+          deleteIcon.setAttribute("data-ght-feedback-img-id", id);
+          deleteIcon.addEventListener("click", (event) => {
             const imgId = event.currentTarget.getAttribute(
               "data-ght-feedback-img-id",
             );
-            const imgIndex = this.imgFeatureArray.findIndex(
+            const imgIndex = this.filesArray.findIndex(
               (img) => img.name === imgId,
             );
             if (imgIndex !== -1) {
-              this.imgFeatureArray.splice(imgIndex, 1);
+              this.filesArray.splice(imgIndex, 1);
             }
-            ghtFeedbackImgPreview.removeChild(imgContainer);
+            ghtFeedbackImgPreview.removeChild(fileContainer);
           });
-          deleteImgContainer.appendChild(deleteImg);
-          imgContainer.appendChild(deleteImgContainer);
-          imgContainer.appendChild(img);
-          ghtFeedbackImgPreview.appendChild(imgContainer);
+
+          deleteFileContainer.appendChild(deleteIcon);
+          fileContainer.appendChild(deleteFileContainer);
+          ghtFeedbackImgPreview.appendChild(fileContainer);
+
         })
-        .catch((err) => console.error("Error:", err));
+        .catch((err) => {
+          this.feedbackPanel.toggle();
+
+          if (err.name !== "NotAllowedError") {
+            console.error("Screenshot error:", err);
+          }
+        });
     });
 
-    return content;
+    selectType.addEventListener("change", (event) => {
+      this.defaultSelected = event.target.value;
+      switch (this.defaultSelected) {
+        case "issue":
+          titleText.textContent =
+            ghtI18n.t("report_issue");
+          label.textContent = ghtI18n.t("issue");
+          titleIcon.className = "ght-icons ght-icons-bug ght-title-icon";
+
+          mainContent.classList.remove("ght-hidden");
+          survey.classList.add("ght-hidden");
+
+          break;
+        case "feature":
+          titleText.textContent =
+            ghtI18n.t("suggest_feature");
+          label.textContent = ghtI18n.t("feature");
+          titleIcon.className = "ght-icons ght-icons-tools ght-title-icon";
+
+          mainContent.classList.remove("ght-hidden");
+          survey.classList.add("ght-hidden");
+
+          break;
+        case "other":
+          titleText.textContent =
+            ghtI18n.t("my_feedback");
+          label.textContent = ghtI18n.t("other");
+          titleIcon.className = "ght-icons ght-icons-feedback ght-title-icon";
+
+          mainContent.classList.add("ght-hidden");
+          survey.classList.remove("ght-hidden");
+
+          break;
+      }
+    });
+
+    surveyRating.forEach((rating) => {
+      rating.addEventListener("click", (event) => {
+        let parent = event.target.parentElement;
+        let id = parent.getAttribute("data-question-id");
+
+        parent.querySelectorAll(".ght-feedback-survey-rating").forEach((r) => {
+          r.classList.remove("ght-selected");
+        });
+
+        this.surveyContent.questions = this.surveyContent.questions.map((q) => {
+          if (q.id === id) {
+            q.value = event.target.textContent;
+          }
+          return q;
+        });
+
+        event.currentTarget.classList.add("ght-selected");
+      });
+    });
+
+    return container;
   }
 
-  _renderOtherPanel() {
-    const content = document.createElement("div");
-    content.innerHTML = `
-      <p>
-         ${ghtI18n.t("your_feedback_help")}      
-      </p>
-      <div class="ght-row">        
-        <div class="ght-col-12 ght-spacing-0">
-          <div class="ght-textarea-wrapper">
-              <label class="ght-textarea-label">${ghtI18n.t("feedback")}</label>
-              <textarea maxlength="500" class="ght-textarea" placeholder="${ghtI18n.t(
-                "your_feedback",
-              )}" style="height: 150px;"></textarea>
-              <div class="ght-display-flex ght-justify-between">
-                <div class="ght-display-flex ght-justify-right">
-                </div>
-                <div class="ght-display-flex ght-justify-right">
-                  <label class="ght-textarea-counter">0/200</label>
-                </div>
-              </div>
-            </div>
-        </div>
-      </div>
-      <div class="ght-row ght-mt-8">
-        <div class="ght-col-12 ght-spacing-0">
-          <div class="ght-input-file-wrapper">
-              <input type="file" class="ght-input-file" multiple>
-            </div>
-        </div>
-      </div>
-       <div class="ght-row ght-mt-8">
-        <div class="ght-col-12 ght-spacing-0 ght-display-flex ght-justify-center">
-          <span>${ghtI18n.t("or")}</span>
-        </div>
-      </div>
-      <div class="ght-row ght-mt-8">
-        <div class="ght-col-12 ght-spacing-0">
-          <button type="button" class="ght-btn ght-btn-secondary ght-feedback-btn-screenshot">${ghtI18n.t(
-            "take_screenshot",
-          )}</button>
-        </div>
-      </div>
-      <div class="ght-row ght-mt-8">
-        <div class="ght-col-12 ght-spacing-0">
-          <div class="ght-display-flex ght-justify-center ght-display-direction-column ght-gap-12 ght-feedback-img-preview">
-           </div>
-        </div>
-      </div>
-    `;
-
-    const btnScreenshot = content.querySelector(".ght-feedback-btn-screenshot");
-    const ghtFeedbackImgPreview = content.querySelector(
-      ".ght-feedback-img-preview",
+  #renderFeedbackFooter() {
+    const btnSubmit = document.createElement("button");
+    btnSubmit.classList.add(
+      "ght-btn",
+      "ght-btn-primary",
+      "ght-feedback-btn-submit",
     );
-    const inputFile = content.querySelector(".ght-input-file");
+    btnSubmit.setAttribute("type", "button");
+    btnSubmit.innerHTML = ghtI18n.t("submit");
 
-    inputFile.addEventListener("change", (event) => {
-      const files = event.target.files;
-      if (files.length > 0) {
-        Array.from(files).forEach((file) => {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            let id = this._generateUniqueId();
-            this.imgOtherArray.push({
-              base64: e.target.result,
-              name: id,
-              extension: file.name.split(".").pop(),
-            });
-            const imgContainer = document.createElement("div");
-            imgContainer.classList.add("ght-feedback-img-preview-item");
-            const img = document.createElement("img");
-            img.src = e.target.result;
-            img.setAttribute("data-img-preview", "true");
-            img.setAttribute("ght-image-preview-editable", "true");
-            img.setAttribute("data-ght-feedback-img-id", id);
-            const deleteImgContainer = document.createElement("span");
-            deleteImgContainer.setAttribute("data-ght-feedback-img-id", id);
-            deleteImgContainer.classList.add("ght-feeback-img-delete");
-            const deleteImg = document.createElement("i");
-            deleteImg.classList.add("ght-icons", "ght-icons-delete");
-            deleteImgContainer.addEventListener("click", (event) => {
-              const imgId = event.currentTarget.getAttribute(
-                "data-ght-feedback-img-id",
-              );
-              const imgIndex = this.imgOtherArray.findIndex(
-                (img) => img.name === imgId,
-              );
-              if (imgIndex !== -1) {
-                this.imgOtherArray.splice(imgIndex, 1);
-              }
-              ghtFeedbackImgPreview.removeChild(imgContainer);
-            });
-            deleteImgContainer.appendChild(deleteImg);
-            imgContainer.appendChild(deleteImgContainer);
-            imgContainer.appendChild(img);
-            ghtFeedbackImgPreview.appendChild(imgContainer);
-          };
-          reader.readAsDataURL(file);
+    btnSubmit.addEventListener("click", () => {
+      const text = this.feedbackPanel.content
+        .querySelector("textarea")
+        .value.trim();
+
+      if (this.defaultSelected !== "other") {
+        if (text.length === 0) {
+          this.feedbackPanel.content
+            .querySelector("textarea")
+            .classList.add("ght-input-required");
+          return;
+        }
+      }
+
+      if (this.onSubmited) {
+        this.onSubmited({
+          type: this.defaultSelected,
+          images: this.filesArray,
+          text:
+            this.defaultSelected === "other"
+              ? JSON.stringify(this.surveyContent)
+              : text,
         });
       }
     });
 
-    btnScreenshot.addEventListener("click", () => {
-      this._takeScreenshot()
-        .then((base64) => {
-          let id = this._generateUniqueId();
-          this.imgOtherArray.push({
-            base64: base64,
-            name: id,
-            extension: "png",
-          });
-          const imgContainer = document.createElement("div");
-          imgContainer.classList.add("ght-feedback-img-preview-item");
-          const img = document.createElement("img");
-          img.src = base64;
-          img.setAttribute("data-img-preview", "true");
-          img.setAttribute("ght-image-preview-editable", "true");
-          img.setAttribute("data-ght-feedback-img-id", id);
-          const deleteImgContainer = document.createElement("span");
-          deleteImgContainer.setAttribute("data-ght-feedback-img-id", id);
-          deleteImgContainer.classList.add("ght-feeback-img-delete");
-          const deleteImg = document.createElement("i");
-          deleteImg.classList.add("ght-icons", "ght-icons-delete");
-          deleteImgContainer.addEventListener("click", (event) => {
-            const imgId = event.currentTarget.getAttribute(
-              "data-ght-feedback-img-id",
-            );
-            const imgIndex = this.imgOtherArray.findIndex(
-              (img) => img.name === imgId,
-            );
-            if (imgIndex !== -1) {
-              this.imgOtherArray.splice(imgIndex, 1);
-            }
-            ghtFeedbackImgPreview.removeChild(imgContainer);
-          });
-          deleteImgContainer.appendChild(deleteImg);
-          imgContainer.appendChild(deleteImgContainer);
-          imgContainer.appendChild(img);
-          ghtFeedbackImgPreview.appendChild(imgContainer);
-        })
-        .catch((err) => console.error("Error:", err));
-    });
-
-    return content;
+    return btnSubmit;
   }
 
-  _takeScreenshot() {
+  #takeScreenshot() {
     return new Promise((resolve, reject) => {
       if (navigator.mediaDevices?.getDisplayMedia) {
         navigator.mediaDevices
@@ -781,7 +591,7 @@ export class GHTFeedback {
                 canvas.width = video.videoWidth;
                 canvas.height = video.videoHeight;
                 canvas.getContext("2d").drawImage(video, 0, 0);
-                stream.getTracks().forEach((track) => track.stop());
+                stream.getTracks().forEach((track) => track.stop());          
                 resolve(canvas.toDataURL("image/png"));
               });
             };
@@ -794,7 +604,7 @@ export class GHTFeedback {
     });
   }
 
-  _generateUniqueId() {
+  #generateUniqueId() {
     return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
       (
         c ^
@@ -803,45 +613,27 @@ export class GHTFeedback {
     );
   }
 
-  closeAllPanels() {
-    if (this.issuePanel) {
-      this.issuePanel.hide();
-    }
-    if (this.featurePanel) {
-      this.featurePanel.hide();
-    }
-    if (this.otherPanel) {
-      this.otherPanel.hide();
+  close() {
+    if (this.feedbackPanel) {
+      this.feedbackPanel.hide();
     }
   }
 
-  clearPanel(type) {
-    if (type === "issue" && this.issuePanel) {
-      this.issuePanel.content.querySelector("textarea").value = "";
-      this.imgIssueArray = [];
-      const imgPreview = this.issuePanel.content.querySelector(
-        ".ght-feedback-img-preview",
-      );
-      imgPreview.innerHTML = "";
-    }
+  clear() {
+    this.feedbackPanel.content.querySelector("textarea").value = "";
+    this.filesArray = [];
+    const imgPreview = this.feedbackPanel.content.querySelector(
+      ".ght-feedback-img-preview",
+    );
+    imgPreview.innerHTML = "";
 
-    if (type === "feature" && this.featurePanel) {
-      this.featurePanel.content.querySelector("textarea").value = "";
-      this.imgFeatureArray = [];
-      const imgPreview = this.featurePanel.content.querySelector(
-        ".ght-feedback-img-preview",
-      );
-      imgPreview.innerHTML = "";
-    }
+    const ratingElements = this.feedbackPanel.content.querySelectorAll(
+      ".ght-feedback-survey-rating",
+    );
 
-    if (type === "other" && this.otherPanel) {
-      this.otherPanel.content.querySelector("textarea").value = "";
-    }
-  }
+    ratingElements.forEach((r) => r.classList.remove("ght-selected"));
 
-  clearAllPanels() {
-    this.clearPanel("issue");
-    this.clearPanel("feature");
-    this.clearPanel("other");
+    this.feedbackPanel.content.querySelector(".ght-feedback-input-file").value =
+      "";
   }
 }
