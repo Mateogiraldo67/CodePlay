@@ -9,7 +9,7 @@ GHT UI provides utilities and variables to improve code readability, avoid inlin
 
 ## 📐 Display
 
-| Clase | CSS Equivalente | Uso sugerido |
+| Class | CSS Equivalent | Suggested Use |
 |-------|----------------|--------------|
 | `ght-display-flex` | `display: flex` | Flexible layouts in row or column |
 | `ght-display-block` | `display: block` | Block elements at full width |
@@ -20,7 +20,7 @@ GHT UI provides utilities and variables to improve code readability, avoid inlin
 
 ## 🔀 Flex Direction
 
-| Clase | CSS Equivalente | Uso sugerido |
+| Class | CSS Equivalent | Suggested Use |
 |-------|----------------|--------------|
 | `ght-display-direction-row` | `flex-direction: row` | Horizontal layout (default direction) |
 | `ght-display-direction-column` | `flex-direction: column` | Vertical / stacked layout |
@@ -33,7 +33,7 @@ GHT UI provides utilities and variables to improve code readability, avoid inlin
 
 ### Justify Content
 
-| Clase | CSS Equivalente | Uso sugerido |
+| Class | CSS Equivalent | Suggested Use |
 |-------|----------------|--------------|
 | `ght-justify-center` | `justify-content: center` | Center items horizontally |
 | `ght-justify-between` | `justify-content: space-between` | Separate items to opposite ends |
@@ -262,7 +262,7 @@ GHT UI provides utilities and variables to improve code readability, avoid inlin
 .ght-overflow-scroll
 
 /* Icons */
-.ght-icon-size-{12..n}   /* width y height usando var(--height-{n}) */
+.ght-icon-size-{12..n}   /* width and height using var(--height-{n}) */
 ```
 
 ### Cursor
