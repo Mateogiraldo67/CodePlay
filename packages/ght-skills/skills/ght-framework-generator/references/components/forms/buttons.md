@@ -38,6 +38,7 @@ Every button **must always** include the base class `.ght-btn`.
 | `.ght-btn-primary` | Dark filled background — main action |
 | `.ght-btn-secondary` | Outlined style — secondary action |
 | `.ght-btn-tertiary` | No border, no background — ghost action |
+| `.ght-btn-error` | Red outlined style — destructive or error action |
 
 ### Size Classes (required — pick one)
 
@@ -250,31 +251,228 @@ No border, no background. Used for low-priority or ghost actions.
 
 ---
 
+## Error Button
+
+Red outlined style. Used for destructive or error-state actions.
+
+### Small
+```html
+<button type="button" class="ght-btn ght-btn-error ght-btn-small">
+  <i class="ght-icons ght-icons-save"></i>
+  <span class="ght-btn-text">Button</span>
+  <i class="ght-icons ght-icons-arrow-d-down"></i>
+</button>
+```
+
+### Medium
+```html
+<button type="button" class="ght-btn ght-btn-error ght-btn-medium">
+  <i class="ght-icons ght-icons-save"></i>
+  <span class="ght-btn-text">Button</span>
+  <i class="ght-icons ght-icons-arrow-d-down"></i>
+</button>
+```
+
+### Large
+```html
+<button type="button" class="ght-btn ght-btn-error ght-btn-large">
+  <i class="ght-icons ght-icons-save"></i>
+  <span class="ght-btn-text">Button</span>
+  <i class="ght-icons ght-icons-arrow-d-down"></i>
+</button>
+```
+
+### Disabled
+```html
+<button type="button" class="ght-btn ght-btn-error ght-disabled ght-btn-small">
+  <i class="ght-icons ght-icons-save"></i>
+  <span class="ght-btn-text">Button</span>
+  <i class="ght-icons ght-icons-arrow-d-down"></i>
+</button>
+```
+
+### Loading
+```html
+<button type="button" class="ght-btn ght-btn-error ght-btn-loading ght-btn-small">
+  <i class="ght-icons ght-icons-save"></i>
+  <span class="ght-btn-text">Button</span>
+  <i class="ght-icons ght-icons-arrow-d-down"></i>
+</button>
+```
+
+---
+
+## Button Group
+
+Button groups are used to group multiple buttons together. They are used to group buttons that are related to each other. You can only include **two buttons per group**.
+
+### Primary Group
+```html
+<div class="ght-btn-group">
+  <button type="button" class="ght-btn ght-btn-primary ght-btn-small">Button 1</button>
+  <button type="button" class="ght-btn ght-btn-primary ght-btn-small">
+    <i class="ght-icons ght-icons-settings"></i>
+  </button>
+</div>
+```
+
+### Secondary Group
+```html
+<div class="ght-btn-group">
+  <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">Button 1</button>
+  <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+    <i class="ght-icons ght-icons-settings"></i>
+  </button>
+</div>
+```
+
+### Disabled Group
+```html
+<div class="ght-btn-group">
+  <button type="button" class="ght-btn ght-btn-primary ght-btn-small ght-disabled">Button 1</button>
+  <button type="button" class="ght-btn ght-btn-primary ght-btn-small ght-disabled">
+    <i class="ght-icons ght-icons-settings"></i>
+  </button>
+</div>
+```
+
+---
+
+## FAB Button
+
+Floating Action Button. Circular button used for prominent actions. Comes in two variants: **Icon FAB** and **Text FAB**.
+
+### Icon FAB
+
+#### Small
+```html
+<button type="button" class="ght-fab-btn ght-fab-btn-small">
+  <i class="ght-icons ght-icons-save"></i>
+</button>
+```
+
+#### Medium
+```html
+<button type="button" class="ght-fab-btn ght-btn-medium">
+  <i class="ght-icons ght-icons-save"></i>
+</button>
+```
+
+#### Large
+```html
+<button type="button" class="ght-fab-btn ght-btn-large">
+  <i class="ght-icons ght-icons-save"></i>
+</button>
+```
+
+#### Disabled
+```html
+<button type="button" disabled class="ght-fab-btn ght-disabled ght-fab-btn-small">
+  <i class="ght-icons ght-icons-save"></i>
+</button>
+```
+
+---
+
+### Text FAB
+
+#### Small
+```html
+<button type="button" class="ght-fab-btn ght-fab-btn-small">
+  Save
+</button>
+```
+
+#### Medium
+```html
+<button type="button" class="ght-fab-btn ght-btn-medium">
+  Save
+</button>
+```
+
+#### Large
+```html
+<button type="button" class="ght-fab-btn ght-btn-large">
+  Save
+</button>
+```
+
+#### Disabled
+```html
+<button type="button" disabled class="ght-fab-btn ght-disabled ght-fab-btn-small">
+  Save
+</button>
+```
+
+---
+
+## FAB Options (Floating)
+
+Using the classes `ght-top`, `ght-right`, `ght-bottom`, `ght-left`, you can position the options of the FAB button in any of the four corners of the button.
+
+```html
+<div class="ght-fab-btn-options-wrapper">
+
+  <button type="button" class="ght-fab-btn ght-fab-btn-small ght-fab-btn-options">
+    <i class="ght-icons ght-icons-plus-more"></i>
+  </button>
+
+  <div class="ght-fab-btn-options-container ght-right">
+
+    <div class="ght-fab-btn-option">
+      <button type="button" class="ght-fab-btn ght-fab-btn-small ght-bg-informative-blue-700">
+        <i class="ght-icons ght-icons-save"></i>
+      </button>
+    </div>
+
+    <div class="ght-fab-btn-option">
+      <button type="button" class="ght-fab-btn ght-disabled ght-fab-btn-small">
+        <i class="ght-icons ght-icons-delete"></i>
+      </button>
+    </div>
+
+    <div class="ght-fab-btn-option">
+      <button type="button" class="ght-fab-btn ght-fab-btn-small ght-bg-informative-blue-700">
+        <i class="ght-icons ght-icons-print"></i>
+      </button>
+    </div>
+
+  </div>
+
+</div>
+```
+
+---
+
 ## Rules
 
 - ❌ Do not create custom button classes
 - ❌ Do not use inline styles (`style=""`)
 - ❌ Do not use external libraries
 - ❌ Do not make buttons full width
-- ❌ Do not use the HTML `disabled` attribute — use `.ght-disabled` instead
-- ✔ Always use `.ght-btn` as the base class
+- ❌ Do not use the HTML `disabled` attribute — use `.ght-disabled` instead (except FAB buttons)
+- ✔ Always use `.ght-btn` as the base class for standard buttons
 - ✔ Always combine with a type class and a size class
 - ✔ Always place buttons inside layout columns (`.ght-col-2` or `.ght-col-3` maximum)
 - ✔ Always wrap button text in `<span class="ght-btn-text">`
 - ✔ Always use `.ght-icons` classes for icons
+- ✔ Button groups must use `.ght-btn-group` wrapper and contain exactly two buttons
 
 ---
 
 ## AI NOTE
 
 ```txt
-- Base class: .ght-btn (always required)
-- Type class: .ght-btn-primary | .ght-btn-secondary | .ght-btn-tertiary
+- Base class: .ght-btn (always required for standard buttons)
+- Type class: .ght-btn-primary | .ght-btn-secondary | .ght-btn-tertiary | .ght-btn-error
 - Size class: .ght-btn-small | .ght-btn-medium | .ght-btn-large
 - State class: .ght-disabled | .ght-btn-loading
 - Icons are optional but must use .ght-icons classes
 - Button text must be wrapped in <span class="ght-btn-text">
 - NEVER render buttons at full width
 - ALWAYS place buttons in .ght-col-2 or .ght-col-3 columns maximum
-- Do NOT use the HTML disabled attribute, use .ght-disabled class instead
+- Do NOT use the HTML disabled attribute for standard buttons, use .ght-disabled class instead
+- Button groups use .ght-btn-group wrapper with exactly two buttons
+- FAB buttons use .ght-fab-btn base class (not .ght-btn)
+- FAB options use .ght-fab-btn-options-wrapper > .ght-fab-btn-options-container with position class (ght-top | ght-right | ght-bottom | ght-left)
 ```

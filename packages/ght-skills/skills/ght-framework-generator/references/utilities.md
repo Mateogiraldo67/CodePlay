@@ -1,20 +1,18 @@
-# GHT Utility Classes Reference Guide
+# GHT UI — Utilities & Variables
 
-## 📌 Agent Instructions
+GHT UI provides utilities and variables to improve code readability, avoid inline styles, and ensure UI consistency.
 
-When building pages or components, **always use these utility classes** instead of inline styles for layout, spacing, and display properties. Combine classes as needed to achieve the desired layout.
-
-**Usage:** Add class names directly to HTML elements.  
-**Example:** `<div class="ght-display-flex ght-justify-between ght-pl-16 ght-pr-16">`
+> **General rule:** Always use these classes instead of inline styles for layout, spacing, and display.  
+> **Example:** `<div class="ght-display-flex ght-justify-between ght-pl-16 ght-pr-16">`
 
 ---
 
 ## 📐 Display
 
-| Class | CSS Equivalent | Suggested Use |
-|-------|---------------|--------------|
-| `ght-display-flex` | `display: flex` | Flexible row/column layouts |
-| `ght-display-block` | `display: block` | Full-width block elements |
+| Clase | CSS Equivalente | Uso sugerido |
+|-------|----------------|--------------|
+| `ght-display-flex` | `display: flex` | Flexible layouts in row or column |
+| `ght-display-block` | `display: block` | Block elements at full width |
 | `ght-display-inline-block` | `display: inline-block` | Inline elements with width/height |
 | `ght-display-none` | `display: none` | Hide elements |
 
@@ -22,24 +20,36 @@ When building pages or components, **always use these utility classes** instead 
 
 ## 🔀 Flex Direction
 
-| Class | CSS Equivalent | Suggested Use |
-|-------|---------------|--------------|
-| `ght-display-direction-row` | `flex-direction: row` | Horizontal layout (default flex direction) |
+| Clase | CSS Equivalente | Uso sugerido |
+|-------|----------------|--------------|
+| `ght-display-direction-row` | `flex-direction: row` | Horizontal layout (default direction) |
 | `ght-display-direction-column` | `flex-direction: column` | Vertical / stacked layout |
 
 > ⚠️ Only applies when `ght-display-flex` is also present.
 
 ---
 
-## ↔️ Justify / Alignment (Flex)
+## ↔️ Justify & Align (Flex)
 
-| Class | CSS Equivalent | Suggested Use |
-|-------|---------------|--------------|
+### Justify Content
+
+| Clase | CSS Equivalente | Uso sugerido |
+|-------|----------------|--------------|
 | `ght-justify-center` | `justify-content: center` | Center items horizontally |
-| `ght-justify-between` | `justify-content: space-between` | Push items to opposite ends |
-| `ght-justify-left` | `justify-content: flex-start` | Align items to the left |
-| `ght-justify-right` | `justify-content: flex-end` | Align items to the right |
+| `ght-justify-between` | `justify-content: space-between` | Separate items to opposite ends |
+| `ght-justify-left` | `justify-content: flex-start` | Align to the left |
+| `ght-justify-right` | `justify-content: flex-end` | Align to the right |
 | `ght-justify-evenly` | `justify-content: space-evenly` | Equal space around all items |
+
+### Align Items
+
+```css
+.ght-align-center
+.ght-align-start
+.ght-align-end
+.ght-align-baseline
+.ght-align-stretch
+```
 
 > ⚠️ Only applies when `ght-display-flex` is also present.
 
@@ -48,9 +58,29 @@ When building pages or components, **always use these utility classes** instead 
 ## 📦 Spacing
 
 ### Reset
+
 | Class | CSS Equivalent | Suggested Use |
-|-------|---------------|--------------|
+|-------|----------------|--------------|
 | `ght-spacing-0` | `padding: 0` | Remove all padding from an element |
+
+### Gap
+
+```css
+.ght-gap-{4..44}         /* gap */
+.ght-row-gap-{4..44}     /* row-gap */
+.ght-column-gap-{4..44}  /* column-gap */
+```
+
+### Width / Height
+
+```css
+.ght-width-auto
+.ght-width-100
+.ght-width-50
+
+.ght-height-auto
+.ght-height-100
+```
 
 ---
 
@@ -69,8 +99,6 @@ When building pages or components, **always use these utility classes** instead 
 | `ght-pr-44` | `padding-right: 44px` |
 | `ght-pr-52` | `padding-right: 52px` |
 
----
-
 ## ⬇️ Padding — Bottom (`pb`)
 
 | Class | Value |
@@ -86,8 +114,6 @@ When building pages or components, **always use these utility classes** instead 
 | `ght-pb-44` | `padding-bottom: 44px` |
 | `ght-pb-52` | `padding-bottom: 52px` |
 
----
-
 ## ⬅️ Padding — Left (`pl`)
 
 | Class | Value |
@@ -102,8 +128,6 @@ When building pages or components, **always use these utility classes** instead 
 | `ght-pl-40` | `padding-left: 40px` |
 | `ght-pl-44` | `padding-left: 44px` |
 | `ght-pl-52` | `padding-left: 52px` |
-
----
 
 ## ⬆️ Padding — Top (`pt`)
 
@@ -186,22 +210,219 @@ When building pages or components, **always use these utility classes** instead 
 
 ---
 
-## 🤖 Agent Rules
+## 🔤 Text
 
-1. **Never use inline `style="padding: ..."`** — always use `ght-p*` utility classes instead.
-2. **Never use inline `style="margin: ..."`** — always use `ght-m*` utility classes instead.
-3. **Never use inline `style="display: ..."`** — always use `ght-display-*` classes.
-4. **CRITICAL: Always add spacing between sections** — use `ght-mt-16`, `ght-mt-24`, or `ght-mb-16` between page sections.
+```css
+/* Transform */
+.ght-text-uppercase
+.ght-text-capitalize
+.ght-text-lowercase
+
+/* Overflow */
+.ght-text-ellipsis
+.ght-text-wrap
+.ght-text-nowrap
+
+/* Decoration */
+.ght-text-underline
+.ght-text-italic
+
+/* Weight */
+.ght-text-bold
+.ght-text-normal
+
+/* Alignment */
+.ght-text-center
+.ght-text-left
+.ght-text-right
+```
+
+### Fonts
+
+```css
+.ght-font-main-font-regular
+.ght-font-main-font-medium
+.ght-font-main-font-semibold
+
+.ght-font-size-{12..36}
+```
+
+---
+
+## 🎨 Borders, Overflow & Icons
+
+```css
+/* Borders */
+.ght-borderless       /* border: none */
+.ght-border-right     /* border-right: 1px solid var(--stroke-shadow-gray-300) */
+
+/* Overflow */
+.ght-overflow-hidden
+.ght-overflow-auto
+.ght-overflow-scroll
+
+/* Icons */
+.ght-icon-size-{12..n}   /* width y height usando var(--height-{n}) */
+```
+
+### Cursor
+
+```css
+.ght-cursor-pointer
+.ght-cursor-default
+.ght-cursor-not-allowed
+```
+
+### Info & Disabled
+
+```css
+.ght-info-text     /* text-overflow: ellipsis, nowrap, overflow hidden */
+.ght-disabled      /* pointer-events: none */
+```
+
+---
+
+## 🎬 Animations
+
+| Name | Description |
+|------|-------------|
+| `spin` | Continuous 360° rotation |
+| `fadeInModal` | Appears from above with fade |
+| `pulse` | Scales between 1 and 1.05 |
+| `grow` | Scales between 0.8 and 1.2 with opacity |
+| `wave` | Height oscillates between 4px and 16px |
+| `ghtBlink` | Opacity oscillates between 1 and 0.4 |
+
+---
+
+## 🗂️ CSS Variables
+
+### Colors
+
+```css
+--black: #000000;
+--white: #ffffff;
+--primary-blue-800: #24476c;
+--secondary-success-color-light: #36d190;
+/* ... */
+```
+
+### Fonts
+
+```css
+--main-font: "Poppins", sans-serif;
+--main-font-regular: 400;
+--font-size-16: 16rem;
+/* ... */
+```
+
+### Spacing
+
+```css
+--spacing-4: 4px;
+--spacing-8: 8px;
+/* ... */
+```
+
+### Breakpoints
+
+```css
+--breakpoint-sm: 576px;
+--breakpoint-md: 768px;
+/* ... */
+```
+
+---
+
+## 🔧 Auto Resize
+
+```html
+<div auto-resize="130"></div>
+<div auto-resize="dynamic"></div>
+```
+
+---
+
+## 🛠️ GHTUtils
+
+### Dates
+
+```js
+ghtUtils.convertToShortDate("2024-12-30T10:00:00");
+ghtUtils.convertToLongDate("2024-12-30T10:00:00");
+```
+
+### Numbers
+
+```js
+ghtUtils.roundToDecimal(3.14159, 2);
+ghtUtils.formatNumberWithCommas(1000);
+ghtUtils.convertBase("255", 10, 16);
+ghtUtils.getRandomNumber(1, 10);
+```
+
+### Strings
+
+```js
+ghtUtils.capitalizeFirstLetter("hello");
+ghtUtils.truncateString("hello world", 5);
+```
+
+### Objects
+
+```js
+ghtUtils.mergeObjects({ a: 1 }, { b: 2 });
+ghtUtils.deepCloneObject(obj);
+```
+
+### Validation
+
+```js
+ghtUtils.isValidEmail("test@test.com");
+ghtUtils.isNumber(5);
+ghtUtils.isNullUndefinedOrEmpty("");
+ghtUtils.isMinLength("John", 3);
+```
+
+### Files
+
+```js
+ghtUtils.getFileExtension("file.txt");
+ghtUtils.isImageFile("image.png");
+```
+
+### Time
+
+```js
+ghtUtils.getTimeDifference(start, end);
+```
+
+### Colors
+
+```js
+ghtUtils.hexToRgb("#ff0000");
+ghtUtils.rgbToHex("rgb(255,0,0)");
+```
+
+---
+
+## 🤖 Rules for Agents
+
+1. **Never use `style="padding: ..."`** — always use `ght-p*` classes.
+2. **Never use `style="margin: ..."`** — always use `ght-m*` classes.
+3. **Never use `style="display: ..."`** — always use `ght-display-*` classes.
+4. **Always add spacing between sections** — use `ght-mt-16`, `ght-mt-24` or `ght-mb-16`.
 5. **Combine classes freely** on the same element to compose layouts.
-6. **Only use flex alignment/direction classes** when `ght-display-flex` is also present on the same element.
-7. **Use `ght-spacing-0`** to explicitly reset padding when an element inherits unwanted spacing.
-8. **Pick the closest available size** if the exact pixel value is not in the scale (e.g. need 10px → use `ght-mt-8` or `ght-mt-12`).
+6. **Use flex classes** only when `ght-display-flex` is also present.
+7. **Use `ght-spacing-0`** to reset unwanted inherited padding.
+8. **Use the closest available size** if the exact value doesn't exist in the scale (e.g.: you need 10px → use `ght-mt-8` or `ght-mt-12`).
 
 ---
 
 ## 💡 Common Patterns
 
 ### Horizontal toolbar with space between items
+
 ```html
 <div class="ght-display-flex ght-justify-between ght-pl-16 ght-pr-16 ght-pt-8 ght-pb-8">
   <span>Left content</span>
@@ -210,13 +431,15 @@ When building pages or components, **always use these utility classes** instead 
 ```
 
 ### Centered content block
+
 ```html
 <div class="ght-display-flex ght-justify-center ght-pt-24 ght-pb-24">
   <p>Centered content</p>
 </div>
 ```
 
-### Vertical stacked card
+### Vertically stacked card
+
 ```html
 <div class="ght-display-flex ght-display-direction-column ght-pl-16 ght-pr-16 ght-pt-12 ght-pb-12">
   <h3>Title</h3>
@@ -225,6 +448,7 @@ When building pages or components, **always use these utility classes** instead 
 ```
 
 ### Inline badge / tag
+
 ```html
 <span class="ght-display-inline-block ght-pl-8 ght-pr-8 ght-pt-4 ght-pb-4">
   Label
@@ -232,13 +456,15 @@ When building pages or components, **always use these utility classes** instead 
 ```
 
 ### Remove inherited padding
+
 ```html
 <ul class="ght-spacing-0">
   <li>Item</li>
 </ul>
 ```
 
-### Section spacing example
+### Complete example of spacing between sections
+
 ```html
 <!-- Header -->
 <header class="ght-header ght-header-classic">
@@ -247,10 +473,10 @@ When building pages or components, **always use these utility classes** instead 
   </div>
 </header>
 
-<!-- Main content with spacing from header -->
+<!-- Main content with spacing from the header -->
 <main class="ght-pt-24">
 
-  <!-- Action Buttons Section -->
+  <!-- Actions section -->
   <section class="ght-section ght-mb-24">
     <div class="ght-row">
       <div class="ght-col-2">
@@ -261,7 +487,7 @@ When building pages or components, **always use these utility classes** instead 
     </div>
   </section>
 
-  <!-- Filters Section (spaced from previous) -->
+  <!-- Filters section -->
   <section class="ght-section ght-mb-24">
     <div class="ght-row">
       <div class="ght-col-4">
@@ -276,7 +502,7 @@ When building pages or components, **always use these utility classes** instead 
     </div>
   </section>
 
-  <!-- Data Table Section (spaced from previous) -->
+  <!-- Data table section -->
   <section class="ght-section">
     <div class="ght-row">
       <div class="ght-col-12">
