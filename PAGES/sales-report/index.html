@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GHTFramework CSS -->
+    <link crossorigin="anonymous" rel="stylesheet"
+        href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css" />
+
+    <!-- Icons -->
+    <link crossorigin="anonymous" rel="stylesheet"
+        href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css" />
+
+    <!-- GHTFramework JS -->
+    <script crossorigin="anonymous"
+        src="https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js"></script>
+
+    <title>Reports - Sale</title>
+</head>
+
+<body>
+
+    <header class="ght-header ght-header-classic">
+        <div class="ght-header-title">
+            <span class="ght-header-classic-title-text">Reports - Sale</span>
+        </div>
+        <div class="ght-header-banner-info">
+            <span class="ght-header-banner-info-text">Executed: 3/9/2026 8:49:20 PM</span>
+            <i class="ght-icons ght-icons-information"></i>
+        </div>
+        <div class="ght-header-tools">
+            <i class="ght-icons ght-icons-bell"></i>
+            <i class="ght-icons ght-icons-help-center"></i>
+            <i class="ght-icons ght-icons-about"></i>
+            <i class="ght-icons ght-icons-settings"></i>
+        </div>
+    </header>
+
+    <main class="ght-pt-24">
+
+        <!-- Filter Section -->
+        <section class="ght-section ght-mb-24">
+
+            <!-- Row 1: Customer Group, Account Manager, Products, Columns -->
+            <div class="ght-row ght-mb-16">
+                <div class="ght-col-3">
+                    <div class="ght-select-wrapper">
+                        <label class="ght-select-label">Customer Group</label>
+                        <select class="ght-select" id="customerGroup">
+                            <option value="all">[All]</option>
+                            <option value="group1">Group 1</option>
+                            <option value="group2">Group 2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ght-col-3">
+                    <div class="ght-multiple-select-wrapper">
+                        <label class="ght-multiple-select-label">Account Manager</label>
+                        <div id="accountManagerSelect" class="ght-multiple-select"></div>
+                        <div class="ght-multiple-select-container"></div>
+                    </div>
+                </div>
+
+                <div class="ght-col-3">
+                    <div class="ght-multiple-select-wrapper">
+                        <label class="ght-multiple-select-label">Products</label>
+                        <div id="productsSelect" class="ght-multiple-select"></div>
+                        <div class="ght-multiple-select-container"></div>
+                    </div>
+                </div>
+
+                <div class="ght-col-3">
+                    <div class="ght-multiple-select-wrapper">
+                        <label class="ght-multiple-select-label">Columns</label>
+                        <div id="columnsSelect" class="ght-multiple-select"></div>
+                        <div class="ght-multiple-select-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Order Type, Date Type, From Date, To Date -->
+            <div class="ght-row ght-mb-16">
+                <div class="ght-col-3">
+                    <div class="ght-select-wrapper">
+                        <label class="ght-select-label">Order Type</label>
+                        <select class="ght-select" id="orderType">
+                            <option value="all">[All]</option>
+                            <option value="regular">Regular</option>
+                            <option value="special">Special</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ght-col-3">
+                    <div class="ght-select-wrapper">
+                        <label class="ght-select-label">Date</label>
+                        <select class="ght-select" id="dateType">
+                            <option value="due">Due Date</option>
+                            <option value="order">Order Date</option>
+                            <option value="ship">Ship Date</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ght-col-3">
+                    <div class="ght-date-wrapper">
+                        <label class="ght-date-label">From</label>
+                        <input type="date" class="ght-date" id="fromDate" value="2026-03-09">
+                    </div>
+                </div>
+
+                <div class="ght-col-3">
+                    <div class="ght-date-wrapper">
+                        <label class="ght-date-label">To</label>
+                        <input type="date" class="ght-date" id="toDate" value="2026-03-09">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Grower, Approval Status, Refresh Button -->
+            <div class="ght-row">
+                <div class="ght-col-3">
+                    <div class="ght-select-wrapper">
+                        <label class="ght-select-label">Grower</label>
+                        <select class="ght-select" id="grower">
+                            <option value="all">[All]</option>
+                            <option value="grower1">Grower 1</option>
+                            <option value="grower2">Grower 2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ght-col-3">
+                    <div class="ght-select-wrapper">
+                        <label class="ght-select-label">Approval Status</label>
+                        <select class="ght-select" id="approvalStatus">
+                            <option value="all">All</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ght-col-3"></div>
+
+                <div class="ght-col-3 ght-display-flex ght-justify-right ght-pt-24">
+                    <div class="ght-col-6">
+                        <button type="button" class="ght-btn ght-btn-primary ght-btn-medium">
+                            <i class="ght-icons ght-icons-refresh"></i>
+                            <span class="ght-btn-text">Refresh</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Table Section -->
+        <section class="ght-section">
+            <div class="ght-row">
+                <div class="ght-col-12">
+                    <div class="ght-table-wrapper">
+                        <table class="ght-table">
+                            <thead>
+                                <tr>
+                                    <th>Sales #</th>
+                                    <th>Order #</th>
+                                    <th>Item</th>
+                                    <th>Flex</th>
+                                    <th>Customer</th>
+                                    <th>Account Number</th>
+                                    <th>Carrier</th>
+                                    <th>Account Manager</th>
+                                    <th>Ship Date</th>
+                                    <th>Del Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>487314</td>
+                                    <td>PA3225</td>
+                                    <td>001</td>
+                                    <td><i class="ght-icons ght-icons-edit"></i></td>
+                                    <td>FG-CARLSTEDT 5 LLC- PENSACOL</td>
+                                    <td>QU61005</td>
+                                    <td>COF</td>
+                                    <td>Diego Castaneda</td>
+                                    <td>03/12/2026</td>
+                                    <td>03/09/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>487314</td>
+                                    <td>PA3225</td>
+                                    <td>002</td>
+                                    <td><i class="ght-icons ght-icons-edit"></i></td>
+                                    <td>FG-CARLSTEDT 5 LLC- PENSACOL</td>
+                                    <td>QU61005</td>
+                                    <td>COF</td>
+                                    <td>Diego Castaneda</td>
+                                    <td>03/12/2026</td>
+                                    <td>03/09/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>488880</td>
+                                    <td>PA3213</td>
+                                    <td>001</td>
+                                    <td><i class="ght-icons ght-icons-edit"></i></td>
+                                    <td>COMMENCEMENT FLOWERS INC</td>
+                                    <td>QU03393</td>
+                                    <td>AST</td>
+                                    <td>Diego Castaneda</td>
+                                    <td>03/12/2026</td>
+                                    <td>03/09/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>494117</td>
+                                    <td>PA2446</td>
+                                    <td>001</td>
+                                    <td></td>
+                                    <td>FPM</td>
+                                    <td>QU07011</td>
+                                    <td>Delivery</td>
+                                    <td>Juan Carlos Garavito</td>
+                                    <td>03/09/2026</td>
+                                    <td>03/09/2026</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>

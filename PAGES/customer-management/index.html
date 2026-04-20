@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GHTFramework CSS -->
+    <link crossorigin="anonymous" rel="stylesheet"
+        href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css" />
+
+    <!-- Icons -->
+    <link crossorigin="anonymous" rel="stylesheet"
+        href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css" />
+
+    <!-- GHTFramework JS -->
+    <script crossorigin="anonymous"
+        src="https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js"></script>
+
+    <title>Customer Management</title>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="ght-header ght-header-classic">
+        <div class="ght-header-title">
+            <span class="ght-header-classic-title-text">Customer Management</span>
+        </div>
+        <div class="ght-header-tools">
+            <i class="ght-icons ght-icons-bell"></i>
+            <i class="ght-icons ght-icons-help-center"></i>
+            <i class="ght-icons ght-icons-about"></i>
+            <i class="ght-icons ght-icons-settings"></i>
+        </div>
+    </header>
+
+    <main class="ght-pt-24">
+
+        <!-- Action Buttons Section -->
+        <section class="ght-section ght-mb-24">
+            <div class="ght-row ght-display-flex ght-justify-right">
+                <div class="ght-col-3">
+                    <button type="button" class="ght-btn ght-btn-primary ght-btn-medium" id="saveCustomerBtn">
+                        <i class="ght-icons ght-icons-save"></i>
+                        <span class="ght-btn-text">Save Customer</span>
+                    </button>
+                </div>
+                <div class="ght-col-3">
+                    <button type="button" class="ght-btn ght-btn-secondary ght-btn-medium" id="newCustomerBtn">
+                        <i class="ght-icons ght-icons-add"></i>
+                        <span class="ght-btn-text">New Customer</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs Section -->
+        <section class="ght-section">
+            <!-- Tab Navigation -->
+            <div class="ght-tab-wrapper">
+                <div class="ght-tab">
+                    <button type="button" class="ght-tab-link ght-tab-default-open" data-target="generalInfo">
+                        General Info
+                    </button>
+                    <button type="button" class="ght-tab-link" data-target="shippingInfo">
+                        Shipping Info
+                    </button>
+                    <button type="button" class="ght-tab-link" data-target="carrierInfo">
+                        Carrier Info
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content: General Info -->
+            <div id="generalInfo" class="ght-tab-content">
+                <form class="ght-mt-16">
+                    <div class="ght-row">
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Customer Name *</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="text" class="ght-textfield" placeholder="Enter customer name"
+                                        id="customerName" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Customer Code *</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="text" class="ght-textfield" placeholder="Enter customer code"
+                                        id="customerCode" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Email Address *</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="email" class="ght-textfield" placeholder="Enter email address"
+                                        id="customerEmail" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Phone Number</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="tel" class="ght-textfield" placeholder="Enter phone number"
+                                        id="customerPhone">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Website URL</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="url" class="ght-textfield" placeholder="https://example.com"
+                                        id="customerWebsite">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-3">
+                            <div class="ght-select-wrapper">
+                                <label class="ght-select-label">Customer Type</label>
+                                <select class="ght-select" id="customerType">
+                                    <option value="individual">Individual</option>
+                                    <option value="business">Business</option>
+                                    <option value="corporate">Corporate</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="ght-col-3">
+                            <div class="ght-select-wrapper">
+                                <label class="ght-select-label">Status</label>
+                                <select class="ght-select" id="customerStatus">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-12">
+                            <div class="ght-textarea-wrapper">
+                                <label class="ght-textarea-label">Notes</label>
+                                <textarea maxlength="500" class="ght-textarea" placeholder="Enter customer notes"
+                                    id="customerNotes"></textarea>
+                                <div class="ght-display-flex ght-justify-between">
+                                    <div class="ght-display-flex ght-justify-right">
+                                        <span class="ght-info-text">Optional customer information</span>
+                                    </div>
+                                    <div class="ght-display-flex ght-justify-right">
+                                        <label class="ght-textarea-counter">0/500</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tab Content: Shipping Info -->
+            <div id="shippingInfo" class="ght-tab-content">
+                <form class="ght-mt-16">
+                    <div class="ght-row">
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Shipping Address Line 1 *</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="text" class="ght-textfield" placeholder="Enter address line 1"
+                                        id="shippingAddress1" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Shipping Address Line 2</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="text" class="ght-textfield" placeholder="Enter address line 2"
+                                        id="shippingAddress2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-4">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">City *</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="text" class="ght-textfield" placeholder="Enter city" id="shippingCity"
+                                        required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-4">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">State/Province *</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="text" class="ght-textfield" placeholder="Enter state/province"
+                                        id="shippingState" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-4">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">ZIP/Postal Code *</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="text" class="ght-textfield" placeholder="Enter ZIP/postal code"
+                                        id="shippingZip" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-6">
+                            <div class="ght-select-wrapper">
+                                <label class="ght-select-label">Country *</label>
+                                <select class="ght-select" id="shippingCountry" required>
+                                    <option value="usa">United States</option>
+                                    <option value="canada">Canada</option>
+                                    <option value="mexico">Mexico</option>
+                                    <option value="uk">United Kingdom</option>
+                                    <option value="france">France</option>
+                                    <option value="germany">Germany</option>
+                                    <option value="spain">Spain</option>
+                                    <option value="italy">Italy</option>
+                                    <option value="australia">Australia</option>
+                                    <option value="japan">Japan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="ght-col-6">
+                            <div class="ght-select-wrapper">
+                                <label class="ght-select-label">Shipping Method Preference</label>
+                                <select class="ght-select" id="shippingMethod">
+                                    <option value="standard">Standard</option>
+                                    <option value="express">Express</option>
+                                    <option value="overnight">Overnight</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-12">
+                            <div class="ght-textarea-wrapper">
+                                <label class="ght-textarea-label">Special Instructions</label>
+                                <textarea maxlength="300" class="ght-textarea"
+                                    placeholder="Enter special shipping instructions"
+                                    id="shippingInstructions"></textarea>
+                                <div class="ght-display-flex ght-justify-between">
+                                    <div class="ght-display-flex ght-justify-right">
+                                        <span class="ght-info-text">Special delivery requirements</span>
+                                    </div>
+                                    <div class="ght-display-flex ght-justify-right">
+                                        <label class="ght-textarea-counter">0/300</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tab Content: Carrier Info -->
+            <div id="carrierInfo" class="ght-tab-content">
+                <form class="ght-mt-16">
+                    <div class="ght-row">
+                        <div class="ght-col-6">
+                            <div class="ght-select-wrapper">
+                                <label class="ght-select-label">Preferred Carrier</label>
+                                <select class="ght-select" id="preferredCarrier">
+                                    <option value="fedex">FedEx</option>
+                                    <option value="ups">UPS</option>
+                                    <option value="dhl">DHL</option>
+                                    <option value="usps">USPS</option>
+                                    <option value="local">Local</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Account Number</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="text" class="ght-textfield" placeholder="Enter carrier account number"
+                                        id="carrierAccount">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-4">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Contact Person</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="text" class="ght-textfield" placeholder="Enter contact person"
+                                        id="carrierContact">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-4">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Contact Phone</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="tel" class="ght-textfield" placeholder="Enter contact phone"
+                                        id="carrierPhone">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-4">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Contact Email</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="email" class="ght-textfield" placeholder="Enter contact email"
+                                        id="carrierEmail">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Delivery Window Start</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="time" class="ght-textfield" id="deliveryWindowStart">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Delivery Window End</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="time" class="ght-textfield" id="deliveryWindowEnd">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-12">
+                            <div class="ght-textarea-wrapper">
+                                <label class="ght-textarea-label">Carrier Notes</label>
+                                <textarea maxlength="400" class="ght-textarea"
+                                    placeholder="Enter carrier-specific notes" id="carrierNotes"></textarea>
+                                <div class="ght-display-flex ght-justify-between">
+                                    <div class="ght-display-flex ght-justify-right">
+                                        <span class="ght-info-text">Carrier preferences and special requirements</span>
+                                    </div>
+                                    <div class="ght-display-flex ght-justify-right">
+                                        <label class="ght-textarea-counter">0/400</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GHTFramework CSS -->
+    <link crossorigin="anonymous" rel="stylesheet"
+        href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/styles/V4.0/main.css" />
+
+    <!-- Icons -->
+    <link crossorigin="anonymous" rel="stylesheet"
+        href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css" />
+
+    <!-- GHTFramework JS -->
+    <script crossorigin="anonymous"
+        src="https://ghtstoragecdn.blob.core.windows.net/ghtframework/scripts/V4.0/main.js"></script>
+
+    <title>Product Management - Quote Builder</title>
+    
+    <style>
+        /* Enable scrolling */
+        html, body {
+            height: auto;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        
+        main {
+            min-height: calc(100vh - 60px);
+            padding-bottom: 60px;
+        }
+        
+        /* Custom Styles */
+        
+        .chip {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 16px;
+            background: #00b894;
+            color: white;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .chip-secondary {
+            background: #74b9ff;
+        }
+        
+        .category-chip {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background: white;
+            color: #333;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .category-chip.active {
+            background: #00b894;
+            color: white;
+            border-color: #00b894;
+        }
+        
+        .summary-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            position: sticky;
+            top: 80px;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+            height: fit-content;
+        }
+        
+        .summary-section {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .summary-section:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .summary-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #666;
+        }
+        
+        .editable {
+            cursor: pointer;
+            color: #0984e3;
+        }
+        
+        .editable i {
+            font-size: 12px;
+            margin-left: 4px;
+        }
+        
+        .code-display {
+            padding: 12px 16px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 16px;
+        }
+        
+        .recipe-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            color: #666;
+        }
+        
+        .icon-btn:hover {
+            color: #333;
+        }
+        
+        .pack-badge {
+            padding: 8px 12px;
+            border-radius: 4px;
+            color: white;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .pack-badge-primary {
+            background: #00b894;
+        }
+        
+        .pack-badge-secondary {
+            background: #74b9ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="ght-header ght-header-classic">
+        <div class="ght-header-title">
+            <span class="ght-header-classic-title-text">Product Management</span>
+        </div>
+        <div class="ght-header-tools">
+            <i class="ght-icons ght-icons-bell"></i>
+            <i class="ght-icons ght-icons-help-center"></i>
+            <i class="ght-icons ght-icons-settings"></i>
+        </div>
+    </header>
+
+    <main class="ght-pt-24" style="padding: 24px;">
+
+        <!-- Stepper Navigation -->
+        <div id="productStepper" class="ght-stepper" style="margin-bottom: 32px;">
+            <div data-ght-step="1" class="ght-stepper-item">
+                <div class="ght-step-counter">1</div>
+                <div class="ght-step-text">General</div>
+            </div>
+            <div data-ght-step="2" class="ght-stepper-item">
+                <div class="ght-step-counter">2</div>
+                <div class="ght-step-text">Product Description</div>
+            </div>
+            <div data-ght-step="3" class="ght-stepper-item">
+                <div class="ght-step-counter">3</div>
+                <div class="ght-step-text">Quote</div>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="ght-row">
+            <!-- Main Content -->
+            <div class="ght-col-8">
+
+                <!-- Product Addition Section -->
+                <section class="ght-section ght-mb-24">
+                    <div class="ght-row">
+                        <div class="ght-col-4">
+                            <div class="ght-select-wrapper">
+                                <label class="ght-select-label">Add product from:</label>
+                                <select class="ght-select">
+                                    <option value="fbt">FBT Products Catalog</option>
+                                    <option value="custom">Custom Products</option>
+                                    <option value="vendor">Vendor Catalog</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="ght-col-6">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Code</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="text" class="ght-textfield" value="RALEY'S - NHTC D2 RAINBOW ROSE BQ"
+                                        placeholder="Enter product code">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-2">
+                            <button type="button" class="ght-btn ght-btn-primary ght-btn-small" style="margin-top: 28px;">
+                                <i class="ght-icons ght-icons-search"></i>
+                                <span class="ght-btn-text">Search</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Category Section -->
+                <section class="ght-section ght-mb-24">
+                    <div class="ght-row">
+                        <div class="ght-col-12">
+                            <label style="font-weight: 600; display: block; margin-bottom: 12px;">Category</label>
+                            <div>
+                                <span class="category-chip">Arrangement</span>
+                                <span class="category-chip">Bulk</span>
+                                <span class="category-chip">Consumer Bunch</span>
+                                <span class="category-chip">Mixed Bouquet</span>
+                                <span class="category-chip active">Rose Bouquets</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pack Type and Product Details -->
+                <section class="ght-section ght-mb-24" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0;">
+                    <div class="ght-row">
+                        <div class="ght-col-2">
+                            <div>
+                                <label class="ght-radio-wrapper" style="display: flex; align-items: center; margin-bottom: 8px;">
+                                    <input type="radio" class="ght-radio" name="packType" value="drypack">
+                                    <i class="ght-icons ght-icons-add" style="margin-left: 8px; margin-right: 4px;"></i>
+                                    <span class="ght-radio-label">Drypack</span>
+                                </label>
+                                <label class="ght-radio-wrapper" style="display: flex; align-items: center;">
+                                    <input type="radio" class="ght-radio" name="packType" value="wetpack">
+                                    <i class="ght-icons ght-icons-add" style="margin-left: 8px; margin-right: 4px;"></i>
+                                    <span class="ght-radio-label">Wetpack</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="ght-col-10">
+                            <div class="ght-row">
+                                <div class="ght-col-5">
+                                    <div class="ght-select-wrapper">
+                                        <label class="ght-select-label">Category</label>
+                                        <select class="ght-select">
+                                            <option value="roses">Rose Bouquets</option>
+                                            <option value="mixed">Mixed Bouquet</option>
+                                            <option value="bulk">Bulk</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="ght-col-3">
+                                    <div class="ght-textfield-container">
+                                        <label class="ght-textfield-label">Code</label>
+                                        <div class="ght-textfield-wrapper ght-medium">
+                                            <input type="text" class="ght-textfield" value="BPDW">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ght-col-4">
+                                    <div class="ght-select-wrapper">
+                                        <label class="ght-select-label">Box Type</label>
+                                        <select class="ght-select">
+                                            <option value="full">FULL</option>
+                                            <option value="half">HALF</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-12">
+                            <div class="code-display">
+                                <strong>CODE: BPDW-523D</strong>
+                                <button type="button" class="icon-btn">
+                                    <i class="ght-icons ght-icons-copy"></i>
+                                </button>
+                            </div>
+                            <button type="button" class="ght-btn ght-btn-tertiary ght-btn-small">
+                                <i class="ght-icons ght-icons-help-center"></i>
+                                <span class="ght-btn-text">Create integration code</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ght-row ght-mt-16">
+                        <div class="ght-col-7">
+                            <div>
+                                <strong style="font-size: 12px; color: #666;">Product Name</strong>
+                                <div class="ght-mt-4" style="font-size: 15px; font-weight: 600;">RALEY'S - NHTC D2 RAINBOW ROSE BQ</div>
+                            </div>
+                        </div>
+                        <div class="ght-col-5">
+                            <div class="ght-row">
+                                <div class="ght-col-6">
+                                    <strong style="font-size: 12px; color: #666; display: block; margin-bottom: 8px;">Pack</strong>
+                                    <div class="pack-badge pack-badge-primary">
+                                        Bunches: 22
+                                    </div>
+                                </div>
+                                <div class="ght-col-6">
+                                    <strong style="font-size: 12px; color: transparent; display: block; margin-bottom: 8px;">.</strong>
+                                    <div class="pack-badge pack-badge-secondary">
+                                        Stems: 418
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recipes Section -->
+                <section class="ght-section ght-mb-24">
+                    <div class="recipe-header">
+                        <h3 style="margin: 0;">Recipes</h3>
+                        <div>
+                            <button type="button" class="ght-btn ght-btn-tertiary ght-btn-small ght-mr-8">
+                                <i class="ght-icons ght-icons-add"></i>
+                                <span class="ght-btn-text">Add new recipe</span>
+                            </button>
+                            <button type="button" class="ght-btn ght-btn-tertiary ght-btn-small ght-mr-8">
+                                <i class="ght-icons ght-icons-delete"></i>
+                                <span class="ght-btn-text">Delete recipe</span>
+                            </button>
+                            <button type="button" class="ght-btn ght-btn-tertiary ght-btn-small">
+                                <i class="ght-icons ght-icons-copy"></i>
+                                <span class="ght-btn-text">Copy recipe</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Recipe Selection -->
+                    <div class="ght-row ght-mb-16">
+                        <div class="ght-col-2">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Recipe 001</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="number" class="ght-textfield" value="11">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-2">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Unit/(Bunch)</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="number" class="ght-textfield" value="19">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ght-col-2">
+                            <div class="ght-textfield-container">
+                                <label class="ght-textfield-label">Stems/ Box</label>
+                                <div class="ght-textfield-wrapper ght-medium">
+                                    <input type="number" class="ght-textfield" value="209">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flowers Table -->
+                    <h4 style="margin-bottom: 12px;">Flowers</h4>
+                    <div class="ght-table-wrapper">
+                        <table class="ght-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Code</th>
+                                    <th>Flower type *</th>
+                                    <th>Grade</th>
+                                    <th>Color</th>
+                                    <th>Variety</th>
+                                    <th>Stem$ *</th>
+                                    <th>Unit cost</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><button class="icon-btn"><i class="ght-icons ght-icons-edit"></i></button></td>
+                                    <td>3AFD</td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="rose-red">Rose-Red</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="60">60</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="red">Red</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="freedom">Freedom</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="4" style="width: 60px;"></td>
+                                    <td><input type="number" class="ght-textfield" value="4" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><button class="icon-btn"><i class="ght-icons ght-icons-edit"></i></button></td>
+                                    <td>3ROR</td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="rose-color">Rose-Color</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="60">60</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="orange">Orange</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option></option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="4" style="width: 60px;"></td>
+                                    <td><input type="number" class="ght-textfield" value="4" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><button class="icon-btn"><i class="ght-icons ght-icons-edit"></i></button></td>
+                                    <td>BPVV</td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="rose-color">Rose-Color</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="50">50</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="yellow">Yellow</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option></option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="4" style="width: 60px;"></td>
+                                    <td><input type="number" class="ght-textfield" value="4" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><button class="icon-btn"><i class="ght-icons ght-icons-edit"></i></button></td>
+                                    <td>GYHP</td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="gypsophila">Gypsophila</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="bulk">Bulk</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="white">White</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="cosmo">Cosmo</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="3" style="width: 60px;"></td>
+                                    <td><input type="number" class="ght-textfield" value="3" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><button class="icon-btn"><i class="ght-icons ght-icons-edit"></i></button></td>
+                                    <td>GFRS</td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="ruscus">Ruscus</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="exportable">Exportable</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="green">Green</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option></option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="1" style="width: 60px;"></td>
+                                    <td><input type="number" class="ght-textfield" value="1" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><button class="icon-btn"><i class="ght-icons ght-icons-edit"></i></button></td>
+                                    <td>GFSB</td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="brillantina">Brillantina</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="exportable">Exportable</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="green">Green</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option></option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="1" style="width: 60px;"></td>
+                                    <td><input type="number" class="ght-textfield" value="1" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><button class="icon-btn"><i class="ght-icons ght-icons-edit"></i></button></td>
+                                    <td>GFCC</td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="oochestesia">Oochestesia</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="exportable">Exportable</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="green">Green</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option></option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="2" style="width: 60px;"></td>
+                                    <td><input type="number" class="ght-textfield" value="2" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value=""></option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value=""></option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value=""></option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option></option>
+                                        </select>
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Hardgoods Section -->
+                <section class="ght-section ght-mb-24">
+                    <h4 style="margin-bottom: 12px;">Hardgoods</h4>
+                    <div class="ght-table-wrapper">
+                        <table class="ght-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Code</th>
+                                    <th>Type</th>
+                                    <th>Name</th>
+                                    <th>QTY</th>
+                                    <th></th>
+                                    <th>Copy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="sleeve">Sleeve</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 150px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="2" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 150px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="2" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 150px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="3" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 150px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="ght-textfield" value="4" style="width: 60px;"></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-copy"></i></button>
+                                        <button class="icon-btn"><i class="ght-icons ght-icons-delete"></i></button>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 100px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 120px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="ght-select" style="min-width: 150px;">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Sidebar - Summary -->
+            <div class="ght-col-4">
+                <div class="summary-card">
+                    
+                    <!-- Summary Header -->
+                    <h3 style="margin-top: 0; margin-bottom: 16px;">summary</h3>
+                    <div style="font-size: 14px; margin-bottom: 24px; color: #666;">
+                        ID Quote: <strong style="color: #00b894;">ID-QUOTE-01</strong>
+                    </div>
+
+                    <!-- General Section -->
+                    <div class="summary-section">
+                        <div class="summary-title">General</div>
+                        <div style="display: flex; align-items: flex-start; gap: 8px;">
+                            <div style="flex: 1;">
+                                Collapsed content
+                            </div>
+                            <i class="ght-icons ght-icons-expand" style="cursor: pointer; color: #666;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Product Description Section -->
+                    <div class="summary-section">
+                        <div class="summary-title">Product description</div>
+                        <div style="margin-bottom: 12px;">
+                            <span class="chip">FEB</span>
+                            <span class="chip chip-secondary">Box Type</span>
+                        </div>
+                    </div>
+
+                    <!-- Airport FOB Section -->
+                    <div class="summary-section">
+                        <div class="summary-title">Airport FOB</div>
+                        <div class="summary-row">
+                            <span>Total per FBE</span>
+                            <span class="editable">$ 258.42 <i class="ght-icons ght-icons-edit"></i></span>
+                        </div>
+                        <div style="margin: 12px 0; padding: 12px; background: #fef9e7; border-radius: 4px; font-size: 13px;">
+                            <div style="margin-bottom: 8px;"><strong>Flowers</strong></div>
+                            <div class="summary-row">
+                                <span>Flowers</span>
+                                <span>$ 240.62</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Hardgoods</span>
+                                <span>$ 4.89</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Other Materials</span>
+                                <span>$ 0.83</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Labor</span>
+                                <span>$ 11.70</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>DryPack Box</span>
+                                <span>$ 1.79</span>
+                            </div>
+                        </div>
+                        <div style="margin: 12px 0; padding: 12px; background: #e8f4f8; border-radius: 4px; font-size: 13px;">
+                            <div style="margin-bottom: 8px;"><strong>Logistics</strong></div>
+                            <div class="summary-row">
+                                <span class="editable">Total cost per FBE <i class="ght-icons ght-icons-edit"></i></span>
+                                <span>$ 48.10</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Air Freight</span>
+                                <span>18.88</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Handling UC</span>
+                                <span>6.85</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tariffs/Duties</span>
+                                <span>12.81</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Inbound</span>
+                                <span>6.49</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Outbound</span>
+                                <span>9.07</span>
+                            </div>
+                        </div>
+                        <div class="summary-row">
+                            <span class="editable">Total cost per Bunch <i class="ght-icons ght-icons-edit"></i></span>
+                            <span>$ 2.18</span>
+                        </div>
+                    </div>
+
+                    <!-- Administrative Section -->
+                    <div class="summary-section">
+                        <div class="summary-title">Administrative</div>
+                        <div class="summary-row">
+                            <span class="editable">Total cost per FBE <i class="ght-icons ght-icons-edit"></i></span>
+                            <span>$ 76.63</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>CU Margin application</span>
+                            <span>9.07</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Extra flowers cost</span>
+                            <span>0.07</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="editable">Total cost per Bunch <i class="ght-icons ght-icons-edit"></i></span>
+                            <span>$ 3.48</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>CU Margin Expectation (%)</span>
+                            <span>20%</span>
+                        </div>
+                    </div>
+
+                    <!-- Final Product Pricing Section -->
+                    <div class="summary-section">
+                        <div class="summary-title">Final product Pricing</div>
+                        <div style="margin-bottom: 12px;"><strong>Wetpack Services</strong></div>
+                        <div class="summary-row">
+                            <span class="editable">Price Per Wetpack <i class="ght-icons ght-icons-edit"></i></span>
+                            <span>$ 10.87</span>
+                        </div>
+                        <div style="margin: 12px 0; padding: 12px; background: #fef9e7; border-radius: 4px; font-size: 13px;">
+                            <div style="margin-bottom: 8px;"><strong>Task & Boxes</strong></div>
+                            <div class="summary-row">
+                                <span>Total & Boxes</span>
+                                <span>$ 2.86</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Last mile shipping</span>
+                                <span>8.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Additional operation</span>
+                                <span>-</span>
+                            </div>
+                        </div>
+                        <div class="summary-row">
+                            <span class="editable">Price per bunch <i class="ght-icons ght-icons-edit"></i></span>
+                            <span>$ 1.81</span>
+                        </div>
+
+                        <div style="margin-top: 20px; margin-bottom: 12px;"><strong>DSD</strong></div>
+                        <div class="summary-row">
+                            <span class="editable">Price Per Wetpack <i class="ght-icons ght-icons-edit"></i></span>
+                            <span>$ 38.45</span>
+                        </div>
+                        <div style="margin: 12px 0; padding: 12px; background: #e8f4f8; border-radius: 4px; font-size: 13px;">
+                            <div class="summary-row">
+                                <span>DSD Costs</span>
+                                <span>240.02</span>
+                            </div>
+                        </div>
+                        <div class="summary-row">
+                            <span class="editable">Price per bunch <i class="ght-icons ght-icons-edit"></i></span>
+                            <span>$ 6.41</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>
