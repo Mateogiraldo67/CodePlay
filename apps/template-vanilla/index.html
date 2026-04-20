@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>template-vanilla</title>
+  <link crossorigin="anonymous" rel="stylesheet"
+    href="https://ghtstoragecdn.blob.core.windows.net/ghtframework/icons/V2.0/ght-icons.min.css" />
+
+  <script type="module" src="/src/main.js"></script>
+</head>
+
+<body>
+
+  <header class="ght-header ght-header-classic">
+    <div class="ght-header-title">
+      <span class="ght-header-classic-title-text">Page Name</span>
+    </div>
+    <div class="ght-header-tools">
+      <i class="ght-icons ght-icons-bell"></i>
+      <i class="ght-icons ght-icons-help-center ght-feedback-toggle"></i>
+      <i class="ght-icons ght-icons-about ght-accessibility-toggle"></i>
+      <i class="ght-icons ght-icons-settings"></i>
+      <i class='ght-icons ght-icons-night-light ght-theme-toggle'></i>
+    </div>
+  </header>
+
+  <main class="ght-container-fluid">
+
+    <section class="ght-mt-20">
+      <div class="ght-row">
+        <div class="ght-col-3">
+          <button type="button" id="btnAlert" class="ght-btn ght-btn-primary ght-btn-small"
+            data-ght-tooltip="Tooltip example">
+            <span class="ght-btn-text">Save</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="ght-mt-20">
+      <div class="ght-row">
+        <div class="ght-col-3">
+          <div class="ght-datepicker-container">
+            <label class="ght-datepicker-label">Date</label>
+            <div class="ght-datepicker-wrapper">
+              <input autocomplete="off" id="ghtDatePicker1" type="text" class="ght-datepicker-textfield"
+                placeholder="Placeholder">
+              <i class="ght-icons ght-icons-calendar-date ght-datepicker-icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ght-mt-20">
+
+      <div class="ght-row">
+        <div class="ght-col-12">
+          <div class="ght-tab-wrapper">
+            <div class="ght-tab">
+              <button type="button" class="ght-tab-link ght-tab-default-open" data-target="tab1">Tab 1</button>
+              <button type="button" class="ght-tab-link" data-target="tab2">Tab 2</button>
+              <button type="button" class="ght-tab-link" data-target="tab3">Tab 3</button>
+            </div>
+          </div>
+
+          <div id="tab1" class="ght-tab-content" auto-resize="230">
+
+            <div class="ght-autocomplete-wrapper">
+              <label class="ght-autocomplete-label">Label</label>
+              <div class="ght-autocomplete-input-wrapper">
+                <input id="autoComplete1" type="text" class="ght-autocomplete" placeholder="Search..."></input>
+                <span class="ght-autocomplete-icon">
+                  <i class="ght-icons ght-icons-search"></i>
+                </span>
+              </div>
+              <div class="ght-autocomplete-container"></div>
+            </div>
+
+            <div class="ght-mt-20">
+              <button type="button" class="ght-btn ght-btn-primary ght-btn-small"
+                data-ght-dropwdown-target="dropdownExample" data-ght-toggle="ght-dropdown-menu">
+                <span class="ght-btn-text">Show dropdown menu</span>
+              </button>
+              <div id="dropdownExample" class="ght-dropdown-menu">
+                <div class="ght-dropdown-item">Item 1</div>
+                <div class="ght-dropdown-item">Item 2</div>
+                <div class="ght-dropdown-item">Item 3</div>
+                <div class="ght-dropdown-item">Item 4</div>
+              </div>
+            </div>
+
+            <div class="ght-mt-20">
+              <div class="ght-fab-btn-options-wrapper">
+
+                <button type="button" class="ght-fab-btn ght-fab-btn-small ght-fab-btn-options">
+                  <i class="ght-icons ght-icons-plus-more"></i>
+                </button>
+                <div class="ght-fab-btn-options-container ght-right">
+
+                  <div class="ght-fab-btn-option">
+                    <button type="button" class="ght-fab-btn ght-fab-btn-small ght-bg-informative-blue-700">
+                      <i class="ght-icons ght-icons-save"></i>
+                    </button>
+                  </div>
+
+                  <div class="ght-fab-btn-option">
+                    <button type="button" class="ght-fab-btn ght-disabled
+                    ght-fab-btn-small">
+                      <i class="ght-icons ght-icons-delete"></i>
+                    </button>
+                  </div>
+
+                  <div class="ght-fab-btn-option">
+                    <button type="button" class="ght-fab-btn ght-fab-btn-small ght-bg-informative-blue-700">
+                      <i class="ght-icons ght-icons-print"></i>
+                    </button>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+
+            <div>
+              <div class="ght-row ght-mt-20">
+                <div class="ght-col ght-col-12">
+                  <div class="ght-image-gallery">
+                    <div class="ght-image-gallery-item">
+                      <img data-img-preview="true" data-ght-tooltip="Click To Preview"
+                        src="https://ghtstoragecdn.blob.core.windows.net/images/login/default/img1.png" alt="Imagen 1"
+                        class="ght-image-gallery-image">
+                    </div>
+                    <div class="ght-image-gallery-item">
+                      <img data-img-preview="true" data-ght-tooltip="Click To Preview"
+                        src="https://ghtstoragecdn.blob.core.windows.net/images/login/default/img2.png" alt="Imagen 2"
+                        class="ght-image-gallery-image">
+                    </div>
+                    <div class="ght-image-gallery-item">
+                      <img data-img-preview="true" data-ght-tooltip="Click To Preview"
+                        src="https://ghtstoragecdn.blob.core.windows.net/images/login/default/img3.png" alt="Imagen 3"
+                        class="ght-image-gallery-image">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="ght-number-wrapper">
+                <label class="ght-number-label">Label</label>
+                <div class="ght-number-container">
+                  <i class="ght-icons ght-icons-less ght-minus"></i>
+                  <input type="number" class="ght-number" value="0" step="5" min="0" max="20" placeholder="Placeholder">
+                  <i class="ght-icons ght-icons-more ght-plus"></i>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div id="tab2" class="ght-tab-content" auto-resize="230">
+
+            <div class="ght-row ght-mt-20">
+              <div class="ght-col ght-col-12">
+                <div class="ght-card-container">
+
+                  <div class="ght-card">
+                    <div class="ght-card-header">
+                      <span class="ght-card-title">Card Header</span>
+                      <span class="ght-card-subtitle">Card subtitle</span>
+                    </div>
+                    <div data-height="150px" class="ght-card-content ght-static">
+                      <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, sequi asperiores? Voluptatem
+                        voluptatum ipsum alias delectus doloribus laudantium fugiat nobis. Odit hic a perferendis,
+                        aliquid
+                        eum deleniti? Eius, hic voluptatibus!
+                      </p>
+                    </div>
+                    <div class="ght-card-footer">
+                      <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-16">
+                        <button type="button" class="ght-btn ght-btn-primary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                        <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ght-card">
+                    <div class="ght-card-header">
+                      <span class="ght-card-title">Card Header</span>
+                      <span class="ght-card-subtitle">Card subtitle</span>
+                    </div>
+                    <div data-height="150px" class="ght-card-content ght-static">
+                      <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, sequi asperiores? Voluptatem
+                        voluptatum ipsum alias delectus doloribus laudantium fugiat nobis. Odit hic a perferendis,
+                        aliquid
+                        eum deleniti? Eius, hic voluptatibus!
+                      </p>
+                    </div>
+                    <div class="ght-card-footer">
+                      <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-16">
+                        <button type="button" class="ght-btn ght-btn-primary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                        <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ght-card">
+                    <div class="ght-card-header">
+                      <span class="ght-card-title">Card Header</span>
+                      <span class="ght-card-subtitle">Card subtitle</span>
+                    </div>
+                    <div data-height="150px" class="ght-card-content ght-static">
+                      <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, sequi asperiores? Voluptatem
+                        voluptatum ipsum alias delectus doloribus laudantium fugiat nobis. Odit hic a perferendis,
+                        aliquid
+                        eum deleniti? Eius, hic voluptatibus!
+                      </p>
+                    </div>
+                    <div class="ght-card-footer">
+                      <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-16">
+                        <button type="button" class="ght-btn ght-btn-primary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                        <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <div class="ght-card">
+                    <div class="ght-card-header">
+                      <span class="ght-card-title">Card Header</span>
+                      <span class="ght-card-subtitle">Card subtitle</span>
+                    </div>
+                    <div data-height="150px" class="ght-card-content ght-static">
+                      <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, sequi asperiores? Voluptatem
+                        voluptatum ipsum alias delectus doloribus laudantium fugiat nobis. Odit hic a perferendis,
+                        aliquid
+                        eum deleniti? Eius, hic voluptatibus!
+                      </p>
+                    </div>
+                    <div class="ght-card-footer">
+                      <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-16">
+                        <button type="button" class="ght-btn ght-btn-primary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                        <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ght-card">
+                    <div class="ght-card-header">
+                      <span class="ght-card-title">Card Header</span>
+                      <span class="ght-card-subtitle">Card subtitle</span>
+                    </div>
+                    <div data-height="150px" class="ght-card-content ght-static">
+                      <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, sequi asperiores? Voluptatem
+                        voluptatum ipsum alias delectus doloribus laudantium fugiat nobis. Odit hic a perferendis,
+                        aliquid
+                        eum deleniti? Eius, hic voluptatibus!
+                      </p>
+                    </div>
+                    <div class="ght-card-footer">
+                      <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-16">
+                        <button type="button" class="ght-btn ght-btn-primary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                        <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ght-card">
+                    <div class="ght-card-header">
+                      <span class="ght-card-title">Card Header</span>
+                      <span class="ght-card-subtitle">Card subtitle</span>
+                    </div>
+                    <div data-height="150px" class="ght-card-content ght-static">
+                      <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, sequi asperiores? Voluptatem
+                        voluptatum ipsum alias delectus doloribus laudantium fugiat nobis. Odit hic a perferendis,
+                        aliquid
+                        eum deleniti? Eius, hic voluptatibus!
+                      </p>
+                    </div>
+                    <div class="ght-card-footer">
+                      <div class="ght-display-flex ght-justify-between ght-width-100 ght-gap-16">
+                        <button type="button" class="ght-btn ght-btn-primary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                        <button type="button" class="ght-btn ght-btn-secondary ght-btn-small">
+                          <span class="ght-btn-text">Button</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div id="tab3" class="ght-tab-content" auto-resize="230">
+
+            <div class="ght-collapsible">
+
+              <div class="ght-collapsible-item">
+                <div class="ght-collapsible-header">
+                  <div class="ght-collapsible-title">
+                    <span>Item #1</span>
+                  </div>
+                  <i class="ght-icons ght-icons-arrow-d-down"></i>
+                </div>
+                <div class="ght-collapsible-content">
+                  Lorem ipsum dolor
+                </div>
+              </div>
+
+              <div class="ght-collapsible-item">
+                <div class="ght-collapsible-header">
+                  <div class="ght-collapsible-title">
+                    <span>Item #2</span>
+                  </div>
+                  <i class="ght-icons ght-icons-arrow-d-down"></i>
+                </div>
+                <div class="ght-collapsible-content">
+                  Lorem ipsum dolor
+                </div>
+              </div>
+
+              <div class="ght-collapsible-item">
+                <div class="ght-collapsible-header">
+                  <div class="ght-collapsible-title">
+                    <span>Item #3</span>
+                  </div>
+                  <i class="ght-icons ght-icons-arrow-d-down"></i>
+                </div>
+                <div class="ght-collapsible-content">
+                  Lorem ipsum dolor
+                </div>
+              </div>
+
+              <div class="ght-collapsible-item">
+                <div class="ght-collapsible-header">
+                  <div class="ght-collapsible-title">
+                    <span>Item #4</span>
+                  </div>
+                  <i class="ght-icons ght-icons-arrow-d-down"></i>
+                </div>
+                <div class="ght-collapsible-content">
+                  Lorem ipsum dolor
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+
+</html>
